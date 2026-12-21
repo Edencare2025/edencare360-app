@@ -1,12 +1,41 @@
-// Sends app sign-ups and consult requests to LeadAR (inbound webhook workflow). No photos are ever sent.
+// Sends app sign-ups, consult requests, and membership requests to LeadAR.
+// No photos are ever sent. Inbound ?ref= codes are stored on this device and
+// added as referred_by. Nothing here changes Aesthetic Record billing.
 window.EDEN_LEAD_URL = "https://services.leadconnectorhq.com/hooks/Fyy2jgpDdZm98SoKsis3/webhook-trigger/scScTRwmhfZsHjJT9Xyv";
+
+function cleanRef(value){
+  return String(value || "").trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+}
+function readStoredRef(){
+  try { return cleanRef(localStorage.getItem("eden_ref") || sessionStorage.getItem("eden_ref") || ""); }
+  catch (e) { return ""; }
+}
+function storeRef(value){
+  var ref = cleanRef(value);
+  if (!ref) return "";
+  try { localStorage.setItem("eden_ref", ref); } catch (e) {}
+  try { sessionStorage.setItem("eden_ref", ref); } catch (e) {}
+  return ref;
+}
+(function captureInboundRef(){
+  try {
+    var ref = cleanRef(new URLSearchParams(location.search).get("ref"));
+    if (ref) storeRef(ref);
+  } catch (e) {}
+})();
+window.edenInboundRef = readStoredRef;
+
 window.sendLead = async function(data){
   const payload = Object.assign({source:"EdenCare 360 App", submitted_at:new Date().toISOString()}, data);
+  const ref = readStoredRef();
+  if (ref && !payload.referred_by) payload.referred_by = ref;
   try{
     if(!/^https:/.test(window.EDEN_LEAD_URL)) throw new Error("no endpoint");
-    const r=await fetch(window.EDEN_LEAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const r = await fetch(window.EDEN_LEAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
     if(!r.ok) throw new Error("status "+r.status);
-    try{localStorage.setItem("eden_member",JSON.stringify({first:payload.first_name||"",at:payload.submitted_at}))}catch(e){}
+    if((payload.kind || "app_signup") === "app_signup"){
+      try{localStorage.setItem("eden_member",JSON.stringify({first:payload.first_name||"",at:payload.submitted_at}))}catch(e){}
+    }
     return true;
   }catch(e){console.log(e);return false}
 };
@@ -33,4 +62,55 @@ window.submitLead = async function(f){
   const ok=await sendLead(d);
   f.outerHTML = ok ? `<div class="done"><div style="font-size:34px">🎉</div><b>You're in, ${d.first_name.replace(/</g,"")}!</b><p>${d.kind==="consult_request"?"Dr. Edwards' team will text you to set up your consultation.":"Your $25 welcome credit goes into your Patient Wallet at your first visit. Watch your texts for member-only offers."}</p></div>`
     : `<div class="done"><b>We couldn't send that right now.</b><p>Please call or text us at (541) 203-7533 and we'll get you set up.</p></div>`;
+};
+
+window.submitMembershipRequest = async function(f){
+  const err = f.querySelector(".form-error");
+  const show = function(message){ if(err) err.textContent = message; return false; };
+  const d = Object.fromEntries(new FormData(f).entries());
+  const first = (d.first_name||"").trim();
+  const last = (d.last_name||"").trim();
+  const phone = (d.phone||"").trim();
+  const email = (d.email||"").trim();
+  const current = (d.current_membership||"").trim();
+  const type = (d.request_type||"").trim();
+  const start = (d.preferred_start||"").trim();
+  const end = (d.preferred_end||"").trim();
+  const tier = (d.requested_tier||"").trim();
+  const notes = (d.notes||"").trim();
+  const allowed = {freeze:"Freeze membership", pause:"Pause membership", tier_change:"Tier change"};
+  if(!first || !last) return show("Enter your first and last name.");
+  if(phone.replace(/\D/g,"").length < 10) return show("Enter a mobile number we can reach you at.");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show("Enter a valid email.");
+  if(!current) return show("Choose your current membership.");
+  if(!allowed[type]) return show("Choose a freeze, a pause, or a tier change.");
+  if(type==="tier_change" && !tier) return show("Choose the tier you would like to move to.");
+  if(start && end && type!=="tier_change" && end < start) return show("The end date needs to be on or after the start date.");
+  if(notes.length > 500) return show("Please keep notes to 500 characters, and leave out medical details.");
+  if(!f.contact_consent || !f.contact_consent.checked) return show("Confirm that the front desk may contact you about this request.");
+  if(err) err.textContent = "";
+  const payload = {
+    kind:"membership_request",
+    first_name:first,
+    last_name:last,
+    phone:phone,
+    email:email,
+    current_membership:current,
+    request_type:type,
+    request_label:allowed[type],
+    preferred_start:start,
+    preferred_end:type==="tier_change" ? "" : end,
+    requested_tier:type==="tier_change" ? tier : "",
+    notes:notes,
+    contact_consent:true
+  };
+  const btn = f.querySelector("button[type=submit]");
+  if(btn){ btn.disabled = true; btn.textContent = "Sending…"; }
+  const ok = await sendLead(payload);
+  const html = ok
+    ? `<div class="done"><div style="font-size:34px">✓</div><b>Request received.</b><p>EdenCare 360's front desk will review this and follow up with you. This request does not change your Aesthetic Record membership or billing.</p><button class="btn ghost block" type="button" onclick="closeSheet()">Close</button></div>`
+    : `<div class="done"><b>We couldn't send that just now.</b><p>Call or text the front desk at <a href="tel:+15412037533">(541) 203-7533</a> and they will help with the freeze, pause, or tier change.</p><button class="btn block" type="button" onclick="openMembershipRequest()">Try again</button></div>`;
+  if(f.parentElement) f.parentElement.innerHTML = html;
+  else f.outerHTML = html;
+  return ok;
 };

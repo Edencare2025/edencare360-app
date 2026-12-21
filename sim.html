@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b35b13">
+<meta name="theme-color" content="#8D5120">
 <title>Preview Your Results | EdenCare 360</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#b35b13;--dark:#2b1d14;--cream:#faf6f1;--sand:#efe3d3;--ink:#2a2420;--muted:#76695f;--line:#e8ddd0}
+:root{--brand:#8D5120;--brand2:#7D4D0E;--gold:#F1C182;--dark:#171717;--cream:#FBF6EF;--sand:#F6EBD9;--ink:#171717;--muted:#6F645C;--line:#E8DDD0}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Roboto,system-ui,sans-serif;background:#ece5dc;color:var(--ink);display:flex;justify-content:center}
+body{font-family:Roboto,system-ui,sans-serif;background:#F3EBE3;color:var(--ink);display:flex;justify-content:center}
 .app{width:100%;max-width:460px;min-height:100vh;background:var(--cream);padding-bottom:40px}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
 header a.back{font-size:22px;color:var(--brand);text-decoration:none;padding-right:4px}
@@ -65,15 +65,44 @@ input.age{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:1
 .recs .item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .recs .item:last-child{border:none}
 .recs small{display:block;color:var(--muted);font-size:12px}
+.ba{position:relative;height:320px;border-radius:20px;overflow:hidden;background:var(--dark);margin-bottom:8px;touch-action:none;user-select:none;cursor:ew-resize}
+.ba img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.ba-before{filter:saturate(.45) contrast(.92) brightness(.82)}
+.ba-after{position:absolute;top:0;right:0;bottom:0;left:50%;overflow:hidden}
+.ba-after img{width:200%;max-width:none;height:100%;left:-100%;filter:saturate(1.12) contrast(1.04) brightness(1.08)}
+.ba-bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--gold);transform:translateX(-50%)}
+.ba-knob{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(23,23,23,.28)}
+.ba-tag{position:absolute;top:12px;background:rgba(23,23,23,.55);color:#fff;font-size:11px;font-weight:700;letter-spacing:.4px;padding:4px 8px;border-radius:8px}
+.ba-tag.l{left:12px}.ba-tag.r{right:12px}
+.privacy{text-align:center;font-size:13px;color:var(--brand2);font-weight:500;margin-top:12px}
+html.framed header a.back{display:none}
 </style>
+<script>
+(function(){var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}if(framed)document.documentElement.classList.add("framed")})();
+</script>
 </head>
 <body>
 <div class="app">
-<header><a class="back" href="./" aria-label="Back to app">‹</a><img src="logo.png" alt=""><b>Preview Your Results</b></header>
+<header><a class="back" id="appBack" href="./" aria-label="Back to app">‹</a><img src="logo.png" alt=""><b>Preview Your Results</b></header>
 
-<!-- STEP 0: Ageless-style questions -->
-<section id="s0" class="pad">
+<section id="sWelcome" class="pad">
+  <div class="ba" role="img" aria-label="Sample before and after preview">
+    <img class="ba-before" src="hero.jpg" alt="">
+    <div class="ba-after"><img src="hero.jpg" alt=""></div>
+    <div class="ba-bar"><div class="ba-knob" aria-hidden="true">↔</div></div>
+    <span class="ba-tag l">Before</span>
+    <span class="ba-tag r">After</span>
+  </div>
+  <p class="disc" style="margin:8px 0 16px">Sample preview, not a patient result.</p>
+  <h1>See what's possible</h1>
+  <p class="sub">A few questions, then a private preview on your own photo.</p>
+  <button class="btn" id="startPreview" type="button">Your turn — see yourself →</button>
+  <p class="privacy">Private — delete it anytime</p>
   <div id="saved"></div>
+</section>
+
+<!-- Questions -->
+<section id="s0" class="pad hide">
   <div class="prog"><span id="qn">1 of 5</span><div class="pbar"><i id="pfill" style="width:20%"></i></div></div>
   <h1 id="qt">Have you had aesthetic treatments before?</h1>
   <p class="sub" id="qs">This helps us tailor your preview and plan.</p>
@@ -138,12 +167,32 @@ input.age{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:1
 <section id="sErr" class="pad hide"><div class="card"><b>We couldn't find a face in that photo.</b><p class="sub" style="margin:8px 0 12px">Try a well-lit, front-facing selfie with your whole face visible.</p><button class="btn" onclick="reset()">Try again</button></div></section>
 </div>
 
-<script src="js/lead.js?v=2"></script>
+<script>
+(function(){
+  var ba=document.querySelector(".ba"); if(!ba) return;
+  var after=ba.querySelector(".ba-after"), bar=ba.querySelector(".ba-bar"), img=after.querySelector("img");
+  function setSplit(p){
+    p=Math.max(0.12,Math.min(0.88,p));
+    after.style.left=(p*100)+"%";
+    bar.style.left=(p*100)+"%";
+    img.style.width=(100/(1-p))+"%";
+    img.style.left=(-(p/(1-p))*100)+"%";
+  }
+  function fromEvent(e){
+    var x=(e.touches?e.touches[0].clientX:e.clientX);
+    var r=ba.getBoundingClientRect();
+    setSplit((x-r.left)/r.width);
+  }
+  ba.addEventListener("pointerdown",function(e){try{ba.setPointerCapture(e.pointerId)}catch(err){} fromEvent(e)});
+  ba.addEventListener("pointermove",function(e){if(e.buttons)fromEvent(e)});
+})();
+</script>
+<script src="js/lead.js?v=3"></script>
 <script type="module">
 import {FaceLandmarker, FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs";
 
 const $=id=>document.getElementById(id);
-const show=id=>["s0","s1","s2","s3","sErr"].forEach(s=>$(s).classList.toggle("hide",s!==id));
+const show=id=>["sWelcome","s0","s1","s2","s3","sErr"].forEach(s=>$(s).classList.toggle("hide",s!==id));
 let landmarker=null, srcCanvas=null, P=null, W=0, H=0, intensity=1;
 const selected=new Set(["tox"]);
 
@@ -152,7 +201,7 @@ const TREAT=[
  {k:"lips",n:"Lip filler",t:"Revanesse Lips",p:"from $800/syringe"},
  {k:"cheeks",n:"Cheek volume",t:"Radiesse or Revanesse Versa",p:"from $750/syringe"},
  {k:"skin",n:"Smoother skin",t:"CO2 laser, microneedling or VI Peel",p:"from $300"},
- {k:"ipl",n:"Clearer tone",t:"Lumecca IPL for spots and redness",p:"Black Friday $199"},
+ {k:"ipl",n:"Clearer tone",t:"Lumecca IPL for spots and redness",p:"Full face $400"},
  {k:"eyes",n:"Brighter under-eyes",t:"PRF under-eye (EZ Gel)",p:"from $700"},
  {k:"jaw",n:"Tighter jawline",t:"Morpheus8 or QuantumRF",p:"Morpheus8 3-pack $3,000"}
 ];
@@ -191,13 +240,13 @@ const QS=[
  {t:"Which look are you going for?",s:"This sets how strong your preview looks.",r:()=>LOOKS.map(l=>`<button class="opt ${A.look===l[0]?"on":""}" data-v="${l[0]}">${l[0]}<small>${l[1]}</small></button>`).join(""),pick:v=>A.look=v,ok:()=>A.look},
  {t:"Interested in wellness too?",s:"Optional. Choose any.",multi:1,r:()=>`<div class="grid2">${WELL.map(w=>`<button class="opt ${A.wellness.includes(w)?"on":""}" data-v="${w}">${w}</button>`).join("")}</div>`,pick:v=>{if(v==="Not now"){A.wellness=[v];return}A.wellness=A.wellness.filter(x=>x!=="Not now");const i=A.wellness.indexOf(v);i>-1?A.wellness.splice(i,1):A.wellness.push(v)},ok:()=>true}
 ];
-function renderQ(){const Q=QS[q];$("qn").textContent=`${q+1} of ${QS.length}`;$("pfill").style.width=((q+1)/QS.length*100)+"%";$("qt").textContent=Q.t;$("qs").textContent=Q.s;$("qo").innerHTML=Q.r();$("qBack").style.visibility=q?"visible":"hidden"}
+function renderQ(){const Q=QS[q];$("qn").textContent=`${q+1} of ${QS.length}`;$("pfill").style.width=((q+1)/QS.length*100)+"%";$("qt").textContent=Q.t;$("qs").textContent=Q.s;$("qo").innerHTML=Q.r();$("qBack").style.visibility="visible"}
 $("qo").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;QS[q].pick(b.dataset.v);renderQ();if(!QS[q].multi&&q!==1)setTimeout(next,180)};
 function next(){if(!QS[q].ok())return;if(q<QS.length-1){q++;renderQ()}else{
   intensity=(LOOKS.find(l=>l[0]===A.look)||[0,0,1])[2];
   selected.clear();A.concerns.forEach(c=>{const k=(CONCERNS.find(x=>x[0]===c)||[])[1];if(k)selected.add(k)});if(!selected.size)selected.add("tox");
   syncChips();show("s1")}}
-$("qNext").onclick=next;$("qBack").onclick=()=>{if(q){q--;renderQ()}};
+$("qNext").onclick=next;$("qBack").onclick=()=>{if(q){q--;renderQ()}else show("sWelcome")};$("startPreview").onclick=()=>{show("s0");window.scrollTo(0,0)};
 function syncChips(){[...$("chips").children].forEach(b=>b.classList.toggle("on",selected.has(b.dataset.k)));[...$("seg").children].forEach(b=>b.classList.toggle("on",Math.abs(+b.dataset.v-intensity)<.2||(intensity===.7&&b.dataset.v==="0.6")||(intensity===1.35&&b.dataset.v==="1.4")))}
 // saved results (kept only on this phone)
 function loadSaved(){try{return JSON.parse(localStorage.getItem("eden_results")||"[]")}catch(e){return[]}}
@@ -333,7 +382,7 @@ function render(){
   // recommendations
   const chosen=TREAT.filter(t=>selected.has(t.k));
   const det=`Concerns: ${A.concerns.join(", ")||"n/a"}. Look: ${A.look}. Preview: ${chosen.map(t=>t.n).join(", ")}. Wellness: ${A.wellness.join(", ")||"none"}. Age: ${A.age||"n/a"}. Experience: ${A.exp||"n/a"}.`;
-  if(!$("consult").dataset.set){$("consult").innerHTML=window.leadFormHTML?leadFormHTML({kind:"consult_request",details:det,cta:"Send to Dr. Edwards"}):"";$("consult").dataset.set=1}
+  if(!$("consult").dataset.set){$("consult").innerHTML=window.leadFormHTML?leadFormHTML({kind:"consult_request",details:det,cta:"Send to Dr. Edwards"}):"";if(window.edenInboundRef&&edenInboundRef())$("consult").insertAdjacentHTML("beforeend",`<p class="sub" style="margin:8px 0 0">A friend's invite code will be included with this request.</p>`);$("consult").dataset.set=1}
   else{const h=$("consult").querySelector("input[name=details]");if(h)h.value=det}
   $("recs").innerHTML=chosen.length?`<b style="font-size:14px">Treatments in this preview</b>`+chosen.map(t=>`<div class="item"><div>${t.n}<small>${t.t}</small></div><div style="font-weight:600;font-size:13px;text-align:right">${t.p}</div></div>`).join(""):`<span class="sub">Choose a treatment above to see a preview.</span>`;
 }
