@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b35b13">
+<meta name="theme-color" content="#8D5120">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="icon" href="logo.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#b35b13;--brand2:#c96f22;--dark:#2b1d14;--cream:#faf6f1;--sand:#efe3d3;--sand2:#e3d0b8;--ink:#2a2420;--muted:#76695f;--line:#e8ddd0;--white:#fff;--ok:#3f6b4a}
+:root{--brand:#8D5120;--brand2:#7D4D0E;--gold:#F1C182;--coral:#B64037;--dark:#171717;--cream:#FBF6EF;--sand:#F6EBD9;--sand2:#E6D0B0;--ink:#171717;--muted:#6F645C;--line:#E8DDD0;--white:#fff;--ok:#7D4D0E}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Roboto,system-ui,sans-serif;background:#ece5dc;color:var(--ink);display:flex;justify-content:center}
+body{font-family:Roboto,system-ui,sans-serif;background:#F3EBE3;color:var(--ink);display:flex;justify-content:center}
 .app{width:100%;max-width:460px;min-height:100vh;background:var(--cream);position:relative;box-shadow:0 0 40px rgba(0,0,0,.08)}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-weight:700;color:var(--brand);font-size:19px;letter-spacing:.2px}
@@ -116,7 +116,7 @@ nav button.on{color:var(--brand);font-weight:700}
 .welcome{background:#f3f1ee;border-radius:20px;overflow:hidden;margin-top:4px}
 .welcome img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 30%}
 .wtxt{padding:18px 18px 20px}
-.wtxt h1{font-family:'Playfair Display',serif;font-size:28px;line-height:1.12;font-weight:500;margin-bottom:8px;color:#1f2a2a}
+.wtxt h1{font-family:'Playfair Display',serif;font-size:28px;line-height:1.12;font-weight:500;margin-bottom:8px;color:#171717}
 .wtxt p{font-size:14px;color:#4a4a4a;line-height:1.5;margin-bottom:14px}
 .stars2{font-size:12px;color:var(--brand);font-weight:600;margin-bottom:8px}
 .preview-cta{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#fff,var(--sand));border:1.5px solid var(--sand2)}
@@ -130,6 +130,14 @@ chat-widget{position:relative;z-index:12}
 .leadform .consent{display:flex;gap:10px;font-size:12px;line-height:1.45;color:var(--muted);background:var(--sand);padding:10px;border-radius:12px}
 .leadform .consent input{width:18px;height:18px;flex-shrink:0;accent-color:var(--brand)}
 .leadform .fine{font-size:11px;color:var(--muted)}
+.leadform textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;min-height:84px;resize:vertical}
+.form-error{font-size:12.5px;color:var(--coral);line-height:1.45}
+.form-error:empty{display:none}
+.ref-link{font-size:13.5px;line-height:1.45;word-break:break-all;background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:12px;user-select:all}
+#refVisit[hidden],#refResult[hidden]{display:none!important}
+#refCard .row{flex-wrap:wrap}
+#refCard .row>*{flex:1 1 140px}
+[data-tier-fields],[data-end-fields]{display:grid;gap:10px}
 .done{text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 16px}
 .done p{font-size:14px;color:var(--muted);margin:6px 0 12px;line-height:1.5}
 .chat{display:flex;flex-direction:column;height:78vh}
@@ -155,7 +163,8 @@ chat-widget{position:relative;z-index:12}
 <main>
 <!-- HOME -->
 <section class="view active" id="home">
-  <div class="banner" onclick="go('shop');setShop('Specials')">Black Friday specials end Nov 30. <b>Shop now</b></div>
+  <div class="banner" onclick="go('shop');setShop('Offers')">New patients: $25 toward a first treatment. <b>See offers</b></div>
+  <div id="refVisit" class="paybar" hidden>You're here with a friend's invite. It is included if you join or send a request.</div>
   <a class="paybar" href="https://pay.withcherry.com/edencare-360-medspa--wellness" target="_blank" rel="noopener"><b>Treat today. Pay later.</b> Monthly payments with Cherry. <u>Check your options</u></a>
   <div class="pad" style="padding-bottom:0">
     <div class="welcome">
@@ -195,16 +204,16 @@ chat-widget{position:relative;z-index:12}
     <div class="hscroll" id="homeMembers"></div>
     <div class="perks"><b style="font-size:13px;letter-spacing:.6px">MEMBERSHIP PERKS INCLUDE</b>
       <ul style="margin-top:6px"><li>Up to $100 towards fillers, PRP or PRF services</li><li>Up to 25% off IV therapy</li><li>Up to 15% savings on products and services</li></ul>
-      <button class="btn block" style="margin-top:10px" onclick="go('members')">Compare all 6 memberships</button>
+      <button class="btn block" style="margin-top:10px" onclick="go('members')">Compare all 5 memberships</button>
     </div>
 
     <h2>Best-selling services</h2>
     <div class="sec-sub">Member pricing shown at our top tier.</div>
     <div class="hscroll" id="homeBest"></div>
 
-    <h2>Black Friday specials</h2>
-    <div class="sec-sub">Buy by Nov 30, book any time through March.</div>
-    <div class="hscroll" id="homeSpecials"></div>
+    <h2>Featured offers</h2>
+    <div class="sec-sub">Welcome credit, a referral reward, and member perks.</div>
+    <div class="hscroll" id="homeOffers"></div>
 
     <h2>Browse by concern</h2>
     <div class="sec-sub">Not sure what you need? Start with what bothers you.</div>
@@ -219,7 +228,7 @@ chat-widget{position:relative;z-index:12}
     <h2>Visit us</h2>
     <div class="card info">
       <p><b>31978 N Lake Creek Dr, Tangent, OR 97389</b><br><span style="color:var(--muted);font-size:13px">Enter from North Lake Creek Road. There is no driveway from Hwy 99E.</span></p>
-      <div class="lbl">Hours</div><p>Tuesday to Friday, from 10 a.m.<br>Monday and Saturday by appointment only<br>Closed Sunday</p>
+      <div class="lbl">Hours</div><p>Monday: by appointment<br>Tuesday: 10:00 AM–6:00 PM<br>Wednesday to Friday: 10:00 AM–4:00 PM<br>Saturday: by appointment<br>Sunday: closed</p>
       <div class="lbl">Call or text</div><p><a href="tel:+15412037533" style="color:var(--brand);font-weight:600">(541) 203-7533</a></p>
       <div class="row" style="margin-top:12px">
         <a class="btn sm ghost" href="https://edencare360.com" target="_blank" rel="noopener">Website</a>
@@ -257,6 +266,12 @@ chat-widget{position:relative;z-index:12}
   <div class="pad">
     <h2 style="margin-top:4px">Memberships</h2>
     <div class="sec-sub">All memberships have a 3-month commitment. Join securely in our booking portal.</div>
+    <div class="card">
+      <b style="font-size:15px">Already a member?</b>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.5;margin:6px 0 12px">Request a freeze, a pause, or a move to another tier. EdenCare 360's front desk reviews it and follows up. Sending a request does not change your Aesthetic Record membership or billing.</p>
+      <button class="btn block" type="button" onclick="openMembershipRequest()">Request a membership change</button>
+      <a class="btn ghost block" id="memPortal" style="margin-top:8px" href="https://edencare360medspa.myaestheticrecord.com/online-booking/memberships" target="_blank" rel="noopener">Memberships in the booking portal</a>
+    </div>
     <div id="tierList"></div>
     <p class="note">Full terms are shown at checkout. Additional charges may apply.</p>
   </div>
@@ -277,9 +292,25 @@ chat-widget{position:relative;z-index:12}
     <div class="sec-sub">Unlocked by your total number of visits.</div>
     <div class="ladder" id="ladder"></div>
     <h2>Refer a friend</h2>
-    <div class="card">
-      <p style="font-size:14px;line-height:1.5">Earn <b>$30 in credit</b> for every friend who books and completes a treatment. Your credit is added to your Patient Wallet and applied at checkout. Your friend gets $25 off their first treatment.</p>
-      <button class="btn block" style="margin-top:12px" onclick="shareInvite()">Share EdenCare 360</button>
+    <div class="card" id="refCard">
+      <p style="font-size:14px;line-height:1.5">Earn <b>$30 in credit</b> for every friend who books and completes a treatment. Your credit is added to your Patient Wallet and applied at checkout. Your friend gets $25 toward their first treatment.</p>
+      <p class="sec-sub" style="margin-top:8px">Create a personal link so their visit is connected to you. Enter a first name, email, or mobile number, or use a simple code. The link contains a short code only, not your email or full phone number.</p>
+      <div class="leadform" style="margin-top:12px">
+        <input id="refInput" placeholder="First name, email, or phone" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" onkeydown="if(event.key==='Enter'){event.preventDefault();createPersonalRef(false)}">
+        <div class="row">
+          <button class="btn" type="button" onclick="createPersonalRef(false)">Create my link</button>
+          <button class="btn ghost" type="button" onclick="createPersonalRef(true)">Simple code</button>
+        </div>
+        <p class="form-error" id="refError" role="alert"></p>
+        <div id="refResult" hidden>
+          <div class="ref-link" id="refLink"></div>
+          <p class="fine" id="refHint"></p>
+          <div class="row">
+            <button class="btn" type="button" onclick="copyPersonalRef()">Copy invite</button>
+            <button class="btn ghost" type="button" onclick="sharePersonalRef()">Share</button>
+          </div>
+        </div>
+      </div>
     </div>
     <h2>Brand rewards that stack</h2>
     <div class="sec-sub">Free manufacturer programs you can use alongside ours.</div>
@@ -298,7 +329,7 @@ chat-widget{position:relative;z-index:12}
       <div style="font-size:14px;opacity:.9">your first treatment when you join. Free, takes 30 seconds.</div>
     </div>
     <div class="card"><b style="font-size:14px">Members get</b>
-      <ul class="perks" style="background:none;padding:6px 0 0"><li>$25 welcome credit in your Patient Wallet</li><li>Member-only texts: flash sales, early access to specials</li><li>A birthday reward every year</li><li>Visit rewards and $30 for every friend you refer</li></ul>
+      <ul class="perks" style="background:none;padding:6px 0 0"><li>$25 welcome credit in your Patient Wallet</li><li>Member messages about offers and new services</li><li>A birthday reward every year</li><li>Visit rewards and $30 for every friend you refer</li></ul>
     </div>
     <div id="joinForm"></div>
   </div>
@@ -327,6 +358,7 @@ chat-widget{position:relative;z-index:12}
 <div class="toast" id="toast"></div>
 </div>
 
+<script src="js/lead.js?v=3"></script>
 <script>
 const AR="https://edencare360medspa.myaestheticrecord.com/online-booking";
 const AR_MEM=AR+"/memberships", AR_PROMO=AR+"/promotions", AR_GIFT=AR+"/giftcards";
@@ -337,7 +369,6 @@ const MEMBERS=[
  {n:"Eden Glow Beauty Bank",p:99,off:5,bank:99,desc:"Enjoy $99 in credit every month, or save it up for larger treatments, with member-only savings on your favorites.",perks:["$99 banked every month, spend it anytime","5% savings on all treatments","5% savings on all products","Sign-up bonus: B12 shot included"]},
  {n:"Eden Radiance Beauty Bank",p:149,off:10,bank:149,pop:1,desc:"Receive $149 in credit every month to use right away or save for larger treatments, plus exclusive member perks.",perks:["$149 banked every month, spend it anytime","10% savings on all treatments","10% savings on all products","Sign-up bonus: B12 shot included"]},
  {n:"Eden Elite Beauty Bank",p:199,off:15,bank:199,desc:"Our top tier. $199 in monthly credit for treatments now or later, with our best member savings.",perks:["$199 banked every month, spend it anytime","15% savings on all treatments","15% savings on all products","Sign-up bonus: B12 shot included"]},
- {n:"Weight Loss Membership",p:99,setup:150,desc:"Physician-directed oral and injectable weight management with ongoing clinical support. A medical consultation determines eligibility.",perks:["Monthly telehealth consultation","Ongoing provider check-ins","Medication priced separately"]},
  {n:"Exopod Club",p:299,desc:"Regular recovery and wellness sessions with priority booking and monthly upgrades.",perks:["4 Exopod Medical Detox sessions every month","PEMF upgrade included","10% savings on additional services and products","Priority booking","Invitations to member wellness events","Unused sessions roll over one month (up to 2)"]},
  {n:"Hormone Replacement Program",p:119,setup:150,desc:"Personalized, physician-managed bioidentical hormone therapy for women and men.",perks:["Physician-managed hormone care","Ongoing monitoring and adjustments","Medication priced separately"]}
 ];
@@ -360,8 +391,13 @@ const P=[
  ["Body & Wellness","IV Hydration","Customized drips for hydration, energy, glow and recovery.","from $199","",199,["Energy & recovery"]],
  ["Body & Wellness","IV Add-ons","B12, magnesium, vitamin C, glutathione and more.","from $30","",null,["Energy & recovery"]],
  ["Body & Wellness","Vitamin B-Complex Injection","Quick energy and metabolism support.","$80","",80,["Energy & recovery"]],
- ["Weight Loss","Weight Loss (S), 10 to 12 weeks","Semaglutide vial, physician-prescribed and monitored. Consultation required.","$657","",null,["Weight"]],
- ["Weight Loss","Weight Loss (T), 10 to 12 weeks","Tirzepatide vial, physician-prescribed and monitored. Consultation required.","$857","",null,["Weight"]],
+ ["Weight Loss","Semaglutide, 0.25-0.5 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$199 / $499","",null,["Weight"]],
+ ["Weight Loss","Semaglutide, 1-1.7 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$249 / $649","",null,["Weight"]],
+ ["Weight Loss","Semaglutide, 2.4 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$279 / $699","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 2.5-5 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$279 / $749","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 7.5-10 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$329 / $849","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 12.5-15 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$379 / $950","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 15 mg weekly, 6 months","New patients who book online pay a $150 setup fee. Consult required.","$1,799","",null,["Weight"]],
  ["Packages","Collagen Renewal Series","3 microneedling sessions with HA, plus a facial.","$975","",975,["Acne scars","Texture & pores","Wrinkles & lines"]],
  ["Packages","VAMP Glow Booster Series","3 microneedling sessions with VAMP by Revanesse, plus a hydrating recovery facial.","$1,350","",1350,["Texture & pores","Wrinkles & lines"]],
  ["Packages","Microneedling + VI Peel Advanced","Resurfacing synergy for tone, texture and fine lines.","$675","",675,["Texture & pores","Dark spots & sun damage"]],
@@ -379,21 +415,17 @@ const P=[
  ["Products","Obagi Professional-C Trio Gift Set","$340 value.","$289","",null,["Dark spots & sun damage"],"$340"],
  ["Products","Obagi ELASTIderm Eye Cream","","$125","",null,["Under-eye"]]
 ];
-const SPECIALS=[
- ["IPL Photofacial","Lumecca IPL for brown spots, redness and sun damage. Full face, normally $400.","$199","$400"],
- ["SkinPen Microneedling with VAMP","For texture, pores and tone. Normally $600.","$449","$600"],
- ["VI Peel","Medical-grade peel.","$250","$300"],
- ["Dermal Filler: Buy 2 Get 1 Free","Revanesse Versa. The third syringe is free, a $750 saving.","$1,500",""],
- ["Dermal Filler: Buy 1, 2nd Half Off","Two syringes.","$1,125",""],
- ["Tox / Wrinkle Relaxer, 50 Units","50 units of neurotoxin.","$500",""],
- ["IPL + SkinPen Microneedling","Combo for tone and texture.","$549",""],
- ["VI Peel + SkinPen Microneedling","Combo resurfacing.","$475",""],
- ["Laser Hair Removal Underarms, 6 sessions","DiolazeXL diode laser.","$500",""],
- ["Laser Hair Removal Bikini, 6 sessions","DiolazeXL diode laser.","$640",""],
- ["Laser Hair Removal Full Legs, 6 sessions","DiolazeXL diode laser.","$1,200",""],
- ["Spider Veins, Small Area, 3 sessions","Vasculaze. No needles, no downtime.","$450",""],
- ["Spider Veins, Medium Area, 3 sessions","Vasculaze. No needles, no downtime.","$900",""],
- ["Spider Veins, Large Area, 3 sessions","Vasculaze. No needles, no downtime.","$1,350",""]
+// Featured offers on Home and in Shop → Offers.
+// Edit this list to change what patients see. Use a price only when it is
+// already published in this app. Leave price as "" when there is no number.
+// Do not add end dates, countdown copy, or strikethrough sale prices.
+const OFFERS=[
+ {tag:"New patients",title:"$25 welcome credit",text:"Toward your first treatment when you join Eden Rewards. It is added to your Patient Wallet and applied at checkout.",price:"$25",cta:"Claim $25",go:"join"},
+ {tag:"Referral",title:"$30 when a friend visits",text:"You receive $30 in Patient Wallet credit after a friend you refer books and completes a treatment. They receive $25 toward their first treatment.",price:"$30",cta:"Create your link",go:"rewards",focus:"refCard"},
+ {tag:"Members",title:"Beauty Bank credit",text:"Glow, Radiance, and Elite bank your monthly payment as treatment credit, with 5%, 10%, or 15% member savings.",price:"From $99/mo",cta:"Compare memberships",go:"members"},
+ {tag:"Members",title:"Member visit perks",text:"Up to $100 toward fillers, PRP, or PRF, up to 25% off IV therapy, and up to 15% off products and services.",price:"",cta:"See memberships",go:"members"},
+ {tag:"Rewards",title:"Visit rewards",text:"Wallet credit unlocks as you return, starting with $30 toward an IV hydration treatment at 2 visits. The $30 reward excludes the Wellness Optimization IV. Credits are valid for 12 months.",price:"",cta:"See the list",go:"rewards"},
+ {tag:"Financing",title:"Pay over time",text:"Cherry, Affirm, and Sunbit are available. A Cherry application uses a soft credit check and does not affect your credit score.",price:"",cta:"Check options",href:CHERRY}
 ];
 const LADDER=[
  [2,"$30 towards any IV Hydration treatment","Excludes Wellness Optimization IV"],
@@ -449,14 +481,14 @@ const QUIZ=[
  ["Thin lips or lost volume in cheeks",[["Dermal filler","Revanesse Lips or Versa, or Radiesse for collagen support. From $750."],["The Glow Lift package","Natural full-face refresh. $2,100."]]],
  ["Loose skin on face, jowls or neck",[["Morpheus8 RF microneedling","Remodels and tightens skin from within. $3,000 for 3 sessions."],["QuantumRF skin tightening","Physician-performed, with mini lipo when needed. Consult required."]]],
  ["Acne scars or rough texture",[["CO2 laser resurfacing","The gold standard for scars. From $750."],["Collagen Renewal Series","3 microneedling sessions with HA. $975."]]],
- ["Brown spots, redness or sun damage",[["Lumecca IPL photofacial","Black Friday $199 (normally $400)."],["VI Peel Precision","Targets pigment and melasma. $300."]]],
+ ["Brown spots, redness or sun damage",[["Lumecca IPL photofacial","For sun damage, spots, and redness. Full face $400."],["VI Peel Precision","Targets pigment and melasma. $300."]]],
  ["Breakouts or large pores",[["VI Peel Purify","Clears congestion and refines pores."],["Microneedling + VI Peel Purify + Peptides","$675 package."]]],
  ["Tired under-eyes",[["PRF under-eye (EZ Gel)","Regenerative treatment for hollows and crepey skin. From $700."]]],
  ["Stubborn fat (belly, arms, chin)",[["CryoShock Thermal Sculpt","Fat freezing plus heat. From $179."],["QuantumRF + mini lipo","Contouring with tightening, physician-performed."]]],
  ["Thinning hair",[["PRP/PRF hair restoration","Four-session regenerative series. $2,600."]]],
  ["Unwanted hair",[["Diolaze laser hair removal","6-session packages from $500."]]],
  ["Spider or leg veins",[["Vasculaze vein treatment","3-session packages from $450."]]],
- ["Weight loss",[["Physician-directed GLP-1 program","Weight Loss Membership $99/month plus medication. Consult required."]]],
+ ["Weight loss",[["Semaglutide","Priced by weekly dose. 0.25-0.5 mg is $199 for 1 month or $499 for 3 months. Higher doses are listed in Shop. New patients who book online pay a $150 setup fee. Consult required."],["Tirzepatide","Priced by weekly dose. 2.5-5 mg is $279 for 1 month or $749 for 3 months. Higher doses, and 15 mg weekly for 6 months at $1,799, are listed in Shop. New patients who book online pay a $150 setup fee. Consult required."]]],
  ["Low energy, menopause or hormone symptoms",[["Hormone Replacement Program","$119/month. Physician-managed."],["IV hydration or B12","Quick energy support. From $40."]]],
  ["Bladder leakage, dryness or laxity",[["EmpowerRF women's wellness","Discreet, non-surgical care. Private consult."]]]
 ];
@@ -470,9 +502,12 @@ function go(v){
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
   window.scrollTo(0,0);
-  try{if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}catch(e){}
+  try{
+    const next=location.pathname+location.search+"#"+v;
+    if(location.pathname+location.search+location.hash!==next)history.replaceState(null,"",next);
+  }catch(e){}
   if(v==="quiz")renderQuiz();
-  if(v==="join"){let m=null;try{m=JSON.parse(localStorage.getItem("eden_member")||"null")}catch(e){}$("joinForm").innerHTML=m?`<div class="done"><div style="font-size:34px">💛</div><b>You're already a member${m.first?", "+m.first:""}.</b><p>Your $25 welcome credit is applied at your first visit.</p><button class="btn ghost" onclick="localStorage.removeItem('eden_member');go('join')">Sign up someone else</button></div>`:leadFormHTML()}
+  if(v==="join"){let m=null;try{m=JSON.parse(localStorage.getItem("eden_member")||"null")}catch(e){}$("joinForm").innerHTML=m?`<div class="done"><div style="font-size:34px">💛</div><b>You're already a member${m.first?", "+m.first:""}.</b><p>Your $25 welcome credit is applied at your first visit.</p><button class="btn ghost" onclick="localStorage.removeItem('eden_member');go('join')">Sign up someone else</button></div>`:leadFormHTML()+inboundNote()}
 }
 
 function prodCard(p){
@@ -482,11 +517,22 @@ function prodCard(p){
   <div class="price">${was?`<s>${was}</s>`:""}<b>${pr}<span style="font-size:12px;font-weight:400">${unit}</span></b>${mem}</div></div>
   <div style="margin-top:10px;display:flex;justify-content:flex-end">${cat==="Products"?`<a class="btn sm" ${ext(OBAGI)}>Shop Obagi</a>`:`<a class="btn sm ghost" ${ext(CHERRY)}>Pay over time</a><a class="btn sm" style="margin-left:8px" ${ext(AR)}>Book</a>`}</div></div>`;
 }
-function specialCard(s){return `<div class="card"><span class="tag hot">Black Friday</span><div class="item"><div style="flex:1"><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="price">${s[3]?`<s>${s[3]}</s>`:""}<b>${s[2]}</b></div></div><div style="margin-top:10px;display:flex;justify-content:flex-end"><a class="btn sm ghost" ${ext(CHERRY)}>Pay over time</a><a class="btn sm" style="margin-left:8px" ${ext(AR_PROMO)}>Claim offer</a></div></div>`}
+function offerGo(view,focus){
+  go(view);
+  if(!focus)return;
+  const el=$(focus);
+  if(!el)return;
+  const y=el.getBoundingClientRect().top+window.scrollY-76;
+  window.scrollTo(0,Math.max(0,y));
+}
+function offerCard(o){
+  const action=o.go?`<button class="btn sm" type="button" onclick="offerGo('${o.go}','${o.focus||""}')">${o.cta}</button>`:`<a class="btn sm" ${ext(o.href)}>${o.cta}</a>`;
+  return `<div class="card"><span class="tag">${o.tag}</span><div class="item"><div style="flex:1"><h3>${o.title}</h3><p>${o.text}</p></div>${o.price?`<div class="price"><b>${o.price}</b></div>`:""}</div><div style="margin-top:10px;display:flex;justify-content:flex-end">${action}</div></div>`;
+}
 
-let shopTab="Specials",concern=null;
-const TABS=["Specials","Injectables","Skin","Body & Wellness","Weight Loss","Packages","Products","Gift Cards"];
-function setShop(t){shopTab=t;concern=null;renderShop()}
+let shopTab="Offers",concern=null;
+const TABS=["Offers","Injectables","Skin","Body & Wellness","Weight Loss","Packages","Products","Gift Cards"];
+function setShop(t){shopTab=t;concern=null;const s=$("shopSearch");if(s)s.value="";renderShop()}
 function renderShop(){
   $("shopTabs").innerHTML=TABS.map(t=>`<button class="chip ${t===shopTab&&!concern?"on":""}" onclick="setShop('${t}')">${t}</button>`).join("");
   $("concernFilter").innerHTML=concern?`<div class="card" style="display:flex;justify-content:space-between;align-items:center;background:var(--sand);border:none"><span style="font-size:14px">Concern: <b>${concern}</b></span><button class="btn sm ghost" onclick="concern=null;renderShop()">Clear</button></div>`:"";
@@ -494,7 +540,7 @@ function renderShop(){
   const q=($("shopSearch")&&$("shopSearch").value||"").trim().toLowerCase();
   if(q){const hits=searchP(q);h=hits.length?hits.map(prodCard).join(""):`<p class="sec-sub">No match for "${q.replace(/</g,"")}". Try another word, or <a href="#" onclick="openChat();return false">ask our concierge</a>.</p>`;$("shopList").innerHTML=h;return}
   if(concern){h=P.filter(p=>p[6].includes(concern)).map(prodCard).join("")||`<p class="sec-sub">Ask us about options for this concern.</p>`}
-  else if(shopTab==="Specials"){h=`<div class="sec-sub">Buy by November 30, book any time through March. Pay over time available.</div>`+SPECIALS.map(specialCard).join("")}
+  else if(shopTab==="Offers"){h=`<div class="sec-sub">Welcome credit, a referral reward, and member perks. Treatment prices are listed with each service. A promotion, when there is one, is shown in the booking portal with its current price.</div>`+OFFERS.map(offerCard).join("")+`<a class="btn ghost block" ${ext(AR_PROMO)}>Open the booking portal</a>`}
   else if(shopTab==="Gift Cards"){h=`<div class="card" style="text-align:center;background:linear-gradient(150deg,var(--dark),var(--brand));color:#fff;border:none;padding:28px 18px"><div style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:6px">EdenCare 360 eGift Card</div><p style="font-size:14px;opacity:.9;margin-bottom:16px">A simple way to give the perfect present. Delivered by email and redeemable on any treatment.</p><a class="btn light" ${ext(AR_GIFT)}>Buy an eGift card</a></div>`}
   else{h=P.filter(p=>p[0]===shopTab).map(prodCard).join("")}
   $("shopList").innerHTML=h;
@@ -514,7 +560,10 @@ function renderHome(){
   $("homeMembers").innerHTML=MEMBERS.map(t=>`<div class="tile mtile" onclick="go('members')"><b>${t.n}</b><div class="p">$${t.p}<span style="font-size:12px;font-weight:400">/month</span></div>${t.off?`<div class="m">${t.off}% off + $${t.bank} credit</div>`:""}</div>`).join("");
   const best=["Radiesse","Xeomin","Botox","Daxxify","Revanesse Lips"].map(n=>P.find(p=>p[1]===n));
   $("homeBest").innerHTML=best.map(p=>`<div class="tile" onclick="setShop('Injectables');go('shop')"><b>${p[1]}</b><div class="p">${p[3]}<span style="font-size:12px;font-weight:400">${p[4]}</span></div><div class="m">Members ${p[5]<50?"$"+(p[5]*.85).toFixed(2):money(p[5]*.85)}</div></div>`).join("");
-  $("homeSpecials").innerHTML=SPECIALS.slice(0,6).map(s=>`<div class="tile" onclick="setShop('Specials');go('shop')"><span class="tag hot">Deal</span><b>${s[0]}</b><div class="p">${s[2]}</div>${s[3]?`<div style="font-size:12px;color:var(--muted)"><s>${s[3]}</s></div>`:""}</div>`).join("");
+  $("homeOffers").innerHTML=OFFERS.map(o=>{
+    const click=o.go?`offerGo('${o.go}','${o.focus||""}')`:`window.open('${o.href}','_blank','noopener,noreferrer')`;
+    return `<div class="tile" onclick="${click}"><span class="tag">${o.tag}</span><b>${o.title}</b>${o.price?`<div class="p">${o.price}</div>`:""}</div>`;
+  }).join("");
   $("homeConcerns").innerHTML=CONCERNS.slice(0,12).map(c=>`<button class="chip" onclick="byConcern('${c}')">${c}</button>`).join("");
 }
 function renderDisc(){
@@ -538,9 +587,142 @@ function renderQuiz(done){
 }
 function qToggle(i){qSel.has(i)?qSel.delete(i):qSel.add(i);renderQuiz()}
 
-async function shareInvite(){
-  const txt="I love EdenCare 360 MedSpa & Wellness in Tangent. Physician-led and amazing results. New patients get $25 off their first treatment: "+AR;
-  try{await navigator.clipboard.writeText(txt);toast("Invite copied. Paste it into a text or DM.")}catch(e){sheet(`<h2>Share EdenCare 360</h2><p class="sec-sub">Copy this message:</p><div class="card" style="font-size:14px;line-height:1.5;user-select:all">${txt}</div><button class="btn block" onclick="closeSheet()">Done</button>`)}
+function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function inboundNote(){
+  let ref="";
+  try{ref=window.edenInboundRef?edenInboundRef():""}catch(e){}
+  return ref?`<p class="sec-sub" style="margin-top:10px">A friend's invite (<b>${esc(ref)}</b>) will be sent with your sign-up.</p>`:"";
+}
+function showInboundVisit(){
+  const el=$("refVisit");
+  if(!el)return;
+  let ref="";
+  try{ref=window.edenInboundRef?edenInboundRef():""}catch(e){}
+  if(!ref){el.hidden=true;return}
+  el.hidden=false;
+  el.textContent="You're here with a friend's invite ("+ref+"). It is included if you join or send a request.";
+}
+function randomRefCode(){
+  const alphabet="abcdefghjkmnpqrstuvwxyz23456789";
+  const bytes=new Uint8Array(6);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);
+  else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+  let out="";
+  for(let i=0;i<bytes.length;i++)out+=alphabet[bytes[i]%alphabet.length];
+  return out;
+}
+function codeFromInput(raw){
+  const original=(raw||"").trim();
+  if(!original)return {code:"",source:""};
+  if(original.includes("@")){
+    const local=original.split("@")[0].toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,18);
+    return {code:local,source:"email"};
+  }
+  const digits=original.replace(/\D/g,"");
+  const letters=original.replace(/[^A-Za-z]/g,"");
+  if(digits.length>=10&&letters.length===0)return {code:"p"+digits.slice(-4),source:"phone"};
+  let value=original;
+  try{value=value.normalize("NFKD")}catch(e){}
+  value=value.replace(/[\u0300-\u036f]/g,"");
+  const code=value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,24);
+  return {code,source:"name"};
+}
+function appHomeUrl(){
+  const u=new URL(location.href);
+  u.hash="";u.search="";
+  if(u.pathname.endsWith("/index.html"))u.pathname=u.pathname.slice(0,-"index.html".length);
+  return u.origin+u.pathname;
+}
+function referralUrl(code){return appHomeUrl()+"?ref="+encodeURIComponent(code)}
+function describeCode(source){
+  if(source==="random")return "This is a simple code for your link. Copy it if you want to use it again from this phone.";
+  if(source==="phone")return "Your link uses a short code from the last 4 digits. Your full number is not in the link.";
+  if(source==="email")return "Your link uses a short handle from the name in the email. The full email is not in the link.";
+  return "Your link uses a short handle from the name you entered.";
+}
+function showRefLink(code,hint){
+  $("refLink").textContent=referralUrl(code);
+  $("refResult").hidden=false;
+  if(hint)$("refHint").textContent=hint;
+}
+function createPersonalRef(random){
+  const err=$("refError");
+  let code,source;
+  if(random){code=randomRefCode();source="random"}
+  else{
+    const made=codeFromInput($("refInput").value);
+    code=made.code;source=made.source;
+    if(!code){err.textContent="Enter your first name, email, or phone, or choose a simple code.";return}
+  }
+  if(!/^[a-z0-9][a-z0-9-]{1,31}$/.test(code)){err.textContent="Use at least two letters or numbers, or choose a simple code.";return}
+  try{localStorage.setItem("eden_my_ref",code)}catch(e){}
+  err.textContent="";
+  showRefLink(code,describeCode(source));
+  toast("Your referral link is ready");
+}
+function restorePersonalRef(){
+  let code="";
+  try{code=localStorage.getItem("eden_my_ref")||""}catch(e){}
+  code=String(code).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,32);
+  if(!/^[a-z0-9][a-z0-9-]{1,31}$/.test(code))return;
+  showRefLink(code,"Your saved link on this phone.");
+}
+function inviteText(url){return "Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. New patients receive $25 toward a first treatment: "+url}
+async function copyPersonalRef(){
+  const url=($("refLink").textContent||"").trim();
+  if(!url)return;
+  const txt=inviteText(url);
+  try{await navigator.clipboard.writeText(txt);toast("Invite copied. Paste it into a text or DM.")}
+  catch(e){sheet(`<h2>Copy your invite</h2><p class="sec-sub">Select the message and copy it.</p><div class="card" style="font-size:14px;line-height:1.5;user-select:all">${esc(txt)}</div><button class="btn block" type="button" onclick="closeSheet()">Done</button>`)}
+}
+async function sharePersonalRef(){
+  const url=($("refLink").textContent||"").trim();
+  if(!url)return;
+  if(navigator.share){
+    try{await navigator.share({title:"EdenCare 360",text:"Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. New patients receive $25 toward a first treatment.",url});return}
+    catch(e){if(e&&e.name==="AbortError")return}
+  }
+  return copyPersonalRef();
+}
+function openMembershipRequest(){
+  const opts=MEMBERS.map(t=>`<option value="${esc(t.n)}">${esc(t.n)}</option>`).join("");
+  sheet(`<h2>Membership request</h2>
+  <p class="sec-sub">Freeze, pause, or move to another tier. EdenCare 360's front desk reviews this and follows up. It does not change your Aesthetic Record membership or billing.</p>
+  <form class="leadform" onsubmit="event.preventDefault();submitMembershipRequest(this)">
+    <div class="row"><input name="first_name" placeholder="First name" required autocomplete="given-name" maxlength="40"><input name="last_name" placeholder="Last name" required autocomplete="family-name" maxlength="40"></div>
+    <input name="phone" type="tel" placeholder="Mobile number" required autocomplete="tel" maxlength="20" inputmode="tel">
+    <input name="email" type="email" placeholder="Email" required autocomplete="email" maxlength="80">
+    <label class="lbl">Current membership</label>
+    <select name="current_membership" required><option value="">Select your membership</option>${opts}<option value="Other / I'm not sure">Other / I'm not sure</option></select>
+    <label class="lbl">Request</label>
+    <select name="request_type" required onchange="toggleTierFields(this.form)"><option value="">What do you need?</option><option value="freeze">Freeze membership</option><option value="pause">Pause membership</option><option value="tier_change">Change tier</option></select>
+    <div data-tier-fields style="display:none">
+      <label class="lbl">Requested tier</label>
+      <select name="requested_tier"><option value="">Select a tier</option>${opts}</select>
+    </div>
+    <label class="lbl" data-start-label>Preferred start date (optional)</label>
+    <input name="preferred_start" type="date">
+    <div data-end-fields>
+      <label class="lbl">Preferred end date (optional)</label>
+      <input name="preferred_end" type="date">
+    </div>
+    <label class="lbl">Notes (optional)</label>
+    <textarea name="notes" maxlength="500" placeholder="Anything the front desk should know. Please don't include medical details."></textarea>
+    <label class="consent"><input type="checkbox" name="contact_consent" required> <span>EdenCare 360 may contact me about this request. This is not a marketing sign-up.</span></label>
+    <p class="form-error" role="alert"></p>
+    <p class="fine">The front desk confirms any change. Your membership and billing in Aesthetic Record stay as they are until then.</p>
+    <button class="btn block" type="submit">Submit request</button>
+  </form>`);
+}
+function toggleTierFields(f){
+  if(!f)return;
+  const type=f.request_type.value;
+  const tier=f.querySelector("[data-tier-fields]");
+  const end=f.querySelector("[data-end-fields]");
+  const startLbl=f.querySelector("[data-start-label]");
+  if(tier)tier.style.display=type==="tier_change"?"grid":"none";
+  if(end)end.style.display=type==="tier_change"?"none":"grid";
+  if(startLbl)startLbl.textContent=type==="tier_change"?"Preferred effective date (optional)":"Preferred start date (optional)";
 }
 function openInstall(){sheet(`<h2>Add to your home screen</h2>
 <div class="card"><b>iPhone (Safari)</b><p style="font-size:14px;line-height:1.6;margin-top:6px">1. Tap the Share button<br>2. Tap "Add to Home Screen"<br>3. Tap "Add"</p></div>
@@ -570,7 +752,7 @@ function openProd(i){const p=P[i];const [cat,n,d,pr,unit,num,con,was]=p;
 let chatLog=[];
 function openChat(){sheet(`<div class="chat"><div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:16px">Ask Eden</b><div style="font-size:11.5px;color:var(--muted)">Your EdenCare 360 concierge · general info only, please don't share health details</div></div><button class="btn sm ghost" onclick="closeSheet()">Close</button></div><div class="msgs" id="msgs"></div><div class="qr" id="qr"></div><form onsubmit="event.preventDefault();const v=this.q.value.trim();if(v){this.q.value='';ask(v)}"><input name="q" placeholder="Ask about prices, specials, hours…" autocomplete="off"><button class="btn sm">Send</button></form></div>`);
   $("msgs").innerHTML="";if(!chatLog.length)greet();else{chatLog.forEach(m=>$("msgs").insertAdjacentHTML("beforeend",m));quick(MAINQ)}}
-const MAINQ=["Find a treatment","Prices","Black Friday specials","Memberships","Financing","Preview my results","Hours & location","Book"];
+const MAINQ=["Find a treatment","Prices","Current offers","Memberships","Financing","Preview my results","Hours & location","Book"];
 function addMsg(html,who){const m=`<div class="bub ${who}">${html}</div>`;chatLog.push(m);const el=$("msgs");if(el){el.insertAdjacentHTML("beforeend",m);el.scrollTop=el.scrollHeight}}
 function quick(arr){const el=$("qr");if(el)el.innerHTML=arr.map(t=>`<button type="button" onclick="ask(this.textContent)">${t}</button>`).join("")}
 const A=(href,t,ghost)=>`<a class="btn sm ${ghost?"ghost":""}" ${href.startsWith("http")?ext(href):`href="${href}"`}>${t}</a>`;
@@ -582,14 +764,15 @@ function ask(t){addMsg(t.replace(/</g,"&lt;"),"me");const q=t.toLowerCase();
   const qi=QUIZ.findIndex(x=>x[0].toLowerCase()===q);
   if(qi>-1){const r=QUIZ[qi][1];return bot(r.map(x=>`<b>${x[0]}</b><br><span style="font-size:13px">${x[1]}</span>`).join("<br><br>")+`<br><br><span style="font-size:12px;color:var(--muted)">Dr. Edwards confirms the right plan at your consultation. Results vary.</span>`,A(AR,"Book a consultation")+A("sim.html","✨ Preview",1)+A(CHERRY,"Pay over time",1),["Find a treatment","Prices","Back to menu"])}
   if(q==="back to menu"||/^(hi|hello|hey|menu|start)\b/.test(q))return bot("Sure, what can I help with?");
-  if(/hour|open|close|when are you|saturday|sunday|monday/.test(q))return bot("We're open <b>Tuesday to Friday from 10 a.m.</b> Monday and Saturday are by appointment only, and we're closed Sunday.",A(AR,"Book")+`<a class="btn sm ghost" href="tel:+15412037533">Call</a>`);
+  if(/hour|open|close|when are you|saturday|sunday|monday|tuesday|wednesday|thursday|friday/.test(q))return bot("<b>Monday</b> by appointment<br><b>Tuesday</b> 10:00 AM–6:00 PM<br><b>Wednesday to Friday</b> 10:00 AM–4:00 PM<br><b>Saturday</b> by appointment<br><b>Sunday</b> closed",A(AR,"Book")+`<a class="btn sm ghost" href="tel:+15412037533">Call</a>`);
   if(/where|address|location|direction|park|find you|tangent/.test(q))return bot("We're at <b>31978 N Lake Creek Dr, Tangent, OR 97389</b>. The entrance is on North Lake Creek Road; there's no driveway from Hwy 99E.",A("https://www.google.com/maps/search/?api=1&query=31978+N+Lake+Creek+Dr+Tangent+OR+97389","Directions"));
   if(/financ|cherry|affirm|sunbit|pay later|payment plan|monthly payment|afford|credit/.test(q)||q==="financing")return bot("You can pay over time three ways:<br>• <b>Cherry</b>: apply online in minutes, soft credit check<br>• <b>Affirm</b> and <b>Sunbit</b>: choose at checkout",A(CHERRY,"Apply with Cherry")+A(AR_PROMO,"Shop",1));
   if(/gift/.test(q))return bot("eGift cards are delivered by email and can be used on any treatment.",A(AR_GIFT,"Buy an eGift card"));
   if(/preview|simulat|before|after|selfie|see my results|what would i look/.test(q)||q==="preview my results")return bot("Try our free results preview. Upload a selfie and see an illustration of treatments like wrinkle relaxer, lip filler and smoother skin. Your photo stays on your phone.",A("sim.html","✨ Open preview"));
-  if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="black friday specials")return bot("Black Friday specials (buy by Nov 30, book any time through March):<br>"+SPECIALS.slice(0,6).map(x=>`• ${x[0]}: <b>${x[2]}</b>${x[3]?` <s>${x[3]}</s>`:""}`).join("<br>"),A(AR_PROMO,"See all specials")+A(CHERRY,"Pay over time",1));
-  if(/refer|reward|point|loyal/.test(q))return bot("New patients get <b>$25 off</b> their first treatment. Refer a friend and you earn <b>$30 credit</b> in your Patient Wallet after their first treatment. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();go('rewards')">See rewards</button>`);
-  if(q==="memberships"||/member|beauty bank|monthly plan|subscription/.test(q))return bot("Our Beauty Bank memberships bank your full monthly payment as credit, plus member savings:<br>• <b>Glow</b> $99/mo, 5% off<br>• <b>Radiance</b> $149/mo, 10% off<br>• <b>Elite</b> $199/mo, 15% off<br>Also: Weight Loss $99/mo, Exopod Club $299/mo, Hormone program $119/mo. All have a 3-month commitment.<br><br>About how much do you spend on treatments a month?",A(AR_MEM,"Join"),["Under $125","$125 to $175","Over $175","Back to menu"]);
+  if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="current offers")return bot("Here is what is available now:<br>• <b>$25</b> toward your first treatment when you join<br>• <b>$30</b> in Patient Wallet credit after a friend you refer completes a treatment (they receive $25)<br>• Beauty Bank memberships bank the monthly payment as credit, with 5% to 15% member savings<br><br>Seasonal prices are no longer listed. A current promotion, when there is one, is in the booking portal.",A(AR_PROMO,"Booking portal")+`<button class="btn sm ghost" onclick="closeSheet();offerGo('rewards','refCard')">Referral link</button>`);
+  if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> toward their first treatment. Share your personal link and you earn <b>$30 credit</b> in your Patient Wallet after your friend completes a treatment. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
+  if(/weight loss|semaglutide|tirzepatide|glp-?1|\bglp\b/.test(q))return bot("Semaglutide and tirzepatide are priced by weekly dose. Consult required. New patients who book online pay a $150 setup fee.<br><br><b>Semaglutide</b><br>• 0.25-0.5 mg weekly: $199 for 1 month, $499 for 3 months<br>• 1-1.7 mg weekly: $249 for 1 month, $649 for 3 months<br>• 2.4 mg weekly: $279 for 1 month, $699 for 3 months<br><br><b>Tirzepatide</b><br>• 2.5-5 mg weekly: $279 for 1 month, $749 for 3 months<br>• 7.5-10 mg weekly: $329 for 1 month, $849 for 3 months<br>• 12.5-15 mg weekly: $379 for 1 month, $950 for 3 months<br>• 15 mg weekly for 6 months: $1,799",A(AR,"Book a consultation")+`<button class="btn sm ghost" onclick="closeSheet();setShop('Weight Loss');go('shop')">See prices</button>`);
+  if(q==="memberships"||/member|beauty bank|monthly plan|subscription/.test(q))return bot("Our Beauty Bank memberships bank your full monthly payment as credit, plus member savings:<br>• <b>Glow</b> $99/mo, 5% off<br>• <b>Radiance</b> $149/mo, 10% off<br>• <b>Elite</b> $199/mo, 15% off<br>Also: Exopod Club $299/mo, Hormone program $119/mo. All have a 3-month commitment.<br><br>To freeze, pause, or change your tier, send a request and the front desk will follow up. Billing is not changed from the app.<br><br>About how much do you spend on treatments a month?",A(AR_MEM,"Join")+`<button class="btn sm ghost" onclick="closeSheet();go('members')">Request a change</button>`,["Under $125","$125 to $175","Over $175","Back to menu"]);
   if(q==="under $125")return bot("<b>Eden Glow</b> ($99/mo) is the best fit: $99 banked every month for your treatments, 5% off, and a free B12 shot when you join.",A(AR_MEM,"Join Glow"));
   if(q==="$125 to $175")return bot("<b>Eden Radiance</b> ($149/mo) is our most popular: $149 banked monthly plus 10% off treatments and products.",A(AR_MEM,"Join Radiance"));
   if(q==="over $175")return bot("<b>Eden Elite</b> ($199/mo) gives you $199 banked monthly and our best savings, 15% off.",A(AR_MEM,"Join Elite"));
@@ -600,12 +783,11 @@ function ask(t){addMsg(t.replace(/</g,"&lt;"),"me");const q=t.toLowerCase();
   bot("I'm not sure about that one, but our team can help. Call or text us at <b>(541) 203-7533</b>, or pick a topic below.",`<a class="btn sm" href="tel:+15412037533">Call</a>`+A(AR,"Book",1));
 }
 $("tierList").innerHTML=MEMBERS.map(tierCard).join("");
-renderHome();renderDisc();renderShop();renderLadder();
+renderHome();renderDisc();renderShop();renderLadder();restorePersonalRef();showInboundVisit();
 const VIEWS=["home","discover","shop","members","rewards","quiz","join"];
 function fromHash(){const h=location.hash.slice(1);if(VIEWS.includes(h))go(h)}
 window.addEventListener("hashchange",fromHash);fromHash();
 </script>
-<script src="js/lead.js?v=2"></script>
 <script>
 // Ask Eden = the LeadAR AI chat (same assistant as edencare360.com). Falls back to quick answers if it can't load.
 /* Hide LeadAR's own bubble and pop-up prompt (they cover the bottom nav on phones). "Ask Eden" opens the chat; the bubble shows only while chat is open, as its close button. */
