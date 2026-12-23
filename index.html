@@ -151,6 +151,10 @@ chat-widget{position:relative;z-index:12}
 .chat form{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
 .chat input{flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:22px;font-family:inherit;font-size:15px}
 .fin{display:block;font-size:11.5px;color:var(--brand);font-weight:600;margin-top:4px;text-decoration:none}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.socials a{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.socials svg{width:22px;height:22px;fill:currentColor}
+.socials a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
@@ -173,6 +177,7 @@ chat-widget{position:relative;z-index:12}
         <div class="stars2">★★★★★ 5.0 on Google · 30 reviews</div>
         <h1>Welcome to EdenCare 360 MedSpa</h1>
         <p>Your destination for quality healthcare. Physician-led aesthetics and wellness in Tangent, Oregon. Experience the difference today!</p>
+        <a class="btn ghost block" style="margin-bottom:10px" href="https://edencare360medspa.myaestheticrecord.com/login" target="_blank" rel="noopener noreferrer">Patient Portal / Sign Forms</a>
         <div class="row">
           <a class="btn" href="https://edencare360medspa.myaestheticrecord.com/online-booking" target="_blank" rel="noopener">Book appointment</a>
           <button class="btn ghost" onclick="go('quiz')">Find my treatment</button>
@@ -192,6 +197,7 @@ chat-widget{position:relative;z-index:12}
       <div class="item" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><h3 style="font-size:14px">Affirm</h3><p>Available at checkout.</p></div><a class="btn sm ghost" href="https://edencare360medspa.myaestheticrecord.com/online-booking/promotions" target="_blank" rel="noopener">Shop</a></div>
       <div class="item" style="padding:8px 0 0"><div><h3 style="font-size:14px">Sunbit</h3><p>Available at checkout.</p></div><a class="btn sm ghost" href="https://edencare360medspa.myaestheticrecord.com/online-booking/promotions" target="_blank" rel="noopener">Shop</a></div>
     </div>
+    <a class="btn block" style="margin-bottom:12px" href="https://pay.withcherry.com/edencare-360-medspa--wellness" target="_blank" rel="noopener noreferrer">Pay Over Time with Cherry</a>
 
     <a class="card preview-cta" href="sim.html">
       <div style="font-size:28px">✨</div>
@@ -235,8 +241,17 @@ chat-widget{position:relative;z-index:12}
         <a class="btn sm ghost" href="https://www.instagram.com/edencare360" target="_blank" rel="noopener">Instagram</a>
         <a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&query=31978+N+Lake+Creek+Dr+Tangent+OR+97389" target="_blank" rel="noopener">Directions</a>
       </div>
+      <a class="btn ghost block" style="margin-top:10px" href="https://edencare360medspa.myaestheticrecord.com/login" target="_blank" rel="noopener noreferrer">Patient Portal / Sign Forms</a>
     </div>
-    <button class="btn ghost block" onclick="openInstall()">📲 Add this app to your home screen</button>
+    <h2>Follow us</h2>
+    <div class="sec-sub">Instagram, Facebook, TikTok, and YouTube.</div>
+    <div class="socials">
+      <a href="https://www.instagram.com/edencare360/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.2 6.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg><span>Instagram</span></a>
+      <a href="https://www.facebook.com/EdenCare360" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg><span>Facebook</span></a>
+      <a href="https://tiktok.com/@edencare360medspa" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4c.4 2.4 1.8 4.2 4.2 4.6v2.5c-1.5 0-2.9-.5-4.1-1.3v5.8A5.4 5.4 0 1 1 9.2 10v2.6a2.8 2.8 0 1 0 2 2.7V4H14z"/></svg><span>TikTok</span></a>
+      <a href="https://www.youtube.com/@EdenCare360-Medspa" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 9 2 12.2 2 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM10 15.2V9.2l5.2 3-5.2 3z"/></svg><span>YouTube</span></a>
+    </div>
+    <button class="btn ghost block" style="margin-top:14px" onclick="openInstall()">📲 Add this app to your home screen</button>
   </div>
 </section>
 
