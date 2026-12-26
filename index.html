@@ -151,6 +151,22 @@ chat-widget{position:relative;z-index:12}
 .chat form{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
 .chat input{flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:22px;font-family:inherit;font-size:15px}
 .fin{display:block;font-size:11.5px;color:var(--brand);font-weight:600;margin-top:4px;text-decoration:none}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.socials a{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.socials svg{width:22px;height:22px;fill:currentColor}
+.socials a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.quick{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 12px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.quick a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:12px;background:var(--sand);color:var(--brand2);font-size:12.5px;font-weight:700;text-decoration:none;text-align:center;padding:6px 4px}
+.quick a.primary{background:var(--brand);color:#fff}
+.portal-card{display:block;margin:12px 18px 0;padding:16px;border-radius:16px;background:var(--brand);color:#fff;text-decoration:none}
+.portal-card b{display:block;font-size:16px;margin-bottom:4px}
+.portal-card span{display:block;font-size:13px;line-height:1.45;color:var(--gold)}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:12px 18px 0;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button,.jump a{white-space:nowrap;border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:20px;padding:8px 12px;font-size:13px;font-weight:600;font-family:inherit;text-decoration:none}
+.note-card{background:var(--sand);border:none}
+.bundle{background:linear-gradient(150deg,var(--dark),var(--brand));color:#fff;border:none}
+.bundle p{color:#fff;opacity:.92}
 </style>
 </head>
 <body>
@@ -159,6 +175,12 @@ chat-widget{position:relative;z-index:12}
   <div style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="EdenCare 360" style="width:40px;height:auto"><div class="logo">EdenCare 360<small>MedSpa &amp; Wellness</small></div></div>
   <div style="display:flex;gap:8px"><button class="hbtn" style="background:#fff;color:var(--brand);border:1.5px solid var(--brand)" onclick="go('join')">Join · $25</button><a class="hbtn" href="https://edencare360medspa.myaestheticrecord.com/online-booking" target="_blank" rel="noopener">Book</a></div>
 </header>
+<div class="quick" aria-label="Quick actions">
+  <a href="https://edencare360medspa.myaestheticrecord.com/online-booking" target="_blank" rel="noopener noreferrer">Book</a>
+  <a class="primary" href="https://edencare360medspa.myaestheticrecord.com/login" target="_blank" rel="noopener noreferrer">Forms</a>
+  <a href="https://pay.withcherry.com/edencare-360-medspa--wellness" target="_blank" rel="noopener noreferrer">Cherry</a>
+  <a href="tel:+15412037533">Call</a>
+</div>
 
 <main>
 <!-- HOME -->
@@ -166,6 +188,12 @@ chat-widget{position:relative;z-index:12}
   <div class="banner" onclick="go('shop');setShop('Offers')">New patients: $25 toward a first treatment. <b>See offers</b></div>
   <div id="refVisit" class="paybar" hidden>You're here with a friend's invite. It is included if you join or send a request.</div>
   <a class="paybar" href="https://pay.withcherry.com/edencare-360-medspa--wellness" target="_blank" rel="noopener"><b>Treat today. Pay later.</b> Monthly payments with Cherry. <u>Check your options</u></a>
+  <a class="portal-card" href="https://edencare360medspa.myaestheticrecord.com/login" target="_blank" rel="noopener noreferrer"><b>Patient Portal — Forms &amp; Consents</b><span>Log in to sign intake &amp; consent forms before your visit</span></a>
+  <div class="jump" aria-label="Jump to a section">
+    <button type="button" onclick="setShop('Shots');go('shop')">Vitamin &amp; Mineral Shots</button>
+    <button type="button" onclick="setShop('Veins');go('shop')">VenaSeal &amp; Veins</button>
+    <a href="https://edencare360medspa.myaestheticrecord.com/login" target="_blank" rel="noopener noreferrer">Portal / Forms</a>
+  </div>
   <div class="pad" style="padding-bottom:0">
     <div class="welcome">
       <img src="hero.jpg" alt="Smiling women with healthy skin">
@@ -192,6 +220,7 @@ chat-widget{position:relative;z-index:12}
       <div class="item" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><h3 style="font-size:14px">Affirm</h3><p>Available at checkout.</p></div><a class="btn sm ghost" href="https://edencare360medspa.myaestheticrecord.com/online-booking/promotions" target="_blank" rel="noopener">Shop</a></div>
       <div class="item" style="padding:8px 0 0"><div><h3 style="font-size:14px">Sunbit</h3><p>Available at checkout.</p></div><a class="btn sm ghost" href="https://edencare360medspa.myaestheticrecord.com/online-booking/promotions" target="_blank" rel="noopener">Shop</a></div>
     </div>
+    <a class="btn block" style="margin-bottom:12px" href="https://pay.withcherry.com/edencare-360-medspa--wellness" target="_blank" rel="noopener noreferrer">Pay Over Time with Cherry</a>
 
     <a class="card preview-cta" href="sim.html">
       <div style="font-size:28px">✨</div>
@@ -235,8 +264,17 @@ chat-widget{position:relative;z-index:12}
         <a class="btn sm ghost" href="https://www.instagram.com/edencare360" target="_blank" rel="noopener">Instagram</a>
         <a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&query=31978+N+Lake+Creek+Dr+Tangent+OR+97389" target="_blank" rel="noopener">Directions</a>
       </div>
+      <a class="btn ghost block" style="margin-top:10px" href="https://edencare360medspa.myaestheticrecord.com/login" target="_blank" rel="noopener noreferrer">Patient Portal — Forms &amp; Consents</a>
     </div>
-    <button class="btn ghost block" onclick="openInstall()">📲 Add this app to your home screen</button>
+    <h2>Follow us</h2>
+    <div class="sec-sub">Instagram, Facebook, TikTok, and YouTube.</div>
+    <div class="socials">
+      <a href="https://www.instagram.com/edencare360/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.2 6.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg><span>Instagram</span></a>
+      <a href="https://www.facebook.com/EdenCare360" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg><span>Facebook</span></a>
+      <a href="https://tiktok.com/@edencare360medspa" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4c.4 2.4 1.8 4.2 4.2 4.6v2.5c-1.5 0-2.9-.5-4.1-1.3v5.8A5.4 5.4 0 1 1 9.2 10v2.6a2.8 2.8 0 1 0 2 2.7V4H14z"/></svg><span>TikTok</span></a>
+      <a href="https://www.youtube.com/@EdenCare360-Medspa" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 9 2 12.2 2 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM10 15.2V9.2l5.2 3-5.2 3z"/></svg><span>YouTube</span></a>
+    </div>
+    <button class="btn ghost block" style="margin-top:14px" onclick="openInstall()">📲 Add this app to your home screen</button>
   </div>
 </section>
 
@@ -389,8 +427,24 @@ const P=[
  ["Body & Wellness","Exopod Medical Detox","Wellness pod session combining infrared, BioPulse and vibration for lymphatic drainage and recovery.","$199","",199,["Recovery & detox"]],
  ["Body & Wellness","CryoShock Thermal Sculpt","Fat freezing plus heat for stubborn areas, with photo tracking. Packages available.","from $179","",null,["Stubborn fat"]],
  ["Body & Wellness","IV Hydration","Customized drips for hydration, energy, glow and recovery.","from $199","",199,["Energy & recovery"]],
- ["Body & Wellness","IV Add-ons","B12, magnesium, vitamin C, glutathione and more.","from $30","",null,["Energy & recovery"]],
- ["Body & Wellness","Vitamin B-Complex Injection","Quick energy and metabolism support.","$80","",80,["Energy & recovery"]],
+ ["Shots","B12 Shot — Methylcobalamin (1 mL)","Same $40 price for everyone. No member discount.","$40","",null,["Energy & recovery"]],
+ ["Shots","Vitamin C Shot (1 mL)","","$40","",null,["Energy & recovery"]],
+ ["Shots","Mineral Blend Shot — Magnesium & Zinc (1 mL)","","$40","",null,["Energy & recovery"]],
+ ["Shots","Amino Blend Shot (1 mL)","","$40","",null,["Energy & recovery"]],
+ ["Shots","Vita Complex Shot — B Vitamins (1 mL)","","$50","",null,["Energy & recovery"]],
+ ["Shots","Lipo+ with Methyl B12 Shot (Eden Sculpt & Burn)","","$50","",null,["Energy & recovery"]],
+ ["Shots","Glutathione IM Shot","","$50","",null,["Energy & recovery"]],
+ ["Shots","NAD+ Shot (up to 200 mg)","","$79","",null,["Energy & recovery"]],
+ ["IV Add-ons","Magnesium IV Add-On","","$30","",null,["Energy & recovery"]],
+ ["IV Add-ons","Vitamin C IV Add-On","","$40","",null,["Energy & recovery"]],
+ ["IV Add-ons","Glutathione IV Add-On","","$75","",null,["Energy & recovery"]],
+ ["Veins","VenaSeal, 1 vein","Greater saphenous vein closure. Cash-pay. A separate vein consultation visit comes first. This is not booked directly online. Call or text (541) 203-7533.","$3,000","",null,[]],
+ ["Veins","VenaSeal, 2 veins","Greater saphenous vein closure. Cash-pay. A separate vein consultation visit comes first. This is not booked directly online. Call or text (541) 203-7533.","$4,500","",null,[]],
+ ["Veins","Sclerotherapy, single session","Spider and small reticular veins. No separate consultation needed. Dr. Edwards checks your veins and can treat at the same visit.","$400","",null,[]],
+ ["Veins","Sclerotherapy, 3 sessions","Spider and small reticular veins. No separate consultation needed. Dr. Edwards checks your veins and can treat at the same visit.","$1,050","",null,[]],
+ ["Veins","Vasculaze Laser, small area","3-session package.","$550","",null,[]],
+ ["Veins","Vasculaze Laser, medium area","3-session package.","$1,100","",null,[]],
+ ["Veins","Vasculaze Laser, large area","3-session package.","$1,650","",null,[]],
  ["Weight Loss","Semaglutide, 0.25-0.5 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$199 / $499","",null,["Weight"]],
  ["Weight Loss","Semaglutide, 1-1.7 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$249 / $649","",null,["Weight"]],
  ["Weight Loss","Semaglutide, 2.4 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$279 / $699","",null,["Weight"]],
@@ -447,7 +501,7 @@ const FULLSCRIPT="https://us.fullscript.com/s/eedwards1790882429/shop", GREVIEW=
 const DISC=[
  ["quantum","Quantum Skin Tightening + Mini Lipo","Next-generation QuantumRF skin tightening, performed by a board-certified physician. When fat removal is needed, Dr. Edwards adds mini liposuction of up to 500 cc in the same visit. Surgical-level contouring of the abdomen, arms, jowls and chin, with no operating room.","Book your consult"],
  ["womens","Women's Wellness with EmpowerRF","Urge and mixed incontinence, vaginal dryness and laxity are medical conditions, and they are treatable. Discreet, non-surgical care from a female board-certified physician.","Book a private consult"],
- ["veins","Spider Veins and Leg Veins","Visible leg and facial veins cleared with Vasculaze. No needles, no injections, no downtime, and physician performed.","Book a vein consult"],
+ ["veins","Vein Treatments and VenaSeal","VenaSeal for greater saphenous vein closure, sclerotherapy for spider and small reticular veins, and Vasculaze laser packages. VenaSeal starts with a separate vein consultation. Call or text (541) 203-7533.","Call or text","tel:+15412037533"],
  ["co2","CO2 Laser Resurfacing: The Gold Standard","Dramatic resurfacing for acne scars, lip lines, stretch marks and sun damage. Physician-performed fractional CO2, with an optional PRF add-on to speed healing and cut downtime.","Book now"],
  ["diolaze","Permanent Smoothness: Diolaze Laser Hair Removal","Stop shaving, stop waxing. DiolazeXL diode laser removes hair fast and comfortably, with built-in cooling and sessions quick enough for a lunch break.","Book now"],
  ["morpheus","Amplify Collagen: Morpheus8 RF Microneedling","Radiofrequency microneedling that remodels skin from within. Tightens skin, softens acne scars and refines texture on the face and body, with every treatment plan directed by Dr. Edwards.","Book now"],
@@ -487,7 +541,7 @@ const QUIZ=[
  ["Stubborn fat (belly, arms, chin)",[["CryoShock Thermal Sculpt","Fat freezing plus heat. From $179."],["QuantumRF + mini lipo","Contouring with tightening, physician-performed."]]],
  ["Thinning hair",[["PRP/PRF hair restoration","Four-session regenerative series. $2,600."]]],
  ["Unwanted hair",[["Diolaze laser hair removal","6-session packages from $500."]]],
- ["Spider or leg veins",[["Vasculaze vein treatment","3-session packages from $450."]]],
+ ["Spider or leg veins",[["Sclerotherapy","Spider and small reticular veins. $400 for one session or $1,050 for 3 sessions. No separate consultation needed."],["Vasculaze laser","3-session packages: small area $550, medium area $1,100, large area $1,650."],["VenaSeal","Greater saphenous vein closure. $3,000 for 1 vein or $4,500 for 2 veins, cash-pay. A separate vein consultation comes first. Call or text (541) 203-7533."]]],
  ["Weight loss",[["Semaglutide","Priced by weekly dose. 0.25-0.5 mg is $199 for 1 month or $499 for 3 months. Higher doses are listed in Shop. New patients who book online pay a $150 setup fee. Consult required."],["Tirzepatide","Priced by weekly dose. 2.5-5 mg is $279 for 1 month or $749 for 3 months. Higher doses, and 15 mg weekly for 6 months at $1,799, are listed in Shop. New patients who book online pay a $150 setup fee. Consult required."]]],
  ["Low energy, menopause or hormone symptoms",[["Hormone Replacement Program","$119/month. Physician-managed."],["IV hydration or B12","Quick energy support. From $40."]]],
  ["Bladder leakage, dryness or laxity",[["EmpowerRF women's wellness","Discreet, non-surgical care. Private consult."]]]
@@ -515,7 +569,7 @@ function prodCard(p){
   const mem=num&&cat!=="Products"&&cat!=="Weight Loss"?`<small>Members from ${num<50?"$"+(num*.85).toFixed(2):money(num*.85)}${unit}</small>`:"";
   return `<div class="card tap" onclick="if(!event.target.closest('a'))openProd(${P.indexOf(p)})"><div class="item"><div style="flex:1"><h3>${n}</h3>${d?`<p>${d}</p>`:""}</div>
   <div class="price">${was?`<s>${was}</s>`:""}<b>${pr}<span style="font-size:12px;font-weight:400">${unit}</span></b>${mem}</div></div>
-  <div style="margin-top:10px;display:flex;justify-content:flex-end">${cat==="Products"?`<a class="btn sm" ${ext(OBAGI)}>Shop Obagi</a>`:`<a class="btn sm ghost" ${ext(CHERRY)}>Pay over time</a><a class="btn sm" style="margin-left:8px" ${ext(AR)}>Book</a>`}</div></div>`;
+  <div style="margin-top:10px;display:flex;justify-content:flex-end">${cat==="Products"?`<a class="btn sm" ${ext(OBAGI)}>Shop Obagi</a>`:n.startsWith("VenaSeal")?`<a class="btn sm" href="tel:+15412037533">Call or text</a>`:`<a class="btn sm ghost" ${ext(CHERRY)}>Pay over time</a><a class="btn sm" style="margin-left:8px" ${ext(AR)}>Book</a>`}</div></div>`;
 }
 function offerGo(view,focus){
   go(view);
@@ -531,7 +585,7 @@ function offerCard(o){
 }
 
 let shopTab="Offers",concern=null;
-const TABS=["Offers","Injectables","Skin","Body & Wellness","Weight Loss","Packages","Products","Gift Cards"];
+const TABS=["Offers","Shots","Veins","Injectables","Skin","Body & Wellness","Weight Loss","Packages","Products","Gift Cards"];
 function setShop(t){shopTab=t;concern=null;const s=$("shopSearch");if(s)s.value="";renderShop()}
 function renderShop(){
   $("shopTabs").innerHTML=TABS.map(t=>`<button class="chip ${t===shopTab&&!concern?"on":""}" onclick="setShop('${t}')">${t}</button>`).join("");
@@ -542,6 +596,8 @@ function renderShop(){
   if(concern){h=P.filter(p=>p[6].includes(concern)).map(prodCard).join("")||`<p class="sec-sub">Ask us about options for this concern.</p>`}
   else if(shopTab==="Offers"){h=`<div class="sec-sub">Welcome credit, a referral reward, and member perks. Treatment prices are listed with each service. A promotion, when there is one, is shown in the booking portal with its current price.</div>`+OFFERS.map(offerCard).join("")+`<a class="btn ghost block" ${ext(AR_PROMO)}>Open the booking portal</a>`}
   else if(shopTab==="Gift Cards"){h=`<div class="card" style="text-align:center;background:linear-gradient(150deg,var(--dark),var(--brand));color:#fff;border:none;padding:28px 18px"><div style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:6px">EdenCare 360 eGift Card</div><p style="font-size:14px;opacity:.9;margin-bottom:16px">A simple way to give the perfect present. Delivered by email and redeemable on any treatment.</p><a class="btn light" ${ext(AR_GIFT)}>Buy an eGift card</a></div>`}
+  else if(shopTab==="Shots"){h=`<div class="card bundle"><b style="font-size:16px">Shot bundle</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">Any 3 shots for $110. $35 per additional shot. NAD+ counts as 2 shots.</p></div>`+P.filter(p=>p[0]==="Shots").map(prodCard).join("")+`<h2>IV add-ons</h2><div class="sec-sub">Added to an IV visit.</div>`+P.filter(p=>p[0]==="IV Add-ons").map(prodCard).join("")}
+  else if(shopTab==="Veins"){h=`<div class="card note-card"><b>VenaSeal</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">A separate vein consultation visit comes first. VenaSeal is not booked directly online. Call or text (541) 203-7533 to book a vein consultation. VenaSeal is the only treatment at EdenCare 360 that requires a separate consultation visit first.</p></div><div class="card note-card"><b>Sclerotherapy</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">No separate consultation needed. Dr. Edwards checks your veins and can treat at the same visit.</p></div>`+P.filter(p=>p[0]==="Veins").map(prodCard).join("")}
   else{h=P.filter(p=>p[0]===shopTab).map(prodCard).join("")}
   $("shopList").innerHTML=h;
 }
@@ -733,7 +789,7 @@ function closeSheet(){$("ov").classList.remove("show")}
 
 
 // ---------- search + treatment details ----------
-const SYN={lip:"Lips",lips:"Lips",wrinkle:"Wrinkles & lines",wrinkles:"Wrinkles & lines",lines:"Wrinkles & lines",botox:"Botox",tox:"Wrinkles & lines",scar:"Acne scars",scars:"Acne scars",acne:"Acne & breakouts",spots:"Dark spots & sun damage",sun:"Dark spots & sun damage",pigment:"Dark spots & sun damage",melasma:"Dark spots & sun damage",fat:"Stubborn fat",hair:"Hair thinning",weight:"Weight",glp:"Weight",semaglutide:"Weight",tirzepatide:"Weight",volume:"Volume loss",cheek:"Volume loss",cheeks:"Volume loss",sagging:"Sagging skin",jowl:"Sagging skin",jowls:"Sagging skin",tight:"Sagging skin",eye:"Under-eye",eyes:"Under-eye",pores:"Texture & pores",texture:"Texture & pores",energy:"Energy & recovery",iv:"Energy & recovery",detox:"Recovery & detox",sweat:"Excessive sweating"};
+const SYN={shot:"Shots",shots:"Shots",b12:"Shots",vitamin:"Shots",nad:"Shots",glutathione:"Shots",vein:"Veins",veins:"Veins",venaseal:"Veins",sclerotherapy:"Veins",vasculaze:"Veins",lip:"Lips",lips:"Lips",wrinkle:"Wrinkles & lines",wrinkles:"Wrinkles & lines",lines:"Wrinkles & lines",botox:"Botox",tox:"Wrinkles & lines",scar:"Acne scars",scars:"Acne scars",acne:"Acne & breakouts",spots:"Dark spots & sun damage",sun:"Dark spots & sun damage",pigment:"Dark spots & sun damage",melasma:"Dark spots & sun damage",fat:"Stubborn fat",hair:"Hair thinning",weight:"Weight",glp:"Weight",semaglutide:"Weight",tirzepatide:"Weight",volume:"Volume loss",cheek:"Volume loss",cheeks:"Volume loss",sagging:"Sagging skin",jowl:"Sagging skin",jowls:"Sagging skin",tight:"Sagging skin",eye:"Under-eye",eyes:"Under-eye",pores:"Texture & pores",texture:"Texture & pores",energy:"Energy & recovery",iv:"Energy & recovery",detox:"Recovery & detox",sweat:"Excessive sweating"};
 function searchP(q){q=q.toLowerCase();const words=q.split(/\s+/).filter(w=>w.length>1);
   const score=p=>{const hay=(p[1]+" "+p[2]+" "+p[0]).toLowerCase();let sc=0;words.forEach(w=>{if(hay.includes(w))sc+=2;const c=SYN[w]||SYN[w.replace(/s$/,"")];if(c&&(p[6].includes(c)||p[1]===c))sc+=1});return sc};
   return P.map(p=>[score(p),p]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);}
@@ -745,7 +801,7 @@ function openProd(i){const p=P[i];const [cat,n,d,pr,unit,num,con,was]=p;
   ${d?`<p style="font-size:14.5px;line-height:1.55;color:var(--muted)">${d}</p>`:""}
   <div style="margin-top:12px"><b style="font-size:13px;letter-spacing:.5px">HELPS WITH</b><div class="chips" style="flex-wrap:wrap;margin-top:6px">${con.map(c=>`<button class="chip" onclick="closeSheet();byConcern('${c}')">${c}</button>`).join("")}</div></div>
   ${mem}
-  <div style="display:grid;gap:8px;margin-top:12px">${cat==="Products"?`<a class="btn block" ${ext(OBAGI)}>Shop Obagi</a>`:`<a class="btn block" ${ext(AR)}>Book now</a><a class="btn ghost block" ${ext(CHERRY)}>💳 Pay over time with Cherry</a>`}${pv?`<a class="btn ghost block" href="sim.html">✨ Preview on your selfie</a>`:""}<button class="btn ghost block" onclick="closeSheet()">Close</button></div>
+  <div style="display:grid;gap:8px;margin-top:12px">${cat==="Products"?`<a class="btn block" ${ext(OBAGI)}>Shop Obagi</a>`:n.startsWith("VenaSeal")?`<a class="btn block" href="tel:+15412037533">Call or text (541) 203-7533</a><a class="btn ghost block" href="sms:+15412037533">Text the office</a>`:`<a class="btn block" ${ext(AR)}>Book now</a><a class="btn ghost block" ${ext(CHERRY)}>💳 Pay over time with Cherry</a>`}${pv?`<a class="btn ghost block" href="sim.html">✨ Preview on your selfie</a>`:""}<button class="btn ghost block" onclick="closeSheet()">Close</button></div>
   <p class="note">Final pricing is confirmed at your visit. Results vary.</p>`)}
 
 // ---------- Ask Eden concierge (free, no AI service, nothing stored) ----------
