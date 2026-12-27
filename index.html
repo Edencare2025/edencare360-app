@@ -408,7 +408,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
     <div class="ladder" id="ladder"></div>
     <h2>Refer a friend</h2>
     <div class="card" id="refCard">
-      <p style="font-size:14px;line-height:1.5">Earn <b>$50 in credit</b> for every friend who books and completes a treatment. Your credit is added to your Patient Wallet and applied at checkout. Your friend gets $10 off their first treatment.</p>
+      <p style="font-size:14px;line-height:1.5"><b>$25 credit for you, $25 off for your friend.</b> Your credit is added to your Patient Wallet after your friend books and completes a treatment, and applied at checkout.</p>
       <div class="row" style="margin-top:10px">
         <button class="btn" type="button" onclick="smsAppInvite()">Text the app</button>
         <button class="btn ghost" type="button" onclick="shareAppInvite()">Share</button>
@@ -448,7 +448,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
       <div style="font-size:14px;opacity:.9">your first treatment when you join. Free, takes 30 seconds.</div>
     </div>
     <div class="card"><b style="font-size:14px">Members get</b>
-      <ul class="perks" style="background:none;padding:6px 0 0"><li>$25 welcome credit in your Patient Wallet</li><li>Member messages about offers and new services</li><li>A birthday reward every year</li><li>Visit rewards and $50 for every friend you refer</li></ul>
+      <ul class="perks" style="background:none;padding:6px 0 0"><li>$25 welcome credit in your Patient Wallet</li><li>Member messages about offers and new services</li><li>A birthday reward every year</li><li>Visit rewards and $25 credit for you, $25 off for your friend</li></ul>
     </div>
     <div id="joinForm"></div>
   </div>
@@ -597,7 +597,7 @@ const P=[
 // Do not add end dates, countdown copy, or strikethrough sale prices.
 const OFFERS=[
  {tag:"New patients",title:"$25 welcome credit",text:"Toward your first treatment when you join Eden Rewards. It is added to your Patient Wallet and applied at checkout.",price:"$25",cta:"Claim $25",go:"join"},
- {tag:"Referral",title:"$50 when a friend visits",text:"You receive $50 in Patient Wallet credit after a friend you refer books and completes a treatment. They receive $10 off their first treatment.",price:"$50",cta:"Create your link",go:"rewards",focus:"refCard"},
+ {tag:"Referral",title:"$25 credit for you, $25 off for your friend",text:"$25 credit for you, $25 off for your friend. Your credit is added to your Patient Wallet after a friend you refer books and completes a treatment.",price:"$25",cta:"Create your link",go:"rewards",focus:"refCard"},
  {tag:"Members",title:"Beauty Bank credit",text:"Glow, Radiance, and Elite bank your monthly payment as treatment credit, with 5%, 10%, or 15% member savings.",price:"From $99/mo",cta:"Compare memberships",go:"members"},
  {tag:"Members",title:"Member visit perks",text:"Up to $100 toward fillers, PRP, or PRF, up to 25% off IV therapy, and up to 15% off products and services.",price:"",cta:"See memberships",go:"members"},
  {tag:"Rewards",title:"Visit rewards",text:"Wallet credit unlocks as you return, starting with $30 toward an IV hydration treatment at 2 visits. The $30 reward excludes the Wellness Optimization IV. Credits are valid for 12 months.",price:"",cta:"See the list",go:"rewards"},
@@ -858,14 +858,14 @@ function restorePersonalRef(){
   if(!/^[a-z0-9][a-z0-9-]{1,31}$/.test(code))return;
   showRefLink(code,"Your saved link on this phone.");
 }
-function inviteText(url){return "Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. New patients receive $10 off a first treatment: "+url}
+function inviteText(url){return "Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. $25 credit for you, $25 off for your friend: "+url}
 const APP_URL="https://app.edencare360.com";
 function appInviteText(){
   let code="";
   try{code=localStorage.getItem("eden_my_ref")||""}catch(e){}
   code=String(code).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,32);
   const url=/^[a-z0-9][a-z0-9-]{1,31}$/.test(code)?APP_URL+"/?ref="+encodeURIComponent(code):APP_URL;
-  return "Join me at EdenCare 360. New patients receive $10 off a first treatment: "+url;
+  return "Join me at EdenCare 360. $25 credit for you, $25 off for your friend: "+url;
 }
 function smsAppInvite(){
   location.href="sms:?&body="+encodeURIComponent(appInviteText());
@@ -890,7 +890,7 @@ async function sharePersonalRef(){
   const url=($("refLink").textContent||"").trim();
   if(!url)return;
   if(navigator.share){
-    try{await navigator.share({title:"EdenCare 360",text:"Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. New patients receive $10 off a first treatment.",url});return}
+    try{await navigator.share({title:"EdenCare 360",text:"Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. $25 credit for you, $25 off for your friend.",url});return}
     catch(e){if(e&&e.name==="AbortError")return}
   }
   return copyPersonalRef();
@@ -980,8 +980,8 @@ function ask(t){addMsg(t.replace(/</g,"&lt;"),"me");const q=t.toLowerCase();
   if(/financ|cherry|affirm|sunbit|pay later|payment plan|monthly payment|afford|credit/.test(q)||q==="financing")return bot("You can pay over time three ways:<br>• <b>Cherry</b>: apply online in minutes, soft credit check<br>• <b>Affirm</b> and <b>Sunbit</b>: choose at checkout",A(CHERRY,"Apply with Cherry")+A(AR_PROMO,"Shop",1));
   if(/gift/.test(q))return bot("eGift cards are delivered by email and can be used on any treatment.",A(AR_GIFT,"Buy an eGift card"));
   if(/preview|simulat|before|after|selfie|see my results|what would i look/.test(q)||q==="preview my results")return bot("Try our free results preview. Upload a selfie and see an illustration of treatments like wrinkle relaxer, lip filler and smoother skin. Your photo stays on your phone.",A("sim.html","✨ Open preview"));
-  if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="current offers")return bot("Here is what is available now:<br>• <b>$25</b> welcome credit toward your first treatment when you join<br>• <b>$50</b> in Patient Wallet credit after a friend you refer completes a treatment (they receive $10 off)<br>• Beauty Bank memberships bank the monthly payment as credit, with 5% to 15% member savings. Packages do not take a member discount.<br><br>Seasonal prices are no longer listed. A current promotion, when there is one, is in the booking portal.",A(AR_PROMO,"Booking portal")+`<button class="btn sm ghost" onclick="closeSheet();offerGo('rewards','refCard')">Referral link</button>`);
-  if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> welcome credit toward their first treatment. Share your personal link and you earn <b>$50 credit</b> in your Patient Wallet after your friend completes a treatment. Your friend receives $10 off. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
+  if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="current offers")return bot("Here is what is available now:<br>• <b>$25</b> welcome credit toward your first treatment when you join<br>• <b>$25 credit for you, $25 off for your friend</b> after a friend you refer completes a treatment<br>• Beauty Bank memberships bank the monthly payment as credit, with 5% to 15% member savings. Packages do not take a member discount.<br><br>Seasonal prices are no longer listed. A current promotion, when there is one, is in the booking portal.",A(AR_PROMO,"Booking portal")+`<button class="btn sm ghost" onclick="closeSheet();offerGo('rewards','refCard')">Referral link</button>`);
+  if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> welcome credit toward their first treatment. Share your personal link: <b>$25 credit for you, $25 off for your friend</b>. Your credit is added to your Patient Wallet after your friend completes a treatment. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
   if(/weight loss|semaglutide|tirzepatide|glp-?1|\bglp\b/.test(q))return bot("Semaglutide and tirzepatide are priced by weekly dose. Consult required. New patients who book online pay a $150 setup fee.<br><br><b>Semaglutide</b><br>• 0.25-0.5 mg weekly: $199 for 1 month, $499 for 3 months<br>• 1-1.7 mg weekly: $249 for 1 month, $649 for 3 months<br>• 2.4 mg weekly: $279 for 1 month, $699 for 3 months<br><br><b>Tirzepatide</b><br>• 2.5-5 mg weekly: $279 for 1 month, $749 for 3 months<br>• 7.5-10 mg weekly: $329 for 1 month, $849 for 3 months<br>• 12.5-15 mg weekly: $379 for 1 month, $950 for 3 months<br>• 15 mg weekly for 6 months: $1,799",A(AR,"Book a consultation")+`<button class="btn sm ghost" onclick="closeSheet();setShop('Weight Loss');go('shop')">See prices</button>`);
   if(q==="memberships"||/member|beauty bank|monthly plan|subscription/.test(q))return bot("Our Beauty Bank memberships bank your full monthly payment as credit, plus member savings:<br>• <b>Glow</b> $99/mo, 5% off<br>• <b>Radiance</b> $149/mo, 10% off<br>• <b>Elite</b> $199/mo, 15% off<br>Also: Exopod Club $299/mo, Hormone program $119/mo. All have a 3-month commitment.<br><br>To freeze, pause, or change your tier, send a request and the front desk will follow up. Billing is not changed from the app.<br><br>About how much do you spend on treatments a month?",A(AR_MEM,"Join")+`<button class="btn sm ghost" onclick="closeSheet();go('members')">Request a change</button>`,["Under $125","$125 to $175","Over $175","Back to menu"]);
   if(q==="under $125")return bot("<b>Eden Glow</b> ($99/mo) is the best fit: $99 banked every month for your treatments, 5% off, and a free B12 shot when you join.",A(AR_MEM,"Join Glow"));
