@@ -4,15 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8D5120">
-<link rel="apple-touch-icon" href="logo.png">
-<link rel="icon" href="logo.png">
+<meta name="description" content="EdenCare 360 MedSpa and Wellness patient app. Book, sign forms, see prices, and earn rewards.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="EdenCare 360">
+<meta name="application-name" content="EdenCare 360">
 <title>EdenCare 360 App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#8D5120;--brand2:#7D4D0E;--gold:#F1C182;--coral:#B64037;--dark:#171717;--cream:#FBF6EF;--sand:#F6EBD9;--sand2:#E6D0B0;--ink:#171717;--muted:#6F645C;--line:#E8DDD0;--white:#fff;--ok:#7D4D0E}
+:root{--brand:#8D5120;--brand2:#7D4D0E;--gold:#F1C182;--coral:#B64037;--dark:#171717;--cream:#FAF6F0;--sand:#F6EBD9;--sand2:#E6D0B0;--ink:#171717;--muted:#6F645C;--line:#E8DDD0;--white:#fff;--ok:#7D4D0E}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Roboto,system-ui,sans-serif;background:#F3EBE3;color:var(--ink);display:flex;justify-content:center}
 .app{width:100%;max-width:460px;min-height:100vh;background:var(--cream);position:relative;box-shadow:0 0 40px rgba(0,0,0,.08)}
@@ -167,6 +172,30 @@ chat-widget{position:relative;z-index:12}
 .note-card{background:var(--sand);border:none}
 .bundle{background:linear-gradient(150deg,var(--dark),var(--brand));color:#fff;border:none}
 .bundle p{color:#fff;opacity:.92}
+.install-banner{display:flex;gap:10px;align-items:center;margin:12px 18px 0;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--gold)}
+.install-banner[hidden]{display:none!important}
+.install-banner b{display:block;font-size:14px}
+.install-banner span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.wallet{margin:12px 18px 0;padding:18px 16px;border-radius:18px;background:linear-gradient(145deg,var(--dark),#4a2f1b 55%,var(--brand));color:#fff;border:1px solid var(--gold)}
+.wallet .kicker{font-size:11px;letter-spacing:1.2px;color:var(--gold);font-weight:700}
+.wallet .amt{font-family:'Playfair Display',serif;font-size:34px;margin:4px 0}
+.wallet p{font-size:13px;line-height:1.45;color:#fff;opacity:.92}
+.spot{margin:12px 18px 0;padding:18px 16px;border-radius:18px;background:linear-gradient(160deg,#fff,var(--sand));border:1.5px solid var(--gold)}
+.spot .kicker{font-size:11px;letter-spacing:1.1px;color:var(--brand2);font-weight:700}
+.spot h2{margin:6px 0 8px;font-size:24px}
+.spot p{font-size:13.5px;line-height:1.5;color:var(--ink)}
+.spot .row{margin-top:12px;flex-wrap:wrap}
+.spot .row>*{flex:1 1 120px}
+.badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag.consult{background:var(--coral);color:#fff}
+.calc input,.calc select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;margin:6px 0 10px}
+.calc-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.4}
+.calc-row:last-child{border-bottom:none}
+.calc-row b{display:block}
+.calc-row small{color:var(--muted)}
+details.guide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+details.guide summary{font-weight:700;cursor:pointer;color:var(--brand)}
+details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8px}
 </style>
 </head>
 <body>
@@ -188,17 +217,40 @@ chat-widget{position:relative;z-index:12}
   <div class="banner" onclick="go('shop');setShop('Offers')">New patients: $25 toward a first treatment. <b>See offers</b></div>
   <div id="refVisit" class="paybar" hidden>You're here with a friend's invite. It is included if you join or send a request.</div>
   <a class="paybar" href="https://pay.withcherry.com/edencare-360-medspa--wellness" target="_blank" rel="noopener"><b>Treat today. Pay later.</b> Monthly payments with Cherry. <u>Check your options</u></a>
+  <div class="install-banner" id="installBanner">
+    <div style="flex:1"><b>Add EdenCare 360 to your home screen</b><span>Opens like an app. No App Store download.</span></div>
+    <button class="btn sm" type="button" onclick="installApp()">Add</button>
+    <button class="btn sm ghost" type="button" onclick="dismissInstall()" aria-label="Dismiss">Later</button>
+  </div>
   <a class="portal-card" href="https://edencare360medspa.myaestheticrecord.com/login" target="_blank" rel="noopener noreferrer"><b>Patient Portal — Forms &amp; Consents</b><span>Log in to sign intake &amp; consent forms before your visit</span></a>
+  <div class="wallet" id="welcomeWallet">
+    <div class="kicker">EDEN REWARDS WALLET</div>
+    <div class="amt">$25 Welcome Credit</div>
+    <p>New-app welcome credit. The front desk applies it at checkout on your first treatment.</p>
+    <button class="btn light" style="margin-top:12px" type="button" onclick="go('join')">Claim $25</button>
+  </div>
+  <div class="spot" id="empowerSpot">
+    <div class="kicker">NEW YEAR SPOTLIGHT</div>
+    <h2>EmpowerRF</h2>
+    <p>Physician-led pelvic floor and intimate wellness with Dr. Edwards. No separate consultation visit is required. You can try VTone or FormaV the same day after your in-visit check. A $50 booking deposit is credited toward treatment.</p>
+    <div class="row">
+      <button class="btn" type="button" onclick="setShop('EmpowerRF');go('shop')">See the menu</button>
+      <a class="btn ghost" href="https://pay.withcherry.com/edencare-360-medspa--wellness" target="_blank" rel="noopener noreferrer">Cherry</a>
+      <a class="btn ghost" href="https://edencare360medspa.myaestheticrecord.com/online-booking" target="_blank" rel="noopener noreferrer">Book</a>
+    </div>
+  </div>
   <div class="jump" aria-label="Jump to a section">
+    <button type="button" onclick="setShop('EmpowerRF');go('shop')">EmpowerRF</button>
     <button type="button" onclick="setShop('Shots');go('shop')">Vitamin &amp; Mineral Shots</button>
     <button type="button" onclick="setShop('Veins');go('shop')">VenaSeal &amp; Veins</button>
+    <button type="button" onclick="setShop('Morpheus8');go('shop')">Morpheus8</button>
     <a href="https://edencare360medspa.myaestheticrecord.com/login" target="_blank" rel="noopener noreferrer">Portal / Forms</a>
   </div>
   <div class="pad" style="padding-bottom:0">
     <div class="welcome">
       <img src="hero.jpg" alt="Smiling women with healthy skin">
       <div class="wtxt">
-        <div class="stars2">★★★★★ 5.0 on Google · 30 reviews</div>
+        <div class="stars2">★★★★★ 5.0 on Google · 44 reviews</div>
         <h1>Welcome to EdenCare 360 MedSpa</h1>
         <p>Your destination for quality healthcare. Physician-led aesthetics and wellness in Tangent, Oregon. Experience the difference today!</p>
         <div class="row">
@@ -221,6 +273,20 @@ chat-widget{position:relative;z-index:12}
       <div class="item" style="padding:8px 0 0"><div><h3 style="font-size:14px">Sunbit</h3><p>Available at checkout.</p></div><a class="btn sm ghost" href="https://edencare360medspa.myaestheticrecord.com/online-booking/promotions" target="_blank" rel="noopener">Shop</a></div>
     </div>
     <a class="btn block" style="margin-bottom:12px" href="https://pay.withcherry.com/edencare-360-medspa--wellness" target="_blank" rel="noopener noreferrer">Pay Over Time with Cherry</a>
+    <div class="card calc" id="cherryCalc">
+      <b style="font-size:15px">Cherry monthly estimate</b>
+      <p class="sec-sub" style="margin-top:4px">A simple split for higher-ticket plans such as EmpowerRF packages, VenaSeal, or Morpheus8. Cherry confirms the real plan. 0% APR plans may be available, subject to eligibility.</p>
+      <label class="lbl" for="cherryAmount">Treatment amount</label>
+      <input id="cherryAmount" type="number" min="100" step="1" value="1597" inputmode="decimal" oninput="renderCherry()">
+      <label class="lbl" for="cherryMonths">Months</label>
+      <select id="cherryMonths" onchange="renderCherry()">
+        <option value="6">6 months</option>
+        <option value="12" selected>12 months</option>
+        <option value="18">18 months</option>
+      </select>
+      <div id="cherryOut" style="font-size:15px;font-weight:700;color:var(--brand)"></div>
+      <a class="btn ghost block" style="margin-top:10px" href="https://pay.withcherry.com/edencare-360-medspa--wellness" target="_blank" rel="noopener noreferrer">Check Cherry options</a>
+    </div>
 
     <a class="card preview-cta" href="sim.html">
       <div style="font-size:28px">✨</div>
@@ -253,6 +319,10 @@ chat-widget{position:relative;z-index:12}
       <div><div class="big-num">$25</div><div style="font-size:13px;color:var(--muted)">towards your first treatment</div></div>
       <button class="btn sm" onclick="go('join')">Claim $25</button>
     </div>
+
+    <h2>Prep and aftercare</h2>
+    <div class="sec-sub">Short notes from the practice. Dr. Edwards confirms what applies to you at your visit.</div>
+    <div id="prepGuides"></div>
 
     <h2>Visit us</h2>
     <div class="card info">
@@ -310,6 +380,13 @@ chat-widget{position:relative;z-index:12}
       <button class="btn block" type="button" onclick="openMembershipRequest()">Request a membership change</button>
       <a class="btn ghost block" id="memPortal" style="margin-top:8px" href="https://edencare360medspa.myaestheticrecord.com/online-booking/memberships" target="_blank" rel="noopener">Memberships in the booking portal</a>
     </div>
+    <div class="card calc" id="bankCalc">
+      <b style="font-size:15px">Beauty Bank savings calculator</b>
+      <p class="sec-sub" style="margin-top:4px">Enter a typical month of treatment spend. Packages do not take a member discount, so leave package amounts out of this number.</p>
+      <label class="lbl" for="spendInput">Typical monthly treatment spend</label>
+      <input id="spendInput" type="number" min="0" step="1" value="150" inputmode="decimal" oninput="renderBankCalc()">
+      <div id="bankOut"></div>
+    </div>
     <div id="tierList"></div>
     <p class="note">Full terms are shown at checkout. Additional charges may apply.</p>
   </div>
@@ -322,8 +399,8 @@ chat-widget{position:relative;z-index:12}
     <div class="sec-sub">The more you visit, the more you unlock. Rewards are added to your Patient Wallet by our front desk and applied at checkout. Wallet credits are valid for 12 months.</div>
     <div class="card" style="background:var(--dark);color:#fff;border:none">
       <div style="font-size:12px;letter-spacing:1px;opacity:.75">WELCOME REWARD</div>
-      <div style="font-size:30px;font-weight:700;margin:4px 0">$25 off</div>
-      <div style="font-size:13.5px;opacity:.85">your first treatment when you join</div>
+      <div style="font-size:30px;font-weight:700;margin:4px 0">$25 Welcome Credit</div>
+      <div style="font-size:13.5px;opacity:.85">your first treatment when you join. The front desk applies it at checkout.</div>
       <button class="btn light" style="margin-top:12px" onclick="go('join')">Join and claim $25</button>
     </div>
     <h2>Visit rewards</h2>
@@ -331,7 +408,11 @@ chat-widget{position:relative;z-index:12}
     <div class="ladder" id="ladder"></div>
     <h2>Refer a friend</h2>
     <div class="card" id="refCard">
-      <p style="font-size:14px;line-height:1.5">Earn <b>$30 in credit</b> for every friend who books and completes a treatment. Your credit is added to your Patient Wallet and applied at checkout. Your friend gets $25 toward their first treatment.</p>
+      <p style="font-size:14px;line-height:1.5">Earn <b>$50 in credit</b> for every friend who books and completes a treatment. Your credit is added to your Patient Wallet and applied at checkout. Your friend gets $10 off their first treatment.</p>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" type="button" onclick="smsAppInvite()">Text the app</button>
+        <button class="btn ghost" type="button" onclick="shareAppInvite()">Share</button>
+      </div>
       <p class="sec-sub" style="margin-top:8px">Create a personal link so their visit is connected to you. Enter a first name, email, or mobile number, or use a simple code. The link contains a short code only, not your email or full phone number.</p>
       <div class="leadform" style="margin-top:12px">
         <input id="refInput" placeholder="First name, email, or phone" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" onkeydown="if(event.key==='Enter'){event.preventDefault();createPersonalRef(false)}">
@@ -367,7 +448,7 @@ chat-widget{position:relative;z-index:12}
       <div style="font-size:14px;opacity:.9">your first treatment when you join. Free, takes 30 seconds.</div>
     </div>
     <div class="card"><b style="font-size:14px">Members get</b>
-      <ul class="perks" style="background:none;padding:6px 0 0"><li>$25 welcome credit in your Patient Wallet</li><li>Member messages about offers and new services</li><li>A birthday reward every year</li><li>Visit rewards and $30 for every friend you refer</li></ul>
+      <ul class="perks" style="background:none;padding:6px 0 0"><li>$25 welcome credit in your Patient Wallet</li><li>Member messages about offers and new services</li><li>A birthday reward every year</li><li>Visit rewards and $50 for every friend you refer</li></ul>
     </div>
     <div id="joinForm"></div>
   </div>
@@ -422,10 +503,11 @@ const P=[
  ["Skin","VI Peel","Medical-grade peels (Advance, Precision+ or Purify) for texture, tone and clarity.","$300","",300,["Texture & pores","Dark spots & sun damage","Acne & breakouts"]],
  ["Skin","Microneedling","Collagen induction for scars, fine lines and pores. With HA from $300, with VAMP $600.","from $300","",300,["Acne scars","Texture & pores","Wrinkles & lines"]],
  ["Skin","CO2 Laser Resurfacing","Physician-performed fractional CO2 for acne scars, lip lines, stretch marks and sun damage. Small area $750, face or large area $1,450.","from $750","",750,["Acne scars","Wrinkles & lines","Dark spots & sun damage"]],
- ["Skin","PRP / PRF Add-On","Pairs with CO2 laser to speed healing and reduce downtime.","$300","",300,["Acne scars"]],
- ["Skin","PRF Treatments","The premium upgrade to PRP for under-eyes, full face and hair. Under-eye $700, full face $950.","from $700","",700,["Under-eye","Hair thinning","Texture & pores"]],
- ["Body & Wellness","Exopod Medical Detox","Wellness pod session combining infrared, BioPulse and vibration for lymphatic drainage and recovery.","$199","",199,["Recovery & detox"]],
- ["Body & Wellness","CryoShock Thermal Sculpt","Fat freezing plus heat for stubborn areas, with photo tracking. Packages available.","from $179","",null,["Stubborn fat"]],
+ ["Skin","PRP Add-On with CO2","Pairs with CO2 laser to support healing.","$250","",250,["Acne scars"]],
+ ["Skin","PRF Add-On with CO2","Pairs with CO2 laser to support healing.","$300","",300,["Acne scars"]],
+ ["Skin","PRF Treatments","The premium upgrade to PRP for under-eyes, full face and hair. Under-eye $500, full face $950.","from $500","",500,["Under-eye","Hair thinning","Texture & pores"]],
+ ["Body & Wellness","Exopod Medical Detox","Wellness pod session combining infrared, BioPulse and vibration for lymphatic drainage and recovery.","$99","",99,["Recovery & detox"]],
+ ["Body & Wellness","CryoShock Thermal Sculpt","Fat freezing plus heat for stubborn areas, with photo tracking. Packages available.","$265","",265,["Stubborn fat"]],
  ["Body & Wellness","IV Hydration","Customized drips for hydration, energy, glow and recovery.","from $199","",199,["Energy & recovery"]],
  ["Shots","B12 Shot — Methylcobalamin (1 mL)","Same $40 price for everyone. No member discount.","$40","",null,["Energy & recovery"]],
  ["Shots","Vitamin C Shot (1 mL)","","$40","",null,["Energy & recovery"]],
@@ -452,18 +534,58 @@ const P=[
  ["Weight Loss","Tirzepatide, 7.5-10 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$329 / $849","",null,["Weight"]],
  ["Weight Loss","Tirzepatide, 12.5-15 mg weekly","1 month or 3 months. New patients who book online pay a $150 setup fee. Consult required.","$379 / $950","",null,["Weight"]],
  ["Weight Loss","Tirzepatide, 15 mg weekly, 6 months","New patients who book online pay a $150 setup fee. Consult required.","$1,799","",null,["Weight"]],
- ["Packages","Collagen Renewal Series","3 microneedling sessions with HA, plus a facial.","$975","",975,["Acne scars","Texture & pores","Wrinkles & lines"]],
- ["Packages","VAMP Glow Booster Series","3 microneedling sessions with VAMP by Revanesse, plus a hydrating recovery facial.","$1,350","",1350,["Texture & pores","Wrinkles & lines"]],
- ["Packages","Microneedling + VI Peel Advanced","Resurfacing synergy for tone, texture and fine lines.","$675","",675,["Texture & pores","Dark spots & sun damage"]],
- ["Packages","Microneedling + VI Peel Purify + Peptides","Targets breakouts, pores and texture.","$675","",675,["Acne & breakouts","Texture & pores"]],
- ["Packages","Microneedling + VI Peel Precision + Peptides","For pigment, melasma and sun damage.","$695","",695,["Dark spots & sun damage"]],
- ["Packages","VI Peel Advanced + Botox","Full-face VI Peel Advanced plus 30 units of neurotoxin, with aftercare and a glow recovery kit.","$675","",675,["Wrinkles & lines","Texture & pores"]],
- ["Packages","VI Peel Purify + Botox","VI Peel Purify for acne-prone skin plus 30 units of Botox, with aftercare and a glow recovery kit.","$695","",695,["Acne & breakouts","Wrinkles & lines"]],
- ["Packages","The Glow Lift","Filler package for a natural refresh.","$2,100","",2100,["Volume loss"],"$2,320"],
- ["Packages","The Sculpt Profile","Filler package for structure and contour.","$3,200","",3200,["Volume loss","Sagging skin"],"$4,000"],
- ["Packages","Total Harmony","Full-face filler rebalancing.","$4,800","",4800,["Volume loss","Sagging skin"],"$6,400+"],
- ["Packages","Exopod, 6 sessions","Six wellness pod sessions.","$900","",900,["Recovery & detox"]],
- ["Packages","PRP/PRF Hair Restoration","Four-session regenerative series for thinning hair.","$2,600","",2600,["Hair thinning"]],
+ ["Packages","Collagen Renewal Series","3 microneedling sessions with HA. Packages do not take a member discount.","$750","",null,["Acne scars","Texture & pores","Wrinkles & lines"]],
+ ["Packages","VAMP Glow Booster Series","3 microneedling sessions with VAMP by Revanesse, plus a hydrating recovery facial. Packages do not take a member discount.","$1,350","",null,["Texture & pores","Wrinkles & lines"]],
+ ["Packages","VI Peel + Microneedling","One approved combination of a VI Peel and microneedling. Packages do not take a member discount.","$550","",null,["Texture & pores","Dark spots & sun damage","Acne & breakouts"]],
+ ["Packages","VI Peel Advanced + Botox","Full-face VI Peel Advanced plus 30 units of neurotoxin, with aftercare and a glow recovery kit. Packages do not take a member discount.","$675","",null,["Wrinkles & lines","Texture & pores"]],
+ ["Packages","VI Peel + Xeomin","VI Peel plus Xeomin. Packages do not take a member discount.","$675","",null,["Wrinkles & lines","Texture & pores","Acne & breakouts"]],
+ ["Packages","The Glow Lift","Filler package for a natural refresh. Packages do not take a member discount.","$2,100","",null,["Volume loss"],"$2,320"],
+ ["Packages","The Sculpt Profile","Filler package for structure and contour. Packages do not take a member discount.","$3,200","",null,["Volume loss","Sagging skin"],"$4,000"],
+ ["Packages","Total Harmony","Full-face filler rebalancing. Packages do not take a member discount.","$4,800","",null,["Volume loss","Sagging skin"],"$6,400+"],
+ ["Packages","Exopod, 6 sessions","Six wellness pod sessions. Packages do not take a member discount.","$900","",null,["Recovery & detox"]],
+ ["Packages","PRP/PRF Hair Restoration","Four-session regenerative series for thinning hair. Packages do not take a member discount.","$2,600","",null,["Hair thinning"]],
+ ["EmpowerRF","VTone","Pelvic floor and intimate wellness session with Dr. Edwards. No separate consultation visit. Same-day visit OK after your in-visit check.","$275","",275,[]],
+ ["EmpowerRF","FormaV","Intimate wellness session with Dr. Edwards. No separate consultation visit. Same-day visit OK after your in-visit check.","$400","",400,[]],
+ ["EmpowerRF","Morpheus8V","Intimate wellness session with Dr. Edwards. No separate consultation visit is required. Candidacy is confirmed at your visit.","$950","",950,[]],
+ ["EmpowerRF","VTone, 6-session series","Six VTone sessions. Series pricing. No separate consultation visit is required.","$1,500","",null,[]],
+ ["EmpowerRF","FormaV, 3-session series","Three FormaV sessions. Series pricing. No separate consultation visit is required.","$1,050","",null,[]],
+ ["EmpowerRF","Morpheus8V, 3-session series","Three Morpheus8V sessions. Series pricing. No separate consultation visit is required.","$2,500","",null,[]],
+ ["EmpowerRF","Feminine Glow Up","EmpowerRF package. Packages do not take a member discount.","$1,597","",null,[]],
+ ["EmpowerRF","Petal Perfection","EmpowerRF package. Packages do not take a member discount.","$2,997","",null,[]],
+ ["EmpowerRF","Bloom","EmpowerRF package. Packages do not take a member discount.","$3,595","",null,[]],
+ ["EmpowerRF","Ultimate Flower Reset","EmpowerRF package. Packages do not take a member discount.","$4,697","",null,[]],
+ ["Men's TRT","Essential TRT","$147 a month. Add $50 a month when the weekly dose is over 200 mg. No TRT cream is offered.","$147","/mo",null,[]],
+ ["Men's TRT","Estrogen Control","Added to Essential TRT.","+$25","/mo",null,[]],
+ ["Men's TRT","Fertility","Added to Essential TRT.","+$75","/mo",null,[]],
+ ["Men's TRT","Enclomiphene","Monthly enclomiphene. No TRT cream is offered.","$129","/mo",null,[]],
+ ["Take-Home","BPC-157","Take-home peptide.","$249","",null,[]],
+ ["Take-Home","Wolverine","Take-home peptide.","$279","",null,[]],
+ ["Take-Home","Glow","Take-home peptide.","$279","",null,[]],
+ ["Take-Home","CJC/Ipamorelin","Take-home peptide.","$287","",null,[]],
+ ["Take-Home","NAD+ 1,000 mg","Take-home vial. The 2,000 mg vial is $358.","$179","",null,["Energy & recovery"]],
+ ["Take-Home","NAD+ 2,000 mg","Take-home vial.","$358","",null,["Energy & recovery"]],
+ ["Take-Home","Glutathione 2,000 mg","Take-home vial.","$149","",null,[]],
+ ["Take-Home","Estradiol patch, 8 patches","Take-home supply.","$149","",null,[]],
+ ["Take-Home","B12 Take-Home Vial","Take-home vial.","$79","",null,["Energy & recovery"]],
+ ["Take-Home","Lipo MIC/B12 Take-Home Vial","Take-home vial.","$99","",null,["Energy & recovery"]],
+ ["Take-Home","Supply Kit","Supplies for take-home vials.","$15","",null,[]],
+ ["Take-Home","Bacteriostatic Water","For take-home vials.","$20","",null,[]],
+ ["PRP Wellness","Women's PRP Wellness Injection","O-Shot. Physician-performed PRP wellness injection.","$1,200","",1200,[]],
+ ["PRP Wellness","Men's PRP Wellness Injection","P-Shot. Physician-performed PRP wellness injection.","$1,500","",1500,[]],
+ ["Morpheus8","Morpheus8 Face","RF microneedling for the face.","$950","",950,["Sagging skin","Acne scars","Texture & pores"]],
+ ["Morpheus8","Morpheus8 Face, 3-pack","Three face sessions. Packages do not take a member discount.","$2,400","",null,["Sagging skin","Acne scars","Texture & pores"]],
+ ["Morpheus8","Morpheus8 Face & Neck","RF microneedling for the face and neck.","$1,250","",1250,["Sagging skin","Wrinkles & lines"]],
+ ["Morpheus8","Morpheus8 Face & Neck, 3-pack","Three face and neck sessions. Packages do not take a member discount.","$3,000","",null,["Sagging skin","Wrinkles & lines"]],
+ ["Morpheus8","Morpheus8 Body, small area","RF microneedling for a small body area.","$1,200","",1200,["Sagging skin"]],
+ ["Morpheus8","Morpheus8 Body, small area, 3-pack","Three small-area body sessions. Packages do not take a member discount.","$3,300","",null,["Sagging skin"]],
+ ["Morpheus8","Morpheus8 Body, large area","RF microneedling for a large body area.","$1,500","",1500,["Sagging skin"]],
+ ["Morpheus8","Morpheus8 Body, large area, 3-pack","Three large-area body sessions. Packages do not take a member discount.","$4,300","",null,["Sagging skin"]],
+ ["Plasma IQ","Plasma IQ, single small area","Same-day visit OK. No separate consultation visit is required. A series of 2 is 10% off.","$350","",350,["Texture & pores","Wrinkles & lines"]],
+ ["Plasma IQ","Plasma IQ, upper and lower eyelids or perioral","Same-day visit OK. No separate consultation visit is required. A series of 2 is 10% off.","$700","",700,["Brows & eyes","Wrinkles & lines"]],
+ ["EZGel","EZGel, under eyes","Same-day visit OK. No separate consultation visit is required.","$795","",795,["Under-eye"]],
+ ["EZGel","EZGel, under eyes, 3-pack","Three under-eye sessions. Packages do not take a member discount. Same-day visit OK.","$2,100","",null,["Under-eye"]],
+ ["EZGel","EZGel, full face","Same-day visit OK. No separate consultation visit is required.","$1,195","",1195,["Texture & pores","Wrinkles & lines"]],
+ ["EZGel","EZGel, full face, 3-pack","Three full-face sessions. Packages do not take a member discount. Same-day visit OK.","$2,995","",null,["Texture & pores","Wrinkles & lines"]],
  ["Products","Obagi ELASTIderm Lift Up & Sculpt Moisturizer","","$135","",null,["Sagging skin"]],
  ["Products","Obagi Retinol + PHA Refining Night Cream","","$135","",null,["Texture & pores","Wrinkles & lines"]],
  ["Products","Obagi Professional-C Trio Gift Set","$340 value.","$289","",null,["Dark spots & sun damage"],"$340"],
@@ -475,7 +597,7 @@ const P=[
 // Do not add end dates, countdown copy, or strikethrough sale prices.
 const OFFERS=[
  {tag:"New patients",title:"$25 welcome credit",text:"Toward your first treatment when you join Eden Rewards. It is added to your Patient Wallet and applied at checkout.",price:"$25",cta:"Claim $25",go:"join"},
- {tag:"Referral",title:"$30 when a friend visits",text:"You receive $30 in Patient Wallet credit after a friend you refer books and completes a treatment. They receive $25 toward their first treatment.",price:"$30",cta:"Create your link",go:"rewards",focus:"refCard"},
+ {tag:"Referral",title:"$50 when a friend visits",text:"You receive $50 in Patient Wallet credit after a friend you refer books and completes a treatment. They receive $10 off their first treatment.",price:"$50",cta:"Create your link",go:"rewards",focus:"refCard"},
  {tag:"Members",title:"Beauty Bank credit",text:"Glow, Radiance, and Elite bank your monthly payment as treatment credit, with 5%, 10%, or 15% member savings.",price:"From $99/mo",cta:"Compare memberships",go:"members"},
  {tag:"Members",title:"Member visit perks",text:"Up to $100 toward fillers, PRP, or PRF, up to 25% off IV therapy, and up to 15% off products and services.",price:"",cta:"See memberships",go:"members"},
  {tag:"Rewards",title:"Visit rewards",text:"Wallet credit unlocks as you return, starting with $30 toward an IV hydration treatment at 2 visits. The $30 reward excludes the Wellness Optimization IV. Credits are valid for 12 months.",price:"",cta:"See the list",go:"rewards"},
@@ -500,9 +622,9 @@ const LADDER=[
 const FULLSCRIPT="https://us.fullscript.com/s/eedwards1790882429/shop", GREVIEW="https://share.google/C8BZkCyatR3Gd6z6Y", INSTA="https://www.instagram.com/edencare360";
 const DISC=[
  ["quantum","Quantum Skin Tightening + Mini Lipo","Next-generation QuantumRF skin tightening, performed by a board-certified physician. When fat removal is needed, Dr. Edwards adds mini liposuction of up to 500 cc in the same visit. Surgical-level contouring of the abdomen, arms, jowls and chin, with no operating room.","Book your consult"],
- ["womens","Women's Wellness with EmpowerRF","Urge and mixed incontinence, vaginal dryness and laxity are medical conditions, and they are treatable. Discreet, non-surgical care from a female board-certified physician.","Book a private consult"],
+ ["womens","Women's Wellness with EmpowerRF","Physician-led pelvic floor and intimate wellness with Dr. Edwards. No separate consultation visit is required. VTone or FormaV can be done the same day after your in-visit check. A $50 booking deposit is credited toward treatment.","See EmpowerRF","EMPOWER"],
  ["veins","Vein Treatments and VenaSeal","VenaSeal for greater saphenous vein closure, sclerotherapy for spider and small reticular veins, and Vasculaze laser packages. VenaSeal starts with a separate vein consultation. Call or text (541) 203-7533.","Call or text","tel:+15412037533"],
- ["co2","CO2 Laser Resurfacing: The Gold Standard","Dramatic resurfacing for acne scars, lip lines, stretch marks and sun damage. Physician-performed fractional CO2, with an optional PRF add-on to speed healing and cut downtime.","Book now"],
+ ["co2","CO2 Laser Resurfacing: The Gold Standard","Dramatic resurfacing for acne scars, lip lines, stretch marks and sun damage. Physician-performed fractional CO2, with an optional PRP add-on at $250 or PRF add-on at $300.","Book now"],
  ["diolaze","Permanent Smoothness: Diolaze Laser Hair Removal","Stop shaving, stop waxing. DiolazeXL diode laser removes hair fast and comfortably, with built-in cooling and sessions quick enough for a lunch break.","Book now"],
  ["morpheus","Amplify Collagen: Morpheus8 RF Microneedling","Radiofrequency microneedling that remodels skin from within. Tightens skin, softens acne scars and refines texture on the face and body, with every treatment plan directed by Dr. Edwards.","Book now"],
  ["ipl","Clearer, Brighter Skin with Lumecca IPL","Powerful IPL for sun damage, age spots, redness and rosacea. Many patients see visible clearing after a single session.","Book now"],
@@ -533,18 +655,18 @@ const CONCERNS=["Wrinkles & lines","Volume loss","Lips","Sagging skin","Texture 
 const QUIZ=[
  ["Forehead lines, frown lines or crow's feet",[["Neurotoxin (Botox, Xeomin or Daxxify)","Relaxes the muscles that cause dynamic lines. From $13 a unit."]]],
  ["Thin lips or lost volume in cheeks",[["Dermal filler","Revanesse Lips or Versa, or Radiesse for collagen support. From $750."],["The Glow Lift package","Natural full-face refresh. $2,100."]]],
- ["Loose skin on face, jowls or neck",[["Morpheus8 RF microneedling","Remodels and tightens skin from within. $3,000 for 3 sessions."],["QuantumRF skin tightening","Physician-performed, with mini lipo when needed. Consult required."]]],
- ["Acne scars or rough texture",[["CO2 laser resurfacing","The gold standard for scars. From $750."],["Collagen Renewal Series","3 microneedling sessions with HA. $975."]]],
+ ["Loose skin on face, jowls or neck",[["Morpheus8 RF microneedling","Remodels and tightens skin from within. Face $950, or $2,400 for a 3-pack."],["QuantumRF skin tightening","Physician-performed, with mini lipo when needed. Consult required."]]],
+ ["Acne scars or rough texture",[["CO2 laser resurfacing","The gold standard for scars. From $750."],["Collagen Renewal Series","3 microneedling sessions with HA. $750."]]],
  ["Brown spots, redness or sun damage",[["Lumecca IPL photofacial","For sun damage, spots, and redness. Full face $400."],["VI Peel Precision","Targets pigment and melasma. $300."]]],
- ["Breakouts or large pores",[["VI Peel Purify","Clears congestion and refines pores."],["Microneedling + VI Peel Purify + Peptides","$675 package."]]],
- ["Tired under-eyes",[["PRF under-eye (EZ Gel)","Regenerative treatment for hollows and crepey skin. From $700."]]],
- ["Stubborn fat (belly, arms, chin)",[["CryoShock Thermal Sculpt","Fat freezing plus heat. From $179."],["QuantumRF + mini lipo","Contouring with tightening, physician-performed."]]],
+ ["Breakouts or large pores",[["VI Peel Purify","Clears congestion and refines pores."],["VI Peel + Microneedling","$550 combination."]]],
+ ["Tired under-eyes",[["PRF under-eye","Regenerative treatment for hollows and crepey skin. $500."],["EZGel under eyes","$795, or $2,100 for a 3-pack. Same-day visit OK."]]],
+ ["Stubborn fat (belly, arms, chin)",[["CryoShock Thermal Sculpt","Fat freezing plus heat. $265."],["QuantumRF + mini lipo","Contouring with tightening, physician-performed."]]],
  ["Thinning hair",[["PRP/PRF hair restoration","Four-session regenerative series. $2,600."]]],
  ["Unwanted hair",[["Diolaze laser hair removal","6-session packages from $500."]]],
  ["Spider or leg veins",[["Sclerotherapy","Spider and small reticular veins. $400 for one session or $1,050 for 3 sessions. No separate consultation needed."],["Vasculaze laser","3-session packages: small area $550, medium area $1,100, large area $1,650."],["VenaSeal","Greater saphenous vein closure. $3,000 for 1 vein or $4,500 for 2 veins, cash-pay. A separate vein consultation comes first. Call or text (541) 203-7533."]]],
  ["Weight loss",[["Semaglutide","Priced by weekly dose. 0.25-0.5 mg is $199 for 1 month or $499 for 3 months. Higher doses are listed in Shop. New patients who book online pay a $150 setup fee. Consult required."],["Tirzepatide","Priced by weekly dose. 2.5-5 mg is $279 for 1 month or $749 for 3 months. Higher doses, and 15 mg weekly for 6 months at $1,799, are listed in Shop. New patients who book online pay a $150 setup fee. Consult required."]]],
  ["Low energy, menopause or hormone symptoms",[["Hormone Replacement Program","$119/month. Physician-managed."],["IV hydration or B12","Quick energy support. From $40."]]],
- ["Bladder leakage, dryness or laxity",[["EmpowerRF women's wellness","Discreet, non-surgical care. Private consult."]]]
+ ["Bladder leakage, dryness or laxity",[["EmpowerRF women's wellness","Physician-led care with Dr. Edwards. VTone $275 or FormaV $400. No separate consultation visit. Same-day visit OK after your in-visit check."]]]
 ];
 
 const $=id=>document.getElementById(id);
@@ -566,8 +688,8 @@ function go(v){
 
 function prodCard(p){
   const [cat,n,d,pr,unit,num,,was]=p;
-  const mem=num&&cat!=="Products"&&cat!=="Weight Loss"?`<small>Members from ${num<50?"$"+(num*.85).toFixed(2):money(num*.85)}${unit}</small>`:"";
-  return `<div class="card tap" onclick="if(!event.target.closest('a'))openProd(${P.indexOf(p)})"><div class="item"><div style="flex:1"><h3>${n}</h3>${d?`<p>${d}</p>`:""}</div>
+  const mem=showsMember(p)?`<small>Members from ${num<50?"$"+(num*.85).toFixed(2):money(num*.85)}${unit}</small>`:"";
+  return `<div class="card tap" onclick="if(!event.target.closest('a'))openProd(${P.indexOf(p)})"><div class="badge-row">${visitBadge(p)}</div><div class="item"><div style="flex:1"><h3>${n}</h3>${d?`<p>${d}</p>`:""}</div>
   <div class="price">${was?`<s>${was}</s>`:""}<b>${pr}<span style="font-size:12px;font-weight:400">${unit}</span></b>${mem}</div></div>
   <div style="margin-top:10px;display:flex;justify-content:flex-end">${cat==="Products"?`<a class="btn sm" ${ext(OBAGI)}>Shop Obagi</a>`:n.startsWith("VenaSeal")?`<a class="btn sm" href="tel:+15412037533">Call or text</a>`:`<a class="btn sm ghost" ${ext(CHERRY)}>Pay over time</a><a class="btn sm" style="margin-left:8px" ${ext(AR)}>Book</a>`}</div></div>`;
 }
@@ -585,10 +707,18 @@ function offerCard(o){
 }
 
 let shopTab="Offers",concern=null;
-const TABS=["Offers","Shots","Veins","Injectables","Skin","Body & Wellness","Weight Loss","Packages","Products","Gift Cards"];
+const TABS=["Offers","EmpowerRF","Morpheus8","Plasma IQ","EZGel","Men's TRT","Take-Home","PRP Wellness","Shots","Veins","Injectables","Skin","Body & Wellness","Weight Loss","Packages","Products","Gift Cards"];
+const NO_MEMBER=new Set(["Products","Weight Loss","Packages","Men's TRT","Take-Home","Shots","IV Add-ons"]);
+function isPackage(p){return p[0]==="Packages"||/package|3-pack|series|6 sessions/i.test(p[1])}
+function showsMember(p){return p[5]&&!NO_MEMBER.has(p[0])&&!isPackage(p)}
+function visitBadge(p){
+  if(p[0]==="Products"||p[0]==="Take-Home"||p[0]==="Men's TRT"||p[0]==="Weight Loss")return "";
+  if(String(p[1]).startsWith("VenaSeal"))return `<span class="tag consult">Vein Consult First</span>`;
+  return `<span class="tag">Same-Day Visit OK</span>`;
+}
 function setShop(t){shopTab=t;concern=null;const s=$("shopSearch");if(s)s.value="";renderShop()}
 function renderShop(){
-  $("shopTabs").innerHTML=TABS.map(t=>`<button class="chip ${t===shopTab&&!concern?"on":""}" onclick="setShop('${t}')">${t}</button>`).join("");
+  $("shopTabs").innerHTML=TABS.map(t=>`<button class="chip ${t===shopTab&&!concern?"on":""}" onclick='setShop(${JSON.stringify(t)})'>${t}</button>`).join("");
   $("concernFilter").innerHTML=concern?`<div class="card" style="display:flex;justify-content:space-between;align-items:center;background:var(--sand);border:none"><span style="font-size:14px">Concern: <b>${concern}</b></span><button class="btn sm ghost" onclick="concern=null;renderShop()">Clear</button></div>`:"";
   let h="";
   const q=($("shopSearch")&&$("shopSearch").value||"").trim().toLowerCase();
@@ -598,6 +728,11 @@ function renderShop(){
   else if(shopTab==="Gift Cards"){h=`<div class="card" style="text-align:center;background:linear-gradient(150deg,var(--dark),var(--brand));color:#fff;border:none;padding:28px 18px"><div style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:6px">EdenCare 360 eGift Card</div><p style="font-size:14px;opacity:.9;margin-bottom:16px">A simple way to give the perfect present. Delivered by email and redeemable on any treatment.</p><a class="btn light" ${ext(AR_GIFT)}>Buy an eGift card</a></div>`}
   else if(shopTab==="Shots"){h=`<div class="card bundle"><b style="font-size:16px">Shot bundle</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">Any 3 shots for $110. $35 per additional shot. NAD+ counts as 2 shots.</p></div>`+P.filter(p=>p[0]==="Shots").map(prodCard).join("")+`<h2>IV add-ons</h2><div class="sec-sub">Added to an IV visit.</div>`+P.filter(p=>p[0]==="IV Add-ons").map(prodCard).join("")}
   else if(shopTab==="Veins"){h=`<div class="card note-card"><b>VenaSeal</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">A separate vein consultation visit comes first. VenaSeal is not booked directly online. Call or text (541) 203-7533 to book a vein consultation. VenaSeal is the only treatment at EdenCare 360 that requires a separate consultation visit first.</p></div><div class="card note-card"><b>Sclerotherapy</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">No separate consultation needed. Dr. Edwards checks your veins and can treat at the same visit.</p></div>`+P.filter(p=>p[0]==="Veins").map(prodCard).join("")}
+  else if(shopTab==="EmpowerRF"){h=`<div class="card note-card"><b>Booking</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">No separate consultation visit is required. Dr. Edwards confirms candidacy at your visit. VTone or FormaV can be done the same day. A $50 booking deposit is credited toward treatment. Packages do not take a member discount.</p></div>`+P.filter(p=>p[0]==="EmpowerRF").map(prodCard).join("")}
+  else if(shopTab==="Men's TRT"){h=`<div class="card note-card"><b>Men's TRT</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">Essential is $147 a month, plus $50 a month when the weekly dose is over 200 mg. Estrogen control is +$25 a month. Fertility support is +$75 a month. Enclomiphene is $129 a month. No TRT cream is offered.</p></div>`+P.filter(p=>p[0]==="Men's TRT").map(prodCard).join("")}
+  else if(shopTab==="Plasma IQ"){h=`<div class="card note-card"><b>Plasma IQ</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">Same-day visit OK. No separate consultation visit is required. A series of 2 is 10% off.</p></div>`+P.filter(p=>p[0]==="Plasma IQ").map(prodCard).join("")}
+  else if(shopTab==="EZGel"){h=`<div class="card note-card"><b>EZGel</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">Same-day visit OK. No separate consultation visit is required. Packages do not take a member discount.</p></div>`+P.filter(p=>p[0]==="EZGel").map(prodCard).join("")}
+  else if(shopTab==="Packages"){h=`<div class="card note-card"><b>Packages</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">Packages do not take a member discount.</p></div>`+P.filter(p=>p[0]==="Packages").map(prodCard).join("")}
   else{h=P.filter(p=>p[0]===shopTab).map(prodCard).join("")}
   $("shopList").innerHTML=h;
 }
@@ -624,7 +759,7 @@ function renderHome(){
 }
 function renderDisc(){
   const L={OBAGI,FULLSCRIPT,CHERRY,INSTA,GREVIEW,AR};
-  $("discList").innerHTML=`<a class="card preview-cta" href="sim.html" style="margin-bottom:12px"><div style="font-size:28px">✨</div><div style="flex:1"><b style="font-size:15px">See your results first</b><br><span style="font-size:13px;color:var(--muted)">Free, private selfie preview. Your photo never leaves your phone.</span></div><span class="btn sm">Try it</span></a>`+DISC.map(d=>{const u=d[4]?(L[d[4]]||d[4]):AR;return `<div class="disc">${d[0]?`<img src="img/${d[0]}.jpg" alt="" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover">`:`<div style="height:8px;background:var(--brand)"></div>`}<div class="top"><h3>${d[1]}</h3><p>${d[2]}</p></div><div class="act"><a class="btn sm" ${ext(u)}>${d[3]}</a></div></div>`}).join("");
+  $("discList").innerHTML=`<a class="card preview-cta" href="sim.html" style="margin-bottom:12px"><div style="font-size:28px">✨</div><div style="flex:1"><b style="font-size:15px">See your results first</b><br><span style="font-size:13px;color:var(--muted)">Free, private selfie preview. Your photo never leaves your phone.</span></div><span class="btn sm">Try it</span></a>`+DISC.map(d=>{const empower=d[4]==="EMPOWER";const u=empower?"":(d[4]?(L[d[4]]||d[4]):AR);const act=empower?`<button class="btn sm" type="button" onclick="setShop('EmpowerRF');go('shop')">${d[3]}</button>`:`<a class="btn sm" ${ext(u)}>${d[3]}</a>`;return `<div class="disc">${d[0]?`<img src="img/${d[0]}.jpg" alt="" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover">`:`<div style="height:8px;background:var(--brand)"></div>`}<div class="top"><h3>${d[1]}</h3><p>${d[2]}</p></div><div class="act">${act}</div></div>`}).join("");
 }
 function renderLadder(){$("ladder").innerHTML=LADDER.map(r=>`<div class="rung"><div class="v">${r[0]} visits</div><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:""}</div>`).join("")}
 
@@ -723,7 +858,27 @@ function restorePersonalRef(){
   if(!/^[a-z0-9][a-z0-9-]{1,31}$/.test(code))return;
   showRefLink(code,"Your saved link on this phone.");
 }
-function inviteText(url){return "Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. New patients receive $25 toward a first treatment: "+url}
+function inviteText(url){return "Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. New patients receive $10 off a first treatment: "+url}
+const APP_URL="https://app.edencare360.com";
+function appInviteText(){
+  let code="";
+  try{code=localStorage.getItem("eden_my_ref")||""}catch(e){}
+  code=String(code).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,32);
+  const url=/^[a-z0-9][a-z0-9-]{1,31}$/.test(code)?APP_URL+"/?ref="+encodeURIComponent(code):APP_URL;
+  return "Join me at EdenCare 360. New patients receive $10 off a first treatment: "+url;
+}
+function smsAppInvite(){
+  location.href="sms:?&body="+encodeURIComponent(appInviteText());
+}
+async function shareAppInvite(){
+  const text=appInviteText();
+  if(navigator.share){
+    try{await navigator.share({title:"EdenCare 360",text:text,url:APP_URL});return}
+    catch(e){if(e&&e.name==="AbortError")return}
+  }
+  try{await navigator.clipboard.writeText(text);toast("Invite copied. Paste it into a text.")}
+  catch(e){sheet(`<h2>Share EdenCare 360</h2><div class="card" style="font-size:14px;line-height:1.5;user-select:all">${esc(text)}</div><button class="btn block" type="button" onclick="closeSheet()">Done</button>`)}
+}
 async function copyPersonalRef(){
   const url=($("refLink").textContent||"").trim();
   if(!url)return;
@@ -735,7 +890,7 @@ async function sharePersonalRef(){
   const url=($("refLink").textContent||"").trim();
   if(!url)return;
   if(navigator.share){
-    try{await navigator.share({title:"EdenCare 360",text:"Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. New patients receive $25 toward a first treatment.",url});return}
+    try{await navigator.share({title:"EdenCare 360",text:"Join me at EdenCare 360 MedSpa & Wellness in Tangent, Oregon. New patients receive $10 off a first treatment.",url});return}
     catch(e){if(e&&e.name==="AbortError")return}
   }
   return copyPersonalRef();
@@ -795,9 +950,9 @@ function searchP(q){q=q.toLowerCase();const words=q.split(/\s+/).filter(w=>w.len
   return P.map(p=>[score(p),p]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);}
 function previewFor(n){if(/Botox|Xeomin|Daxxify|Tox/.test(n))return"tox";if(/Lips/.test(n))return"lips";if(/Radiesse|Versa|Glow Lift|Sculpt|Harmony|Filler/.test(n))return"cheeks";if(/CO2|Microneedling|VI Peel|Collagen|VAMP/.test(n))return"skin";if(/IPL/.test(n))return"ipl";if(/PRF/.test(n))return"eyes";if(/Morpheus/.test(n))return"jaw";return null}
 function openProd(i){const p=P[i];const [cat,n,d,pr,unit,num,con,was]=p;
-  const mem=num&&cat!=="Products"&&cat!=="Weight Loss"?`<div class="card" style="background:var(--sand);border:none;margin-top:12px"><b>Member pricing</b><p style="font-size:13.5px;margin-top:4px;line-height:1.5">Glow ${num<50?"$"+(num*.95).toFixed(2):money(num*.95)} · Radiance ${num<50?"$"+(num*.9).toFixed(2):money(num*.9)} · Elite ${num<50?"$"+(num*.85).toFixed(2):money(num*.85)}${unit}</p></div>`:"";
+  const mem=showsMember(p)?`<div class="card" style="background:var(--sand);border:none;margin-top:12px"><b>Member pricing</b><p style="font-size:13.5px;margin-top:4px;line-height:1.5">Glow ${num<50?"$"+(num*.95).toFixed(2):money(num*.95)} · Radiance ${num<50?"$"+(num*.9).toFixed(2):money(num*.9)} · Elite ${num<50?"$"+(num*.85).toFixed(2):money(num*.85)}${unit}</p></div>`:(isPackage(p)?`<p class="sec-sub" style="margin-top:10px">Packages do not take a member discount.</p>`:"");
   const pv=previewFor(n);
-  sheet(`<span class="tag">${cat}</span><h2>${n}</h2><div style="font-size:22px;font-weight:700;margin:4px 0 8px">${was?`<s style="font-size:14px;color:var(--muted);font-weight:400">${was}</s> `:""}${pr}<span style="font-size:13px;font-weight:400">${unit}</span></div>
+  sheet(`<div class="badge-row">${visitBadge(p)}</div><span class="tag">${cat}</span><h2>${n}</h2><div style="font-size:22px;font-weight:700;margin:4px 0 8px">${was?`<s style="font-size:14px;color:var(--muted);font-weight:400">${was}</s> `:""}${pr}<span style="font-size:13px;font-weight:400">${unit}</span></div>
   ${d?`<p style="font-size:14.5px;line-height:1.55;color:var(--muted)">${d}</p>`:""}
   <div style="margin-top:12px"><b style="font-size:13px;letter-spacing:.5px">HELPS WITH</b><div class="chips" style="flex-wrap:wrap;margin-top:6px">${con.map(c=>`<button class="chip" onclick="closeSheet();byConcern('${c}')">${c}</button>`).join("")}</div></div>
   ${mem}
@@ -825,8 +980,8 @@ function ask(t){addMsg(t.replace(/</g,"&lt;"),"me");const q=t.toLowerCase();
   if(/financ|cherry|affirm|sunbit|pay later|payment plan|monthly payment|afford|credit/.test(q)||q==="financing")return bot("You can pay over time three ways:<br>• <b>Cherry</b>: apply online in minutes, soft credit check<br>• <b>Affirm</b> and <b>Sunbit</b>: choose at checkout",A(CHERRY,"Apply with Cherry")+A(AR_PROMO,"Shop",1));
   if(/gift/.test(q))return bot("eGift cards are delivered by email and can be used on any treatment.",A(AR_GIFT,"Buy an eGift card"));
   if(/preview|simulat|before|after|selfie|see my results|what would i look/.test(q)||q==="preview my results")return bot("Try our free results preview. Upload a selfie and see an illustration of treatments like wrinkle relaxer, lip filler and smoother skin. Your photo stays on your phone.",A("sim.html","✨ Open preview"));
-  if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="current offers")return bot("Here is what is available now:<br>• <b>$25</b> toward your first treatment when you join<br>• <b>$30</b> in Patient Wallet credit after a friend you refer completes a treatment (they receive $25)<br>• Beauty Bank memberships bank the monthly payment as credit, with 5% to 15% member savings<br><br>Seasonal prices are no longer listed. A current promotion, when there is one, is in the booking portal.",A(AR_PROMO,"Booking portal")+`<button class="btn sm ghost" onclick="closeSheet();offerGo('rewards','refCard')">Referral link</button>`);
-  if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> toward their first treatment. Share your personal link and you earn <b>$30 credit</b> in your Patient Wallet after your friend completes a treatment. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
+  if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="current offers")return bot("Here is what is available now:<br>• <b>$25</b> welcome credit toward your first treatment when you join<br>• <b>$50</b> in Patient Wallet credit after a friend you refer completes a treatment (they receive $10 off)<br>• Beauty Bank memberships bank the monthly payment as credit, with 5% to 15% member savings. Packages do not take a member discount.<br><br>Seasonal prices are no longer listed. A current promotion, when there is one, is in the booking portal.",A(AR_PROMO,"Booking portal")+`<button class="btn sm ghost" onclick="closeSheet();offerGo('rewards','refCard')">Referral link</button>`);
+  if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> welcome credit toward their first treatment. Share your personal link and you earn <b>$50 credit</b> in your Patient Wallet after your friend completes a treatment. Your friend receives $10 off. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
   if(/weight loss|semaglutide|tirzepatide|glp-?1|\bglp\b/.test(q))return bot("Semaglutide and tirzepatide are priced by weekly dose. Consult required. New patients who book online pay a $150 setup fee.<br><br><b>Semaglutide</b><br>• 0.25-0.5 mg weekly: $199 for 1 month, $499 for 3 months<br>• 1-1.7 mg weekly: $249 for 1 month, $649 for 3 months<br>• 2.4 mg weekly: $279 for 1 month, $699 for 3 months<br><br><b>Tirzepatide</b><br>• 2.5-5 mg weekly: $279 for 1 month, $749 for 3 months<br>• 7.5-10 mg weekly: $329 for 1 month, $849 for 3 months<br>• 12.5-15 mg weekly: $379 for 1 month, $950 for 3 months<br>• 15 mg weekly for 6 months: $1,799",A(AR,"Book a consultation")+`<button class="btn sm ghost" onclick="closeSheet();setShop('Weight Loss');go('shop')">See prices</button>`);
   if(q==="memberships"||/member|beauty bank|monthly plan|subscription/.test(q))return bot("Our Beauty Bank memberships bank your full monthly payment as credit, plus member savings:<br>• <b>Glow</b> $99/mo, 5% off<br>• <b>Radiance</b> $149/mo, 10% off<br>• <b>Elite</b> $199/mo, 15% off<br>Also: Exopod Club $299/mo, Hormone program $119/mo. All have a 3-month commitment.<br><br>To freeze, pause, or change your tier, send a request and the front desk will follow up. Billing is not changed from the app.<br><br>About how much do you spend on treatments a month?",A(AR_MEM,"Join")+`<button class="btn sm ghost" onclick="closeSheet();go('members')">Request a change</button>`,["Under $125","$125 to $175","Over $175","Back to menu"]);
   if(q==="under $125")return bot("<b>Eden Glow</b> ($99/mo) is the best fit: $99 banked every month for your treatments, 5% off, and a free B12 shot when you join.",A(AR_MEM,"Join Glow"));
@@ -835,11 +990,66 @@ function ask(t){addMsg(t.replace(/</g,"&lt;"),"me");const q=t.toLowerCase();
   if(q==="book"||/book|appointment|schedule|consult/.test(q))return bot("You can book online any time, or call or text us at (541) 203-7533.",A(AR,"Book online")+`<a class="btn sm ghost" href="tel:+15412037533">Call</a>`);
   if(q==="prices")return bot("What are you curious about? You can also type a treatment name.",null,["Botox","Lip filler","Microneedling","CO2 laser","Weight loss","IV therapy","Back to menu"]);
   const hits=searchP(q.replace(/lip filler/,"lips").replace(/price|cost|how much|is|the|for|of/g," "));
-  if(hits.length)return bot(hits.slice(0,4).map(p=>`<b>${p[1]}</b>: ${p[3]}${p[4]}${p[5]&&p[0]!=="Products"&&p[0]!=="Weight Loss"?` <span style="font-size:12px;color:var(--ok)">(members from ${p[5]<50?"$"+(p[5]*.85).toFixed(2):money(p[5]*.85)})</span>`:""}`).join("<br>"),A(AR,"Book")+A(CHERRY,"Pay over time",1)+`<button class="btn sm ghost" onclick="closeSheet();$('shopSearch').value='${q.replace(/[^a-z0-9 ]/g,"")}';go('shop');renderShop()">See details</button>`);
+  if(hits.length)return bot(hits.slice(0,4).map(p=>`<b>${p[1]}</b>: ${p[3]}${p[4]}${showsMember(p)?` <span style="font-size:12px;color:var(--ok)">(members from ${p[5]<50?"$"+(p[5]*.85).toFixed(2):money(p[5]*.85)})</span>`:""}`).join("<br>"),A(AR,"Book")+A(CHERRY,"Pay over time",1)+`<button class="btn sm ghost" onclick="closeSheet();$('shopSearch').value='${q.replace(/[^a-z0-9 ]/g,"")}';go('shop');renderShop()">See details</button>`);
   bot("I'm not sure about that one, but our team can help. Call or text us at <b>(541) 203-7533</b>, or pick a topic below.",`<a class="btn sm" href="tel:+15412037533">Call</a>`+A(AR,"Book",1));
 }
+function renderCherry(){
+  const amount=Math.max(0,Number(($("cherryAmount")||{}).value)||0);
+  const months=Math.max(1,Number(($("cherryMonths")||{}).value)||12);
+  const out=$("cherryOut");
+  if(!out)return;
+  out.textContent=amount?("About "+money(amount/months)+" a month for "+months+" months"):"Enter a treatment amount.";
+}
+function renderBankCalc(){
+  const spend=Math.max(0,Number(($("spendInput")||{}).value)||0);
+  const out=$("bankOut");
+  if(!out)return;
+  const rows=[
+    ["Eden Glow","$99/mo, 5% off",99,0.05,"Banks $99 as credit. Member savings apply to eligible treatments, not packages."],
+    ["Eden Radiance","$149/mo, 10% off",149,0.10,"Banks $149 as credit. Member savings apply to eligible treatments, not packages."],
+    ["Eden Elite","$199/mo, 15% off",199,0.15,"Banks $199 as credit. Member savings apply to eligible treatments, not packages."],
+    ["Exopod Club","$299/mo",299,0,"Includes 4 Exopod sessions a month. At $99 a session, that is $396 in sessions. Extra services are 10% off."],
+    ["Hormone Program","$119/mo",119,0,"Physician-managed hormone care. Medication is priced separately."]
+  ];
+  out.innerHTML=rows.map(r=>{
+    const save=spend*r[3];
+    const extra=r[0]==="Exopod Club"?" Session value about $396.":"";
+    return `<div class="calc-row"><div><b>${r[0]}</b><small>${r[1]}. ${r[4]}</small></div><div style="text-align:right"><b>${r[3]?money(save)+" saved":r[2]?"$"+r[2]+"/mo":""}</b><small>${extra}</small></div></div>`;
+  }).join("")+`<p class="note">Estimate only. Packages do not take a member discount. Final pricing is confirmed at checkout.</p>`;
+}
+const GUIDES=[
+ ["Injectables","Come with a clean face if you can. Tell Dr. Edwards about medicines and recent treatments. Follow the aftercare she gives you, and call or text (541) 203-7533 if something feels wrong."],
+ ["Morpheus8, laser, and Plasma IQ","Plan for a little redness afterward. Follow the skin-care steps Dr. Edwards gives you, and keep the treated area out of strong sun until she says otherwise."],
+ ["EmpowerRF","No separate consultation visit is required. Dr. Edwards confirms candidacy at your visit, and VTone or FormaV can be done the same day. A $50 booking deposit is credited toward treatment."],
+ ["Veins and sclerotherapy","Sclerotherapy can be checked and treated at the same visit. VenaSeal needs a separate vein consultation first. Call or text (541) 203-7533 to schedule that visit."],
+ ["Vitamin shots","Shots are a short visit. Tell the team about allergies or medicines before your injection, and follow any note they give you afterward."]
+];
+function renderGuides(){
+  const el=$("prepGuides");
+  if(!el)return;
+  el.innerHTML=GUIDES.map(g=>`<details class="guide"><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join("");
+}
+let deferredInstall=null;
+function dismissInstall(){
+  const b=$("installBanner");
+  if(b)b.hidden=true;
+  try{localStorage.setItem("eden_install_hide","1")}catch(e){}
+}
+function installApp(){
+  if(deferredInstall){deferredInstall.prompt();deferredInstall=null;return}
+  openInstall();
+}
+function setupInstall(){
+  const standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
+  let hide=false;
+  try{hide=localStorage.getItem("eden_install_hide")==="1"}catch(e){}
+  const b=$("installBanner");
+  if(b&&(standalone||hide))b.hidden=true;
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;if(b&&!hide&&!standalone)b.hidden=false});
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
 $("tierList").innerHTML=MEMBERS.map(tierCard).join("");
-renderHome();renderDisc();renderShop();renderLadder();restorePersonalRef();showInboundVisit();
+renderHome();renderDisc();renderShop();renderLadder();restorePersonalRef();showInboundVisit();renderCherry();renderBankCalc();renderGuides();setupInstall();
 const VIEWS=["home","discover","shop","members","rewards","quiz","join"];
 function fromHash(){const h=location.hash.slice(1);if(VIEWS.includes(h))go(h)}
 window.addEventListener("hashchange",fromHash);fromHash();
