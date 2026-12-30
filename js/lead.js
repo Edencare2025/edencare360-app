@@ -25,20 +25,52 @@ function storeRef(value){
 })();
 window.edenInboundRef = readStoredRef;
 
+// Remembers on this phone that sign-up is done. Never overwrites an earlier one.
+function markMember(first, at){
+  try{ if(!localStorage.getItem("eden_member")) localStorage.setItem("eden_member",JSON.stringify({first:first||"",at:at||new Date().toISOString()})) }catch(e){}
+}
+// Sign-ups that couldn't reach LeadAR wait on this phone and are sent again later.
+function readQueue(){ try{ const q=JSON.parse(localStorage.getItem("eden_pending")||"[]"); return Array.isArray(q)?q:[] }catch(e){ return [] } }
+function writeQueue(q){ try{ q.length ? localStorage.setItem("eden_pending",JSON.stringify(q.slice(-5))) : localStorage.removeItem("eden_pending") }catch(e){} }
+let retrying=false;
+window.retryLeads = async function(){
+  if(retrying) return; retrying=true;
+  try{ for(const lead of readQueue()){ if(!await sendLead(lead)) break; writeQueue(readQueue().slice(1)); } }
+  finally{ retrying=false }
+};
+window.addEventListener("online",()=>retryLeads());
+
 window.sendLead = async function(data){
   const payload = Object.assign({source:"EdenCare 360 App", submitted_at:new Date().toISOString()}, data);
   const ref = readStoredRef();
   if (ref && !payload.referred_by) payload.referred_by = ref;
+  const stop = new AbortController(), timer = setTimeout(()=>stop.abort(),10000);
   try{
     if(!/^https:/.test(window.EDEN_LEAD_URL)) throw new Error("no endpoint");
-    const r = await fetch(window.EDEN_LEAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const r = await fetch(window.EDEN_LEAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:stop.signal});
     if(!r.ok) throw new Error("status "+r.status);
-    if((payload.kind || "app_signup") === "app_signup"){
-      try{localStorage.setItem("eden_member",JSON.stringify({first:payload.first_name||"",at:payload.submitted_at}))}catch(e){}
-    }
+    if((payload.kind || "app_signup") === "app_signup") markMember(payload.first_name, payload.submitted_at);
     return true;
   }catch(e){console.log(e);return false}
+  finally{clearTimeout(timer)}
 };
+// Used by the sign-up screen: a fault on our side never keeps a patient out of the app.
+async function sendOrQueue(data){
+  const lead = Object.assign({submitted_at:new Date().toISOString()}, data);
+  const ok = await sendLead(lead);
+  if(!ok) writeQueue(readQueue().concat(lead));
+  markMember(lead.first_name, lead.submitted_at);
+  return ok;
+}
+function phoneOK(input){
+  const digits = input.value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
+  if(digits.length>=10 && digits.length<=15 && !/^(\d)\1+$/.test(digits)) return true;
+  input.setCustomValidity("Enter a 10-digit mobile number");
+  input.addEventListener("input",()=>input.setCustomValidity(""),{once:true});
+  input.reportValidity();
+  return false;
+}
+retryLeads();
 window.leadFormHTML = function(opts){
   opts=opts||{};
   return `<form class="leadform" onsubmit="event.preventDefault();submitLead(this)">
@@ -56,13 +88,24 @@ window.leadFormHTML = function(opts){
   </form>`;
 };
 window.submitLead = async function(f){
+  if(!phoneOK(f.elements.phone)) return;
   const d=Object.fromEntries(new FormData(f).entries());
   d.sms_consent = !!f.elements.sms_consent.checked;
   d.birthday = d.bmonth&&d.bday ? `${d.bmonth}/${d.bday}` : "";
   const btn=f.querySelector("button");btn.disabled=true;btn.textContent="Sending…";
-  const ok=await sendLead(d);
-  f.outerHTML = ok ? `<div class="done"><div style="font-size:34px">🎉</div><b>You're in, ${d.first_name.replace(/</g,"")}!</b><p>${d.kind==="consult_request"?"Dr. Edwards' team will contact you to set up your consultation.":"Your $25 welcome credit goes into your Patient Wallet at your first visit."+(d.sms_consent?" Watch your texts for member-only offers.":"")}</p>${d.entry==="welcome_screen"?`<button class="btn block" type="button" onclick="closeSheet()">Look around the app</button>`:""}</div>`
-    : `<div class="done"><b>We couldn't send that right now.</b><p>Please call or text us at (541) 203-7533 and we'll get you set up.</p>${d.entry==="welcome_screen"?`<button class="btn ghost block" type="button" onclick="closeSheet()">Close</button>`:""}</div>`;
+  const signup = d.kind==="app_signup";
+  const sent = signup ? await sendOrQueue(d) : await sendLead(d);
+  const ok = sent || signup;
+  f.outerHTML = ok ? `<div class="done"><div style="font-size:34px">🎉</div><b>You're in, ${d.first_name.replace(/</g,"")}!</b><p>${d.kind==="consult_request"?"Dr. Edwards' team will contact you to set up your consultation.":"Your $25 welcome credit goes into your Patient Wallet at your first visit."+(d.sms_consent?" Watch your texts for member-only offers.":"")}</p>${d.entry==="welcome_screen"?`<button class="btn block" type="button" onclick="leaveSignup()">Open the app</button>`:""}</div>`
+    : `<div class="done"><b>We couldn't send that right now.</b><p>Please call or text us at (541) 203-7533 and we'll get you set up.</p></div>`;
+  if(signup && window.signupDone) signupDone(d.entry);
+};
+// "I already signed up": asks for the mobile number, so LeadAR can match the patient.
+window.submitReturn = async function(f){
+  if(!phoneOK(f.elements.phone)) return;
+  const btn=f.querySelector("button");btn.disabled=true;btn.textContent="Checking in…";
+  await sendOrQueue({kind:"app_return",entry:"welcome_screen",phone:f.elements.phone.value.trim()});
+  signupDone("return");
 };
 
 window.submitMembershipRequest = async function(f){

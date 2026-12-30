@@ -113,9 +113,11 @@ nav button.on{color:var(--brand);font-weight:700}
 .overlay.show{display:flex}
 .sheet{background:var(--cream);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto}
 .sheet h2{margin-top:0}
-.welcome-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.welcome-top button,.welcome-foot button{background:none;border:none;color:var(--brand);font-family:inherit;font-weight:600;font-size:14px;padding:10px 6px;min-height:44px;cursor:pointer}
-.welcome-foot{text-align:center;margin-top:6px}
+.sheet.signup{max-height:94vh}
+.signup-foot button{background:none;border:none;color:var(--brand);font-family:inherit;font-weight:600;font-size:14px;padding:10px 6px;min-height:44px;cursor:pointer}
+.signup-foot{text-align:center;margin-top:6px}
+.signup-foot p{font-size:12.5px;color:var(--muted)}
+.signup-foot a{color:var(--brand);font-weight:600}
 .toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:30;display:none;max-width:90%;text-align:center}
 .banner{background:var(--brand);color:#fff;font-size:12.5px;text-align:center;padding:9px 14px;cursor:pointer}
 .banner b{text-decoration:underline}
@@ -131,6 +133,7 @@ nav button.on{color:var(--brand);font-weight:700}
 .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;margin-bottom:10px}
 .card.tap{cursor:pointer}
 .fab{position:fixed;right:max(14px,calc(50% - 216px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:11;background:var(--dark);color:#fff;border:none;border-radius:28px;padding:12px 16px;font-family:inherit;font-weight:600;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.fab[hidden]{display:none}
 chat-widget{position:relative;z-index:12}
 .leadform{display:grid;gap:10px}
 .leadform input,.leadform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff}
@@ -480,7 +483,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
 <div class="toast" id="toast"></div>
 </div>
 
-<script src="js/lead.js?v=4"></script>
+<script src="js/lead.js?v=5"></script>
 <script>
 const AR="https://edencare360medspa.myaestheticrecord.com/online-booking";
 const AR_MEM=AR+"/memberships", AR_PROMO=AR+"/promotions", AR_GIFT=AR+"/giftcards";
@@ -685,8 +688,9 @@ function go(v){
     const next=location.pathname+location.search+"#"+v;
     if(location.pathname+location.search+location.hash!==next)history.replaceState(null,"",next);
   }catch(e){}
+  $("edenFab").hidden=v==="join";
   if(v==="quiz")renderQuiz();
-  if(v==="join"){let m=null;try{m=JSON.parse(localStorage.getItem("eden_member")||"null")}catch(e){}$("joinForm").innerHTML=m?`<div class="done"><div style="font-size:34px">💛</div><b>You're already a member${m.first?", "+m.first:""}.</b><p>Your $25 welcome credit is applied at your first visit.</p><button class="btn ghost" onclick="localStorage.removeItem('eden_member');go('join')">Sign up someone else</button></div>`:leadFormHTML()+inboundNote()}
+  if(v==="join"){let m=null;try{m=JSON.parse(localStorage.getItem("eden_member")||"null")}catch(e){}$("joinForm").innerHTML=m?`<div class="done"><div style="font-size:34px">💛</div><b>You're already a member${m.first?", "+m.first:""}.</b><p>Your $25 welcome credit is applied at your first visit.</p><button class="btn ghost" onclick="$('joinForm').innerHTML=leadFormHTML()+inboundNote()">Sign up someone else</button></div>`:leadFormHTML()+inboundNote()}
 }
 
 function prodCard(p){
@@ -944,26 +948,46 @@ function openInstall(){sheet(`<h2>Add to your home screen</h2>
 <button class="btn block" onclick="closeSheet()">Got it</button>`)}
 function sheet(h){$("sheet").innerHTML=h;$("ov").classList.add("show")}
 function closeSheet(){
+  if(signupOpen)return;
   $("ov").classList.remove("show");
-  if(welcomeOpen){welcomeOpen=false;try{localStorage.setItem("eden_welcome_done","1")}catch(e){}}
 }
 
-// ---------- first-open sign-up ----------
-// Shown once per phone. Skipping never blocks the app. The home screen app keeps
-// its own storage on iPhone, so a new install is asked once there too.
-let welcomeOpen=false;
-function alreadyJoined(){
-  try{localStorage.setItem("eden_member",JSON.stringify({first:"",at:new Date().toISOString()}))}catch(e){}
-  closeSheet();toast("Welcome back");
+// ---------- required sign-up ----------
+// Patients sign up before using the app (Dr. Edwards, Dec 30 2026). The screen has no
+// skip and can't be closed. It shows on any phone with no sign-up saved, including
+// installs from before this change. Agreeing to texts stays optional.
+let signupOpen=false;
+function hasSignedUp(){try{return !!localStorage.getItem("eden_member")}catch(e){return true}}
+function lockApp(on){
+  [...$("ov").parentElement.children].forEach(x=>{if(x.id!=="ov"&&x.id!=="toast")x.inert=on});
+  document.body.style.overflow=on?"hidden":"";
+  $("sheet").classList.toggle("signup",on);
+}
+function signupForm(){
+  sheet(`<h2>Welcome to EdenCare 360</h2>
+  <p class="sec-sub" style="margin-bottom:12px">Sign up to use the app and get <b>$25 toward your first treatment</b>. It takes 20 seconds.</p>
+  ${leadFormHTML({short:true,entry:"welcome_screen",cta:"Sign up and get my $25"})}${inboundNote()}
+  <div class="signup-foot"><button type="button" onclick="returnForm()">I already signed up</button><p>Need help? Call or text <a href="tel:+15412037533">(541) 203-7533</a></p></div>`);
+}
+function returnForm(){
+  sheet(`<h2>Welcome back</h2>
+  <p class="sec-sub" style="margin-bottom:12px">Enter the mobile number you signed up with.</p>
+  <form class="leadform" onsubmit="event.preventDefault();submitReturn(this)"><input name="phone" type="tel" placeholder="Mobile number" required autocomplete="tel" title="Enter a 10-digit mobile number"><button class="btn block" type="submit">Open the app</button></form>
+  <div class="signup-foot"><button type="button" onclick="signupForm()">I'm new here</button><p>Need help? Call or text <a href="tel:+15412037533">(541) 203-7533</a></p></div>`);
 }
 function showWelcome(){
-  try{if(localStorage.getItem("eden_member")||localStorage.getItem("eden_welcome_done"))return}catch(e){return}
-  if(location.hash==="#join")return;
-  sheet(`<div class="welcome-top"><h2>Welcome to EdenCare 360</h2><button type="button" onclick="closeSheet()">Skip</button></div>
-  <p class="sec-sub" style="margin-bottom:12px">Tell us who you are and get <b>$25 toward your first treatment</b>. It takes 20 seconds.</p>
-  ${leadFormHTML({short:true,entry:"welcome_screen",cta:"Sign up and get my $25"})}${inboundNote()}
-  <div class="welcome-foot"><button type="button" onclick="alreadyJoined()">I already signed up</button></div>`);
-  welcomeOpen=true;
+  if(hasSignedUp())return;
+  signupForm();signupOpen=true;lockApp(true);
+}
+// Called once the form is in. New patients see the thank-you first; returning ones go straight in.
+function signupDone(from){
+  if(!signupOpen)return;
+  if(from==="return"){leaveSignup();toast("Welcome back");return}
+  const foot=document.querySelector("#sheet .signup-foot");if(foot)foot.remove();
+}
+function leaveSignup(){
+  signupOpen=false;lockApp(false);closeSheet();
+  if($("join").classList.contains("active"))go("join");
 }
 
 
