@@ -113,7 +113,8 @@ nav button.on{color:var(--brand);font-weight:700}
 .overlay.show{display:flex}
 .sheet{background:var(--cream);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto}
 .sheet h2{margin-top:0}
-.sheet.signup{max-height:94vh}
+.sheet.signup{max-height:94vh;max-height:94dvh}
+.signup-foot button:disabled{opacity:.4}
 .signup-foot button{background:none;border:none;color:var(--brand);font-family:inherit;font-weight:600;font-size:14px;padding:10px 6px;min-height:44px;cursor:pointer}
 .signup-foot{text-align:center;margin-top:6px}
 .signup-foot p{font-size:12.5px;color:var(--muted)}
@@ -483,7 +484,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
 <div class="toast" id="toast"></div>
 </div>
 
-<script src="js/lead.js?v=5"></script>
+<script src="js/lead.js?v=6"></script>
 <script>
 const AR="https://edencare360medspa.myaestheticrecord.com/online-booking";
 const AR_MEM=AR+"/memberships", AR_PROMO=AR+"/promotions", AR_GIFT=AR+"/giftcards";

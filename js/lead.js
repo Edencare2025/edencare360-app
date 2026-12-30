@@ -31,7 +31,7 @@ function markMember(first, at){
 }
 // Sign-ups that couldn't reach LeadAR wait on this phone and are sent again later.
 function readQueue(){ try{ const q=JSON.parse(localStorage.getItem("eden_pending")||"[]"); return Array.isArray(q)?q:[] }catch(e){ return [] } }
-function writeQueue(q){ try{ q.length ? localStorage.setItem("eden_pending",JSON.stringify(q.slice(-5))) : localStorage.removeItem("eden_pending") }catch(e){} }
+function writeQueue(q){ try{ q.length ? localStorage.setItem("eden_pending",JSON.stringify(q.slice(-100))) : localStorage.removeItem("eden_pending") }catch(e){} }
 let retrying=false;
 window.retryLeads = async function(){
   if(retrying) return; retrying=true;
@@ -44,6 +44,8 @@ window.sendLead = async function(data){
   const payload = Object.assign({source:"EdenCare 360 App", submitted_at:new Date().toISOString()}, data);
   const ref = readStoredRef();
   if (ref && !payload.referred_by) payload.referred_by = ref;
+  // Copies opened anywhere but the live address mark what they send as a test.
+  if (location.hostname !== "app.edencare360.com") payload.test = "yes";
   const stop = new AbortController(), timer = setTimeout(()=>stop.abort(),10000);
   try{
     if(!/^https:/.test(window.EDEN_LEAD_URL)) throw new Error("no endpoint");
@@ -62,24 +64,31 @@ async function sendOrQueue(data){
   markMember(lead.first_name, lead.submitted_at);
   return ok;
 }
-function phoneOK(input){
-  const digits = input.value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
-  if(digits.length>=10 && digits.length<=15 && !/^(\d)\1+$/.test(digits)) return true;
-  input.setCustomValidity("Enter a 10-digit mobile number");
+function refuse(input, message){
+  input.setCustomValidity(message);
   input.addEventListener("input",()=>input.setCustomValidity(""),{once:true});
   input.reportValidity();
   return false;
+}
+function nameOK(input){
+  input.value = input.value.trim();
+  return !!input.value || refuse(input, "Enter your name");
+}
+function phoneOK(input){
+  const digits = input.value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
+  if(digits.length>=10 && digits.length<=15 && !/^(\d)\1+$/.test(digits)) return true;
+  return refuse(input, "Enter a 10-digit mobile number");
 }
 retryLeads();
 window.leadFormHTML = function(opts){
   opts=opts||{};
   return `<form class="leadform" onsubmit="event.preventDefault();submitLead(this)">
   <div class="row"><input name="first_name" placeholder="First name" required autocomplete="given-name"><input name="last_name" placeholder="Last name" required autocomplete="family-name"></div>
-  <input name="phone" type="tel" placeholder="Mobile number" required autocomplete="tel" pattern="[0-9\\(\\)+\\-. ]{10,}" title="Enter a 10-digit mobile number">
+  <input name="phone" type="tel" placeholder="Mobile number" required autocomplete="tel" title="Enter a 10-digit mobile number">
   <input name="email" type="email" placeholder="${opts.short?"Email (optional)":"Email"}" ${opts.short?"":"required"} autocomplete="email">
   ${opts.short?"":`<label class="lbl">Birthday (for your birthday reward)</label>
   <div class="row"><select name="bmonth"><option value="">Month</option>${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select><select name="bday"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("")}</select></div>`}
-  <input type="hidden" name="entry" value="${opts.entry||"join_page"}">
+  <input type="hidden" name="entry" value="${opts.entry||(opts.kind==="consult_request"?"consult_form":"join_page")}">
   <input type="hidden" name="kind" value="${opts.kind||"app_signup"}">
   <input type="hidden" name="details" value="${(opts.details||"").replace(/"/g,"&quot;")}">
   <label class="consent"><input type="checkbox" name="sms_consent"> <span><b>Optional.</b> Yes, EdenCare 360 may text me offers, reminders and rewards at this number. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</span></label>
@@ -88,11 +97,12 @@ window.leadFormHTML = function(opts){
   </form>`;
 };
 window.submitLead = async function(f){
-  if(!phoneOK(f.elements.phone)) return;
+  if(!nameOK(f.elements.first_name) || !nameOK(f.elements.last_name) || !phoneOK(f.elements.phone)) return;
   const d=Object.fromEntries(new FormData(f).entries());
   d.sms_consent = !!f.elements.sms_consent.checked;
   d.birthday = d.bmonth&&d.bday ? `${d.bmonth}/${d.bday}` : "";
   const btn=f.querySelector("button");btn.disabled=true;btn.textContent="Sending…";
+  const back=document.querySelector("#sheet .signup-foot button");if(back)back.disabled=true;
   const signup = d.kind==="app_signup";
   const sent = signup ? await sendOrQueue(d) : await sendLead(d);
   const ok = sent || signup;
