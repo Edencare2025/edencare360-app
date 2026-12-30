@@ -1,3 +1,5 @@
+// PHONE TEST COPY ONLY, never merge: forgets the last sign-up each time it opens, so every step can be tried again.
+if(location.hostname!=="app.edencare360.com"){ try{ localStorage.removeItem("eden_member") }catch(e){} }
 // Sends app sign-ups, consult requests, and membership requests to LeadAR.
 // No photos are ever sent. Inbound ?ref= codes are stored on this device and
 // added as referred_by. Nothing here changes Aesthetic Record billing.
