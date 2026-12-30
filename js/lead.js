@@ -33,12 +33,16 @@ function markMember(first, at){
 function readQueue(){ try{ const q=JSON.parse(localStorage.getItem("eden_pending")||"[]"); return Array.isArray(q)?q:[] }catch(e){ return [] } }
 function writeQueue(q){ try{ q.length ? localStorage.setItem("eden_pending",JSON.stringify(q.slice(-100))) : localStorage.removeItem("eden_pending") }catch(e){} }
 let retrying=false;
-window.retryLeads = async function(){
+// One tab at a time, so two open copies don't send the same sign-up twice.
+window.retryLeads = function(){
+  return navigator.locks ? navigator.locks.request("eden_retry",{ifAvailable:true},lock=>lock&&resend()) : resend();
+};
+async function resend(){
   if(retrying) return; retrying=true;
   const same=(a,b)=>a.submitted_at===b.submitted_at&&a.phone===b.phone&&a.kind===b.kind;
   try{ for(const lead of readQueue()){ if(await sendLead(lead)) writeQueue(readQueue().filter(x=>!same(x,lead))); } }
   finally{ retrying=false }
-};
+}
 window.addEventListener("online",()=>retryLeads());
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) retryLeads() });
 
@@ -112,11 +116,12 @@ window.submitLead = async function(f){
   const signup = d.kind==="app_signup";
   const sent = signup ? await sendOrQueue(d) : await sendLead(d);
   const ok = sent || signup;
+  const at=f.parentElement, place=[...at.children].indexOf(f);
   f.outerHTML = ok ? `<div class="done"><div style="font-size:34px">🎉</div><b>You're in, ${d.first_name.replace(/</g,"")}!</b><p>${d.kind==="consult_request"?"Dr. Edwards' team will contact you to set up your consultation.":"Your $25 welcome credit goes into your Patient Wallet at your first visit."+(d.sms_consent?" Watch your texts for member-only offers.":"")}</p>${d.entry==="welcome_screen"?`<button class="btn block" type="button" onclick="leaveSignup()">Open the app</button>`:""}</div>`
     : `<div class="done"><b>We couldn't send that right now.</b><p>Please call or text us at (541) 203-7533 and we'll get you set up.</p></div>`;
   if(signup && window.signupDone) signupDone(d.entry);
-  const done=[...document.querySelectorAll(".done")].pop();
-  if(done){done.setAttribute("role","status");done.tabIndex=-1;done.focus({preventScroll:true})}
+  const done=at.children[place];
+  if(done&&done.isConnected){done.setAttribute("role","status");done.tabIndex=-1;done.focus({preventScroll:true})}
 };
 // "I already signed up": asks for the mobile number, so LeadAR can match the patient.
 window.submitReturn = async function(f){

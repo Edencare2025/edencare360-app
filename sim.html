@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <script>
-// Sign-up comes first here too. If this phone blocks storage, let the patient through.
-try{ if(!localStorage.getItem("eden_member")) location.replace("./"+location.search) }catch(e){}
+// Sign-up comes first here too, except when the website shows this preview in a frame.
+// If this phone can't save the sign-up, the write below fails and the patient gets through.
+try{ if(self===top && !localStorage.getItem("eden_member")){ localStorage.setItem("eden_check","1"); localStorage.removeItem("eden_check"); location.replace("./"+location.search) } }catch(e){}
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
