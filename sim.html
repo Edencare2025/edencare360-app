@@ -386,7 +386,8 @@ function render(){
   }
   // recommendations
   const chosen=TREAT.filter(t=>selected.has(t.k));
-  const det=`Concerns: ${A.concerns.join(", ")||"n/a"}. Look: ${A.look}. Preview: ${chosen.map(t=>t.n).join(", ")}. Wellness: ${A.wellness.join(", ")||"none"}. Age: ${A.age||"n/a"}. Experience: ${A.exp||"n/a"}.`;
+  // Only the treatments shown go to LeadAR. Age, concerns, wellness picks and the photo stay on this phone.
+  const det=`Treatments: ${chosen.map(t=>t.n).join(", ")||"none chosen"}`;
   if(!$("consult").dataset.set){$("consult").innerHTML=window.leadFormHTML?leadFormHTML({kind:"consult_request",details:det,cta:"Send to Dr. Edwards"}):"";if(window.edenInboundRef&&edenInboundRef())$("consult").insertAdjacentHTML("beforeend",`<p class="sub" style="margin:8px 0 0">A friend's invite code will be included with this request.</p>`);$("consult").dataset.set=1}
   else{const h=$("consult").querySelector("input[name=details]");if(h)h.value=det}
   $("recs").innerHTML=chosen.length?`<b style="font-size:14px">Treatments in this preview</b>`+chosen.map(t=>`<div class="item"><div>${t.n}<small>${t.t}</small></div><div style="font-weight:600;font-size:13px;text-align:right">${t.p}</div></div>`).join(""):`<span class="sub">Choose a treatment above to see a preview.</span>`;
