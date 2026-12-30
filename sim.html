@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+// Sign-up comes first here too. If this phone blocks storage, let the patient through.
+try{ if(!localStorage.getItem("eden_member")) location.replace("./"+location.search) }catch(e){}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8D5120">
@@ -58,7 +62,7 @@ input.age{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:1
 .met{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.met:last-child{border:none}
 .met .bar{width:110px;height:7px;background:var(--sand);border-radius:4px;overflow:hidden;margin-left:10px}.met .bar i{display:block;height:100%;background:var(--brand)}
 .met em{font-style:normal;font-size:12px;color:var(--muted);display:block}
-.leadform{display:grid;gap:10px}.leadform input,.leadform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff}
+.leadform{display:grid;gap:10px}.leadform input,.leadform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff}
 .leadform .lbl{font-size:12.5px;color:var(--muted);margin-bottom:-4px}.leadform .consent{display:flex;gap:10px;font-size:12px;line-height:1.45;color:var(--muted);background:var(--sand);padding:10px;border-radius:12px}
 .leadform .consent input{width:18px;height:18px;flex-shrink:0;accent-color:var(--brand)}.leadform .fine{font-size:11px;color:var(--muted)}
 .done{text-align:center}.done p{font-size:14px;color:var(--muted);margin:6px 0;line-height:1.5}
@@ -187,7 +191,7 @@ html.framed header a.back{display:none}
   ba.addEventListener("pointermove",function(e){if(e.buttons)fromEvent(e)});
 })();
 </script>
-<script src="js/lead.js?v=6"></script>
+<script src="js/lead.js?v=7"></script>
 <script type="module">
 import {FaceLandmarker, FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs";
 

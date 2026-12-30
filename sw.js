@@ -1,5 +1,5 @@
-const CACHE = "edencare-360-v1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./logo.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
+const CACHE = "edencare-360-v2";
+const SHELL = ["./", "./index.html", "./sim.html", "./js/lead.js?v=7", "./manifest.webmanifest", "./logo.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

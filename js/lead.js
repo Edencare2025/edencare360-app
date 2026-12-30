@@ -35,10 +35,12 @@ function writeQueue(q){ try{ q.length ? localStorage.setItem("eden_pending",JSON
 let retrying=false;
 window.retryLeads = async function(){
   if(retrying) return; retrying=true;
-  try{ for(const lead of readQueue()){ if(!await sendLead(lead)) break; writeQueue(readQueue().slice(1)); } }
+  const same=(a,b)=>a.submitted_at===b.submitted_at&&a.phone===b.phone&&a.kind===b.kind;
+  try{ for(const lead of readQueue()){ if(await sendLead(lead)) writeQueue(readQueue().filter(x=>!same(x,lead))); } }
   finally{ retrying=false }
 };
 window.addEventListener("online",()=>retryLeads());
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) retryLeads() });
 
 window.sendLead = async function(data){
   const payload = Object.assign({source:"EdenCare 360 App", submitted_at:new Date().toISOString()}, data);
@@ -74,20 +76,24 @@ function nameOK(input){
   input.value = input.value.trim();
   return !!input.value || refuse(input, "Enter your name");
 }
+// A US number, or a number from abroad typed with a leading +.
+function phoneValid(value){
+  const text = String(value || "").trim(), digits = text.replace(/\D/g,"");
+  if(/^\+(?!\s*1)/.test(text)) return /^\d{8,15}$/.test(digits);
+  return /^1?[2-9]\d{2}[2-9]\d{6}$/.test(digits) && !/^1?(\d)\1{9}$/.test(digits);
+}
 function phoneOK(input){
-  const digits = input.value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
-  if(digits.length>=10 && digits.length<=15 && !/^(\d)\1+$/.test(digits)) return true;
-  return refuse(input, "Enter a 10-digit mobile number");
+  return phoneValid(input.value) || refuse(input, "Enter a 10-digit mobile number");
 }
 retryLeads();
 window.leadFormHTML = function(opts){
   opts=opts||{};
   return `<form class="leadform" onsubmit="event.preventDefault();submitLead(this)">
-  <div class="row"><input name="first_name" placeholder="First name" required autocomplete="given-name"><input name="last_name" placeholder="Last name" required autocomplete="family-name"></div>
-  <input name="phone" type="tel" placeholder="Mobile number" required autocomplete="tel" title="Enter a 10-digit mobile number">
-  <input name="email" type="email" placeholder="${opts.short?"Email (optional)":"Email"}" ${opts.short?"":"required"} autocomplete="email">
+  <div class="row"><input name="first_name" placeholder="First name" aria-label="First name" maxlength="60" required autocomplete="given-name"><input name="last_name" placeholder="Last name" aria-label="Last name" maxlength="60" required autocomplete="family-name"></div>
+  <input name="phone" type="tel" placeholder="Mobile number" aria-label="Mobile number" required autocomplete="tel" title="Enter a 10-digit mobile number">
+  <input name="email" type="email" placeholder="${opts.short?"Email (optional)":"Email"}" aria-label="${opts.short?"Email, optional":"Email"}" ${opts.short?"":"required"} autocomplete="email">
   ${opts.short?"":`<label class="lbl">Birthday (for your birthday reward)</label>
-  <div class="row"><select name="bmonth"><option value="">Month</option>${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select><select name="bday"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("")}</select></div>`}
+  <div class="row"><select name="bmonth" aria-label="Birthday month"><option value="">Month</option>${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select><select name="bday" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("")}</select></div>`}
   <input type="hidden" name="entry" value="${opts.entry||(opts.kind==="consult_request"?"consult_form":"join_page")}">
   <input type="hidden" name="kind" value="${opts.kind||"app_signup"}">
   <input type="hidden" name="details" value="${(opts.details||"").replace(/"/g,"&quot;")}">
@@ -109,6 +115,8 @@ window.submitLead = async function(f){
   f.outerHTML = ok ? `<div class="done"><div style="font-size:34px">🎉</div><b>You're in, ${d.first_name.replace(/</g,"")}!</b><p>${d.kind==="consult_request"?"Dr. Edwards' team will contact you to set up your consultation.":"Your $25 welcome credit goes into your Patient Wallet at your first visit."+(d.sms_consent?" Watch your texts for member-only offers.":"")}</p>${d.entry==="welcome_screen"?`<button class="btn block" type="button" onclick="leaveSignup()">Open the app</button>`:""}</div>`
     : `<div class="done"><b>We couldn't send that right now.</b><p>Please call or text us at (541) 203-7533 and we'll get you set up.</p></div>`;
   if(signup && window.signupDone) signupDone(d.entry);
+  const done=[...document.querySelectorAll(".done")].pop();
+  if(done){done.setAttribute("role","status");done.tabIndex=-1;done.focus({preventScroll:true})}
 };
 // "I already signed up": asks for the mobile number, so LeadAR can match the patient.
 window.submitReturn = async function(f){
@@ -134,7 +142,7 @@ window.submitMembershipRequest = async function(f){
   const notes = (d.notes||"").trim();
   const allowed = {freeze:"Freeze membership", pause:"Pause membership", tier_change:"Tier change"};
   if(!first || !last) return show("Enter your first and last name.");
-  if(phone.replace(/\D/g,"").length < 10) return show("Enter a mobile number we can reach you at.");
+  if(!phoneValid(phone)) return show("Enter a mobile number we can reach you at.");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show("Enter a valid email.");
   if(!current) return show("Choose your current membership.");
   if(!allowed[type]) return show("Choose a freeze, a pause, or a tier change.");
