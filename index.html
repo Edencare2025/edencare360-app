@@ -113,6 +113,9 @@ nav button.on{color:var(--brand);font-weight:700}
 .overlay.show{display:flex}
 .sheet{background:var(--cream);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto}
 .sheet h2{margin-top:0}
+.welcome-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.welcome-top button,.welcome-foot button{background:none;border:none;color:var(--brand);font-family:inherit;font-weight:600;font-size:14px;padding:10px 6px;min-height:44px;cursor:pointer}
+.welcome-foot{display:flex;justify-content:space-between;margin-top:6px}
 .toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:30;display:none;max-width:90%;text-align:center}
 .banner{background:var(--brand);color:#fff;font-size:12.5px;text-align:center;padding:9px 14px;cursor:pointer}
 .banner b{text-decoration:underline}
@@ -477,7 +480,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
 <div class="toast" id="toast"></div>
 </div>
 
-<script src="js/lead.js?v=3"></script>
+<script src="js/lead.js?v=4"></script>
 <script>
 const AR="https://edencare360medspa.myaestheticrecord.com/online-booking";
 const AR_MEM=AR+"/memberships", AR_PROMO=AR+"/promotions", AR_GIFT=AR+"/giftcards";
@@ -940,7 +943,28 @@ function openInstall(){sheet(`<h2>Add to your home screen</h2>
 <div class="card"><b>Android (Chrome)</b><p style="font-size:14px;line-height:1.6;margin-top:6px">1. Tap the ⋮ menu<br>2. Tap "Add to Home screen" or "Install app"</p></div>
 <button class="btn block" onclick="closeSheet()">Got it</button>`)}
 function sheet(h){$("sheet").innerHTML=h;$("ov").classList.add("show")}
-function closeSheet(){$("ov").classList.remove("show")}
+function closeSheet(){
+  $("ov").classList.remove("show");
+  if(welcomeOpen){welcomeOpen=false;try{localStorage.setItem("eden_welcome_done","1")}catch(e){}}
+}
+
+// ---------- first-open sign-up ----------
+// Shown once per phone. Skipping never blocks the app. The home screen app keeps
+// its own storage on iPhone, so a new install is asked once there too.
+let welcomeOpen=false;
+function alreadyJoined(){
+  try{localStorage.setItem("eden_member",JSON.stringify({first:"",at:new Date().toISOString()}))}catch(e){}
+  closeSheet();toast("Welcome back");
+}
+function showWelcome(){
+  try{if(localStorage.getItem("eden_member")||localStorage.getItem("eden_welcome_done"))return}catch(e){return}
+  if(location.hash==="#join")return;
+  sheet(`<div class="welcome-top"><h2>Welcome to EdenCare 360</h2><button type="button" onclick="closeSheet()">Skip</button></div>
+  <p class="sec-sub" style="margin-bottom:12px">Tell us who you are and get <b>$25 toward your first treatment</b>. It takes 20 seconds.</p>
+  ${leadFormHTML({short:true,entry:"welcome_screen",cta:"Sign up and get my $25"})}${inboundNote()}
+  <div class="welcome-foot"><button type="button" onclick="closeSheet()">Skip for now</button><button type="button" onclick="alreadyJoined()">I already signed up</button></div>`);
+  welcomeOpen=true;
+}
 
 
 // ---------- search + treatment details ----------
@@ -1052,7 +1076,7 @@ $("tierList").innerHTML=MEMBERS.map(tierCard).join("");
 renderHome();renderDisc();renderShop();renderLadder();restorePersonalRef();showInboundVisit();renderCherry();renderBankCalc();renderGuides();setupInstall();
 const VIEWS=["home","discover","shop","members","rewards","quiz","join"];
 function fromHash(){const h=location.hash.slice(1);if(VIEWS.includes(h))go(h)}
-window.addEventListener("hashchange",fromHash);fromHash();
+window.addEventListener("hashchange",fromHash);fromHash();showWelcome();
 </script>
 <script>
 // Ask Eden = the LeadAR AI chat (same assistant as edencare360.com). Falls back to quick answers if it can't load.
