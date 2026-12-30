@@ -43,7 +43,7 @@ window.leadFormHTML = function(opts){
   opts=opts||{};
   return `<form class="leadform" onsubmit="event.preventDefault();submitLead(this)">
   <div class="row"><input name="first_name" placeholder="First name" required autocomplete="given-name"><input name="last_name" placeholder="Last name" required autocomplete="family-name"></div>
-  <input name="phone" type="tel" placeholder="Mobile number" required autocomplete="tel" pattern="[0-9()+\\-. ]{10,}">
+  <input name="phone" type="tel" placeholder="Mobile number" required autocomplete="tel" pattern="[0-9\\(\\)+\\-. ]{10,}" title="Enter a 10-digit mobile number">
   <input name="email" type="email" placeholder="${opts.short?"Email (optional)":"Email"}" ${opts.short?"":"required"} autocomplete="email">
   ${opts.short?"":`<label class="lbl">Birthday (for your birthday reward)</label>
   <div class="row"><select name="bmonth"><option value="">Month</option>${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select><select name="bday"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("")}</select></div>`}
