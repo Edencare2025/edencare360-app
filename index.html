@@ -112,7 +112,13 @@ nav button.on{color:var(--brand);font-weight:700}
 .overlay{position:fixed;inset:0;background:rgba(30,20,12,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .overlay.show{display:flex}
 .sheet{background:var(--cream);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto}
-.sheet h2{margin-top:0}
+.sheet h2{margin-top:0}.sheet h2:focus,.done:focus{outline:none}
+.sheet.signup{max-height:94vh;max-height:94dvh}
+.signup-foot button:disabled{opacity:.4}
+.signup-foot button{background:none;border:none;color:var(--brand);font-family:inherit;font-weight:600;font-size:14px;padding:10px 6px;min-height:44px;cursor:pointer}
+.signup-foot{text-align:center;margin-top:6px}
+.signup-foot p{font-size:12.5px;color:var(--muted)}
+.signup-foot a{color:var(--brand);font-weight:600}
 .toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:30;display:none;max-width:90%;text-align:center}
 .banner{background:var(--brand);color:#fff;font-size:12.5px;text-align:center;padding:9px 14px;cursor:pointer}
 .banner b{text-decoration:underline}
@@ -125,17 +131,18 @@ nav button.on{color:var(--brand);font-weight:700}
 .wtxt p{font-size:14px;color:#4a4a4a;line-height:1.5;margin-bottom:14px}
 .stars2{font-size:12px;color:var(--brand);font-weight:600;margin-bottom:8px}
 .preview-cta{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#fff,var(--sand));border:1.5px solid var(--sand2)}
-.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;margin-bottom:10px}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;margin-bottom:10px}
 .card.tap{cursor:pointer}
 .fab{position:fixed;right:max(14px,calc(50% - 216px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:11;background:var(--dark);color:#fff;border:none;border-radius:28px;padding:12px 16px;font-family:inherit;font-weight:600;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.fab[hidden]{display:none}
 chat-widget{position:relative;z-index:12}
 .leadform{display:grid;gap:10px}
-.leadform input,.leadform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff}
+.leadform input,.leadform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff}
 .leadform .lbl{font-size:12.5px;color:var(--muted);margin-bottom:-4px}
 .leadform .consent{display:flex;gap:10px;font-size:12px;line-height:1.45;color:var(--muted);background:var(--sand);padding:10px;border-radius:12px}
 .leadform .consent input{width:18px;height:18px;flex-shrink:0;accent-color:var(--brand)}
 .leadform .fine{font-size:11px;color:var(--muted)}
-.leadform textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;min-height:84px;resize:vertical}
+.leadform textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;min-height:84px;resize:vertical}
 .form-error{font-size:12.5px;color:var(--coral);line-height:1.45}
 .form-error:empty{display:none}
 .ref-link{font-size:13.5px;line-height:1.45;word-break:break-all;background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:12px;user-select:all}
@@ -154,7 +161,7 @@ chat-widget{position:relative;z-index:12}
 .qr{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
 .qr button{border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:18px;padding:7px 11px;font-size:13px;font-family:inherit;cursor:pointer}
 .chat form{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
-.chat input{flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:22px;font-family:inherit;font-size:15px}
+.chat input{flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:22px;font-family:inherit;font-size:16px}
 .fin{display:block;font-size:11.5px;color:var(--brand);font-weight:600;margin-top:4px;text-decoration:none}
 .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .socials a{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;text-decoration:none}
@@ -188,7 +195,7 @@ chat-widget{position:relative;z-index:12}
 .spot .row>*{flex:1 1 120px}
 .badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .tag.consult{background:var(--coral);color:#fff}
-.calc input,.calc select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;margin:6px 0 10px}
+.calc input,.calc select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;margin:6px 0 10px}
 .calc-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.4}
 .calc-row:last-child{border-bottom:none}
 .calc-row b{display:block}
@@ -473,11 +480,11 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
 </nav>
 
 <button class="fab" id="edenFab" onclick="askEden()">💬 Ask Eden</button>
-<div class="overlay" id="ov" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+<div class="overlay" id="ov" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="EdenCare 360"></div></div>
 <div class="toast" id="toast"></div>
 </div>
 
-<script src="js/lead.js?v=3"></script>
+<script src="js/lead.js?v=7"></script>
 <script>
 const AR="https://edencare360medspa.myaestheticrecord.com/online-booking";
 const AR_MEM=AR+"/memberships", AR_PROMO=AR+"/promotions", AR_GIFT=AR+"/giftcards";
@@ -682,8 +689,9 @@ function go(v){
     const next=location.pathname+location.search+"#"+v;
     if(location.pathname+location.search+location.hash!==next)history.replaceState(null,"",next);
   }catch(e){}
+  $("edenFab").hidden=v==="join";
   if(v==="quiz")renderQuiz();
-  if(v==="join"){let m=null;try{m=JSON.parse(localStorage.getItem("eden_member")||"null")}catch(e){}$("joinForm").innerHTML=m?`<div class="done"><div style="font-size:34px">💛</div><b>You're already a member${m.first?", "+m.first:""}.</b><p>Your $25 welcome credit is applied at your first visit.</p><button class="btn ghost" onclick="localStorage.removeItem('eden_member');go('join')">Sign up someone else</button></div>`:leadFormHTML()+inboundNote()}
+  if(v==="join"){let m=null;try{m=JSON.parse(localStorage.getItem("eden_member")||"null")}catch(e){}$("joinForm").innerHTML=m?`<div class="done"><div style="font-size:34px">💛</div><b>You're already a member${m.first?", "+esc(m.first):""}.</b><p>Your $25 welcome credit is applied at your first visit.</p><button class="btn ghost" onclick="$('joinForm').innerHTML=leadFormHTML()+inboundNote()">Sign up someone else</button></div>`:leadFormHTML()+inboundNote()}
 }
 
 function prodCard(p){
@@ -940,7 +948,52 @@ function openInstall(){sheet(`<h2>Add to your home screen</h2>
 <div class="card"><b>Android (Chrome)</b><p style="font-size:14px;line-height:1.6;margin-top:6px">1. Tap the ⋮ menu<br>2. Tap "Add to Home screen" or "Install app"</p></div>
 <button class="btn block" onclick="closeSheet()">Got it</button>`)}
 function sheet(h){$("sheet").innerHTML=h;$("ov").classList.add("show")}
-function closeSheet(){$("ov").classList.remove("show")}
+function closeSheet(){
+  if(signupOpen)return;
+  $("ov").classList.remove("show");
+}
+
+// ---------- required sign-up ----------
+// Patients sign up before using the app (Dr. Edwards, Dec 30 2026). The screen has no
+// skip and can't be closed. It shows on any phone with no sign-up saved, including
+// installs from before this change. Agreeing to texts stays optional.
+let signupOpen=false;
+function hasSignedUp(){try{return !!localStorage.getItem("eden_member")}catch(e){return true}}
+function lockApp(on){
+  [...$("ov").parentElement.children].forEach(x=>{if(x.id!=="ov"&&x.id!=="toast")x.inert=on});
+  document.body.style.overflow=on?"hidden":"";
+  $("sheet").classList.toggle("signup",on);
+}
+// Screen readers start at the title of the screen they were just moved to.
+function focusTitle(){const h=$("sheet").querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function signupForm(){
+  sheet(`<h2>Welcome to EdenCare 360</h2>
+  <p class="sec-sub" style="margin-bottom:12px">Sign up to use the app and get <b>$25 toward your first treatment</b>. It takes 20 seconds.</p>
+  ${leadFormHTML({short:true,entry:"welcome_screen",cta:"Sign up and get my $25"})}${inboundNote()}
+  <div class="signup-foot"><button type="button" onclick="returnForm()">I already signed up</button><p>Need help? Call or text <a href="tel:+15412037533">(541) 203-7533</a></p></div>`);
+  focusTitle();
+}
+function returnForm(){
+  sheet(`<h2>Welcome back</h2>
+  <p class="sec-sub" style="margin-bottom:12px">Enter the mobile number you signed up with.</p>
+  <form class="leadform" onsubmit="event.preventDefault();submitReturn(this)"><input name="phone" type="tel" placeholder="Mobile number" aria-label="Mobile number" required autocomplete="tel" title="Enter a 10-digit mobile number"><button class="btn block" type="submit">Open the app</button></form>
+  <div class="signup-foot"><button type="button" onclick="signupForm()">I'm new here</button><p>Need help? Call or text <a href="tel:+15412037533">(541) 203-7533</a></p></div>`);
+  focusTitle();
+}
+function showWelcome(){
+  if(hasSignedUp())return;
+  signupForm();signupOpen=true;lockApp(true);
+}
+// Called once the form is in. New patients see the thank-you first; returning ones go straight in.
+function signupDone(from){
+  if(!signupOpen)return;
+  if(from==="return"){leaveSignup();toast("Welcome back");return}
+  const foot=document.querySelector("#sheet .signup-foot");if(foot)foot.remove();
+}
+function leaveSignup(){
+  signupOpen=false;lockApp(false);closeSheet();
+  if($("join").classList.contains("active"))go("join");
+}
 
 
 // ---------- search + treatment details ----------
@@ -1052,7 +1105,7 @@ $("tierList").innerHTML=MEMBERS.map(tierCard).join("");
 renderHome();renderDisc();renderShop();renderLadder();restorePersonalRef();showInboundVisit();renderCherry();renderBankCalc();renderGuides();setupInstall();
 const VIEWS=["home","discover","shop","members","rewards","quiz","join"];
 function fromHash(){const h=location.hash.slice(1);if(VIEWS.includes(h))go(h)}
-window.addEventListener("hashchange",fromHash);fromHash();
+window.addEventListener("hashchange",fromHash);fromHash();showWelcome();
 </script>
 <script>
 // Ask Eden = the LeadAR AI chat (same assistant as edencare360.com). Falls back to quick answers if it can't load.

@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+// Sign-up comes first here too, except when the website shows this preview in a frame.
+// If this phone can't save the sign-up, the write below fails and the patient gets through.
+try{ if(self===top && !localStorage.getItem("eden_member")){ localStorage.setItem("eden_check","1"); localStorage.removeItem("eden_check"); location.replace("./"+location.search) } }catch(e){}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8D5120">
@@ -58,7 +63,7 @@ input.age{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:1
 .met{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.met:last-child{border:none}
 .met .bar{width:110px;height:7px;background:var(--sand);border-radius:4px;overflow:hidden;margin-left:10px}.met .bar i{display:block;height:100%;background:var(--brand)}
 .met em{font-style:normal;font-size:12px;color:var(--muted);display:block}
-.leadform{display:grid;gap:10px}.leadform input,.leadform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff}
+.leadform{display:grid;gap:10px}.leadform input,.leadform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff}
 .leadform .lbl{font-size:12.5px;color:var(--muted);margin-bottom:-4px}.leadform .consent{display:flex;gap:10px;font-size:12px;line-height:1.45;color:var(--muted);background:var(--sand);padding:10px;border-radius:12px}
 .leadform .consent input{width:18px;height:18px;flex-shrink:0;accent-color:var(--brand)}.leadform .fine{font-size:11px;color:var(--muted)}
 .done{text-align:center}.done p{font-size:14px;color:var(--muted);margin:6px 0;line-height:1.5}
@@ -149,7 +154,7 @@ html.framed header a.back{display:none}
   <p class="sub" style="margin-bottom:8px">A cosmetic read of your photo, done on your phone. Lighting and camera affect it; Dr. Edwards will assess you in person.</p>
   <div class="card" id="analysis"></div>
   <h2>Send your plan to Dr. Edwards</h2>
-  <p class="sub" style="margin-bottom:8px">We'll text you to set up a consultation. Your photo is not sent, only the treatments you're interested in.</p>
+  <p class="sub" style="margin-bottom:8px">We'll contact you to set up a consultation. Your photo is not sent, only the treatments you're interested in.</p>
   <div class="card" id="consult"></div>
   <div class="row" style="margin-top:4px">
     <a class="btn" href="https://edencare360medspa.myaestheticrecord.com/online-booking" target="_blank" rel="noopener">Book a consultation</a>
@@ -187,7 +192,7 @@ html.framed header a.back{display:none}
   ba.addEventListener("pointermove",function(e){if(e.buttons)fromEvent(e)});
 })();
 </script>
-<script src="js/lead.js?v=3"></script>
+<script src="js/lead.js?v=7"></script>
 <script type="module">
 import {FaceLandmarker, FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs";
 
@@ -195,6 +200,8 @@ const $=id=>document.getElementById(id);
 const show=id=>["sWelcome","s0","s1","s2","s3","sErr"].forEach(s=>$(s).classList.toggle("hide",s!==id));
 let landmarker=null, srcCanvas=null, P=null, W=0, H=0, intensity=1;
 const selected=new Set(["tox"]);
+// Treatments the app picked by itself (starting choice or photo read). They are shown, but never sent.
+const assumed=new Set(["tox"]);
 
 const TREAT=[
  {k:"tox",n:"Wrinkle relaxer",t:"Botox, Xeomin or Daxxify",p:"from $13/unit"},
@@ -244,7 +251,7 @@ function renderQ(){const Q=QS[q];$("qn").textContent=`${q+1} of ${QS.length}`;$(
 $("qo").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;QS[q].pick(b.dataset.v);renderQ();if(!QS[q].multi&&q!==1)setTimeout(next,180)};
 function next(){if(!QS[q].ok())return;if(q<QS.length-1){q++;renderQ()}else{
   intensity=(LOOKS.find(l=>l[0]===A.look)||[0,0,1])[2];
-  selected.clear();A.concerns.forEach(c=>{const k=(CONCERNS.find(x=>x[0]===c)||[])[1];if(k)selected.add(k)});if(!selected.size)selected.add("tox");
+  selected.clear();assumed.clear();A.concerns.forEach(c=>{const k=(CONCERNS.find(x=>x[0]===c)||[])[1];if(k)selected.add(k)});if(!selected.size){selected.add("tox");assumed.add("tox")}
   syncChips();show("s1")}}
 $("qNext").onclick=next;$("qBack").onclick=()=>{if(q){q--;renderQ()}else show("sWelcome")};$("startPreview").onclick=()=>{show("s0");window.scrollTo(0,0)};
 function syncChips(){[...$("chips").children].forEach(b=>b.classList.toggle("on",selected.has(b.dataset.k)));[...$("seg").children].forEach(b=>b.classList.toggle("on",Math.abs(+b.dataset.v-intensity)<.2||(intensity===.7&&b.dataset.v==="0.6")||(intensity===1.35&&b.dataset.v==="1.4")))}
@@ -255,7 +262,7 @@ window.delSaved=i=>{const L=loadSaved();L.splice(i,1);try{localStorage.setItem("
 showSaved();renderQ();
 $("seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("seg").children].forEach(x=>x.classList.toggle("on",x===b));intensity=+b.dataset.v;render()};
 $("chips").innerHTML=TREAT.map(t=>`<button class="chip ${selected.has(t.k)?"on":""}" data-k="${t.k}">${t.n}</button>`).join("");
-$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;selected.has(k)?selected.delete(k):selected.add(k);b.classList.toggle("on");render()};
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;assumed.delete(k);selected.has(k)?selected.delete(k):selected.add(k);b.classList.toggle("on");render()};
 $("saveBtn").onclick=()=>{
   const c=document.createElement("canvas");c.width=W*2;c.height=H+40;const x=c.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(srcCanvas,0,0);x.drawImage($("after"),W,0);
@@ -381,7 +388,9 @@ function render(){
   }
   // recommendations
   const chosen=TREAT.filter(t=>selected.has(t.k));
-  const det=`Concerns: ${A.concerns.join(", ")||"n/a"}. Look: ${A.look}. Preview: ${chosen.map(t=>t.n).join(", ")}. Wellness: ${A.wellness.join(", ")||"none"}. Age: ${A.age||"n/a"}. Experience: ${A.exp||"n/a"}.`;
+  // Only treatments from the patient's own answers and taps go to LeadAR. Age, concerns, wellness picks,
+  // the photo and what the app read from it stay on this phone.
+  const det=`Treatments: ${chosen.filter(t=>!assumed.has(t.k)).map(t=>t.n).join(", ")||"none chosen"}`;
   if(!$("consult").dataset.set){$("consult").innerHTML=window.leadFormHTML?leadFormHTML({kind:"consult_request",details:det,cta:"Send to Dr. Edwards"}):"";if(window.edenInboundRef&&edenInboundRef())$("consult").insertAdjacentHTML("beforeend",`<p class="sub" style="margin:8px 0 0">A friend's invite code will be included with this request.</p>`);$("consult").dataset.set=1}
   else{const h=$("consult").querySelector("input[name=details]");if(h)h.value=det}
   $("recs").innerHTML=chosen.length?`<b style="font-size:14px">Treatments in this preview</b>`+chosen.map(t=>`<div class="item"><div>${t.n}<small>${t.t}</small></div><div style="font-weight:600;font-size:13px;text-align:right">${t.p}</div></div>`).join(""):`<span class="sub">Choose a treatment above to see a preview.</span>`;
@@ -411,7 +420,7 @@ function analyze(){
   ];
   const word=v=>v>=75?"Great":v>=55?"Good":v>=40?"Fair":"Focus area";
   $("analysis").innerHTML=M.map(m=>`<div class="met"><div>${m[0]}<em>${m[2]}</em></div><div style="display:flex;align-items:center;font-weight:600;font-size:13px">${word(m[1])}<div class="bar"><i style="width:${m[1]}%"></i></div></div></div>`).join("")+`<p class="disc" style="text-align:left">Cosmetic photo estimate only, not a medical assessment.</p>`;
-  M.filter(m=>m[1]<45&&m[3]).forEach(m=>selected.add(m[3]));syncChips();render();
+  M.filter(m=>m[1]<45&&m[3]).forEach(m=>{if(!selected.has(m[3])){selected.add(m[3]);assumed.add(m[3])}});syncChips();render();
 }
 // warm the model in the background once consent is checked
 $("consent").addEventListener("change",()=>{getLandmarker().catch(()=>{})},{once:true});
