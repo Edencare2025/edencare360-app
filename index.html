@@ -199,6 +199,7 @@ chat-widget{position:relative;z-index:12}
 .ny-item h3{font-size:15px;font-weight:600;margin-bottom:4px}
 .ny-item p,.ny-text{font-size:13.5px;line-height:1.5;color:var(--muted)}
 .ny-text{margin-top:8px}
+.ny-item .btn{margin-top:10px}
 .ny-text b{color:var(--ink)}
 .ny-terms{margin:8px 0 0 18px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .ny-terms li{margin-bottom:6px}
@@ -770,12 +771,14 @@ const NEW_YEAR={
  ends:Date.parse("2027-02-01T00:00:00-08:00"),
  lede:"Our regular prices, with a free treatment added. January 1 to 31, 2027.",
  packages:[
-  ["Eden Clarity laser","Buy a 4-session package and get one SkinPen microneedling session with hyaluronic acid for your face free, a $300 value. Face $2,195. Face and neck $2,895."],
-  ["Laser hair removal, large areas","Buy a 6-session package for arms ($1,000), legs ($1,200) or back ($1,200) and get one SkinPen microneedling session with hyaluronic acid for your face free, a $300 value."],
-  ["Laser hair removal, small areas","Buy a 6-session package for chin, upper lip, neck, underarms or bikini ($350 to $650) and get a seventh session of the same area free."],
-  ["IPL","Buy a 4-session package and get a fifth session of the same area free. Photofacial $1,250, with a $400 session free. Legs $2,995, with a $950 session free."],
-  ["EmpowerRF women’s wellness","Buy any EmpowerRF package and get one extra VTone session free, a $275 value. VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Packages start at $1,050."]
+  ["Eden Clarity laser","Buy a 4-session package and get one SkinPen microneedling session with hyaluronic acid for your face free, a $300 value. Face $2,195. Face and neck $2,895.","Buy Eden Clarity"],
+  ["Laser hair removal, large areas","Buy a 6-session package for arms ($1,000), legs ($1,200) or back ($1,200) and get one SkinPen microneedling session with hyaluronic acid for your face free, a $300 value.","Buy large-area hair removal"],
+  ["Laser hair removal, small areas","Buy a 6-session package for chin, upper lip, neck, underarms or bikini ($350 to $650) and get a seventh session of the same area free.","Buy small-area hair removal"],
+  ["IPL","Buy a 4-session package and get a fifth session of the same area free. Photofacial $1,250, with a $400 session free. Legs $2,995, with a $950 session free.","Buy IPL"],
+  ["EmpowerRF women’s wellness","Buy any EmpowerRF package and get one extra VTone session free, a $275 value. VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Packages start at $1,050.","Buy EmpowerRF"]
  ],
+ // Each package is its own item on the Promotions page of the booking site, on sale January 1 to 31.
+ packageSteps:"Tap a button, find your package on the Promotions page and choose Claim Offer to pay. Your free treatment is already included. Then come back and tap Book your visit to pick a time. A booking deposit of $25 or $50 holds your visit.",
  memberLede:"Your full monthly payment goes into your Beauty Bank as credit toward treatments. New members who join in January also get this gift after their second monthly payment:",
  members:[
   ["Eden Glow, $99 a month","One VTone session."],
@@ -903,18 +906,18 @@ function offerCard(o){
 }
 
 function newYearSection(){
-  const rows=list=>list.map(([n,d])=>`<div class="ny-item"><h3>${n}</h3><p>${d}</p></div>`).join("");
+  const rows=list=>list.map(([n,d,buy])=>`<div class="ny-item"><h3>${n}</h3><p>${d}</p>${buy?`<a class="btn sm" ${ext(AR_PROMO)}>${buy}</a>`:""}</div>`).join("");
   return `<div class="card" id="newYearOffers"><h2 style="margin-top:0">New Year, New Me</h2><p class="ny-lede">${NEW_YEAR.lede}</p>
-  <h3 class="ny-head">Packages</h3>${rows(NEW_YEAR.packages)}
+  <h3 class="ny-head">Packages</h3><p class="ny-text">${NEW_YEAR.packageSteps}</p>${rows(NEW_YEAR.packages)}
   <h3 class="ny-head">Memberships</h3><p class="ny-text">${NEW_YEAR.memberLede}</p>${rows(NEW_YEAR.members)}
   <p class="ny-text"><b>Membership terms:</b> ${NEW_YEAR.memberTerms}</p>
-  <div class="row" style="margin-top:14px"><a class="btn" ${ext(AR)}>Book Appointment</a><button class="btn ghost" type="button" onclick="go('members')">See memberships</button></div>
+  <div class="row" style="margin-top:14px"><a class="btn" ${ext(AR)}>Book your visit</a><button class="btn ghost" type="button" onclick="go('members')">See memberships</button></div>
   <h3 class="ny-head">Offer terms</h3><ul class="ny-terms">${NEW_YEAR.terms.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;
 }
 let newYearShown=null;
 function renderNewYear(){
   newYearShown=newYearLive();
-  $("newYearHome").innerHTML=newYearShown?`<div class="spot"><h2 style="margin-top:0">New Year, New Me</h2><p>${NEW_YEAR.lede}</p><div class="row"><button class="btn" type="button" onclick="setShop('Offers');go('shop')">See the offers</button><a class="btn ghost" ${ext(AR)}>Book</a></div></div>`:"";
+  $("newYearHome").innerHTML=newYearShown?`<div class="spot"><h2 style="margin-top:0">New Year, New Me</h2><p>${NEW_YEAR.lede}</p><div class="row"><button class="btn" type="button" onclick="setShop('Offers');go('shop')">See the offers</button><a class="btn ghost" ${ext(AR_PROMO)}>Buy a package</a></div></div>`:"";
 }
 // The app can stay open for days, so check the date again when someone comes back to it.
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&newYearShown!==newYearLive()){renderNewYear();renderShop();renderTiers()}});
