@@ -776,7 +776,7 @@ const NEW_YEAR={
   ["IPL","Buy a 4-session package and get a fifth session of the same area free. Photofacial $1,250, with a $400 session free. Legs $2,995, with a $950 session free."],
   ["EmpowerRF women’s wellness","Buy any EmpowerRF package and get one extra VTone session free, a $275 value. VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Packages start at $1,050."]
  ],
- memberLede:"Your full monthly payment goes into your Beauty Bank as credit toward treatments. New members who join in January also get this gift after their second monthly payment:",
+ memberLede:"Your full monthly payment goes into your Beauty Bank as credit toward treatments. New members who join in January also get this gift after their third monthly payment:",
  members:[
   ["Eden Glow, $99 a month","One VTone session."],
   ["Eden Radiance, $149 a month","One IPL photofacial."],
@@ -994,7 +994,7 @@ function byConcern(c){concern=c;go("shop");renderShop()}
 
 function tierCard(t){
   return `<div class="tier ${t.pop?"pop":""}">${t.pop?'<div class="badge">MOST POPULAR</div>':""}<h3>${t.n}</h3>
-  <div class="amt">$${t.p}<small>/month</small></div><div class="fine">${t.setup?`$${t.setup} setup fee · `:""}${t.min||(memberTermsLive()?MEMBER_TERMS:"Billed monthly · 3-month minimum")}</div>
+  <div class="amt">$${t.p}<small>/month</small></div><div class="fine">${t.setup?`$${t.setup} consultation fee · `:""}${t.min||(memberTermsLive()?MEMBER_TERMS:"Billed monthly · 3-month minimum")}</div>
   <p class="d">${t.desc}</p>
   ${t.bank?`<div class="bank"><div><b>$${t.bank}</b><span>monthly credit</span></div><div><b>${t.off}%</b><span>member savings</span></div><div><b>B12</b><span>sign-up bonus</span></div></div>`:""}
   <ul>${t.perks.map(x=>`<li>${x}</li>`).join("")}</ul>
