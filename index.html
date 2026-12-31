@@ -933,6 +933,7 @@ function visitBadge(p){
 function setShop(t){shopTab=t;concern=null;const s=$("shopSearch");if(s)s.value="";renderShop()}
 function renderShop(){
   $("shopTabs").innerHTML=TABS.map(t=>`<button class="chip ${t===shopTab&&!concern?"on":""}" onclick='setShop(${JSON.stringify(t).replace(/'/g,"&#39;")})'>${t}</button>`).join("");
+  requestAnimationFrame(()=>{const s=$("shopTabs"),on=s.querySelector(".on");if(on)s.scrollLeft=on.offsetLeft-s.offsetLeft-60});
   $("concernFilter").innerHTML=concern?`<div class="card" style="display:flex;justify-content:space-between;align-items:center;background:var(--sand);border:none"><span style="font-size:14px">Concern: <b>${concern}</b></span><button class="btn sm ghost" onclick="concern=null;renderShop()">Clear</button></div>`:"";
   let h="";
   const q=($("shopSearch")&&$("shopSearch").value||"").trim().toLowerCase();
