@@ -779,7 +779,7 @@ const NEW_YEAR={
  ],
  // Each package is its own item on the Promotions page of the booking site, on sale January 1 to 31.
  packageSteps:"Tap a button, find your package on the Promotions page and choose Claim Offer to pay. Your free treatment is already included. Then come back and tap Book your visit to pick a time. A booking deposit of $25 or $50 holds your visit.",
- memberLede:"Your full monthly payment goes into your Beauty Bank as credit toward treatments. New members who join in January also get this gift after their second monthly payment:",
+ memberLede:"Your full monthly payment goes into your Beauty Bank as credit toward treatments. New members who join in January also get this gift after their third monthly payment:",
  members:[
   ["Eden Glow, $99 a month","One VTone session."],
   ["Eden Radiance, $149 a month","One IPL photofacial."],
@@ -997,7 +997,7 @@ function byConcern(c){concern=c;go("shop");renderShop()}
 
 function tierCard(t){
   return `<div class="tier ${t.pop?"pop":""}">${t.pop?'<div class="badge">MOST POPULAR</div>':""}<h3>${t.n}</h3>
-  <div class="amt">$${t.p}<small>/month</small></div><div class="fine">${t.setup?`$${t.setup} setup fee · `:""}${t.min||(memberTermsLive()?MEMBER_TERMS:"Billed monthly · 3-month minimum")}</div>
+  <div class="amt">$${t.p}<small>/month</small></div><div class="fine">${t.setup?`$${t.setup} consultation fee · `:""}${t.min||(memberTermsLive()?MEMBER_TERMS:"Billed monthly · 3-month minimum")}</div>
   <p class="d">${t.desc}</p>
   ${t.bank?`<div class="bank"><div><b>$${t.bank}</b><span>monthly credit</span></div><div><b>${t.off}%</b><span>member savings</span></div><div><b>B12</b><span>sign-up bonus</span></div></div>`:""}
   <ul>${t.perks.map(x=>`<li>${x}</li>`).join("")}</ul>
