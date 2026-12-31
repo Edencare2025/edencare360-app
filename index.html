@@ -85,13 +85,6 @@ h2{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin:22
 .bank div{flex:1;background:var(--sand);border-radius:12px;padding:10px;text-align:center}
 .bank b{display:block;font-size:18px;color:var(--brand)}
 .bank span{font-size:11px;color:var(--muted)}
-.ladder{position:relative;padding-left:26px}
-.ladder:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--sand2)}
-.rung{position:relative;padding:8px 0 12px}
-.rung:before{content:"";position:absolute;left:-22px;top:12px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
-.rung .v{font-size:11.5px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.5px}
-.rung b{display:block;font-size:14.5px;margin-top:2px}
-.rung small{font-size:12px;color:var(--muted)}
 .big-num{font-size:30px;font-weight:700;color:var(--brand)}
 .q-opt{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:14.5px}
 .q-opt.on{border-color:var(--brand);background:#fbf3ea}
@@ -419,16 +412,13 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
 <section class="view" id="rewards">
   <div class="pad">
     <h2 style="margin-top:4px">Eden Rewards</h2>
-    <div class="sec-sub">The more you visit, the more you unlock. Rewards are added to your Patient Wallet by our front desk and applied at checkout. Wallet credits are valid for 12 months. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.</div>
+    <div class="sec-sub">Your $25 credit is added to your Patient Wallet by our front desk and applied at checkout. Wallet credits are valid for 12 months. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.</div>
     <div class="card" style="background:var(--dark);color:#fff;border:none">
       <div style="font-size:12px;letter-spacing:1px;opacity:.75">WELCOME REWARD</div>
       <div style="font-size:30px;font-weight:700;margin:4px 0">$25 Welcome Credit</div>
       <div style="font-size:13.5px;opacity:.85">your first treatment when you join. The front desk applies it at checkout.</div>
       <button class="btn light" style="margin-top:12px" onclick="go('join')">Join and claim $25</button>
     </div>
-    <h2>Visit rewards</h2>
-    <div class="sec-sub">Unlocked by your total number of visits.</div>
-    <div class="ladder" id="ladder"></div>
     <h2>Refer a friend</h2>
     <div class="card" id="refCard">
       <p style="font-size:14px;line-height:1.5"><b>$25 credit for you, $25 off for your friend.</b> Your credit is added to your Patient Wallet after your friend books and completes a treatment, and applied at checkout. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.</p>
@@ -471,7 +461,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
       <div style="font-size:14px;opacity:.9">your first treatment when you join. Free, takes 30 seconds.</div>
     </div>
     <div class="card"><b style="font-size:14px">Members get</b>
-      <ul class="perks" style="background:none;padding:6px 0 0"><li>$25 welcome credit in your Patient Wallet</li><li>Member messages about offers and new services</li><li>A birthday reward every year</li><li>Visit rewards and $25 credit for you, $25 off for your friend</li></ul>
+      <ul class="perks" style="background:none;padding:6px 0 0"><li>$25 welcome credit in your Patient Wallet</li><li>Member messages about offers and new services</li><li>A birthday reward every year</li><li>$25 credit for you, $25 off for your friend</li></ul>
       <p class="note" style="text-align:left">The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.</p>
     </div>
     <div id="joinForm"></div>
@@ -682,13 +672,13 @@ const P=[
  ["Veins","Vasculaze Laser, small area","3-session package.","$550","",null,[]],
  ["Veins","Vasculaze Laser, medium area","3-session package.","$1,100","",null,[]],
  ["Veins","Vasculaze Laser, large area","3-session package.","$1,650","",null,[]],
- ["Weight Loss","Semaglutide, 0.25-0.5 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$199 / $499","",null,["Weight"]],
- ["Weight Loss","Semaglutide, 1-1.7 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$249 / $649","",null,["Weight"]],
- ["Weight Loss","Semaglutide, 2.4 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$279 / $699","",null,["Weight"]],
- ["Weight Loss","Tirzepatide, 2.5-5 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$279 / $749","",null,["Weight"]],
- ["Weight Loss","Tirzepatide, 7.5-10 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$329 / $849","",null,["Weight"]],
- ["Weight Loss","Tirzepatide, 12.5-15 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$379 / $950","",null,["Weight"]],
- ["Weight Loss","Tirzepatide, 15 mg weekly, 6 months","New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$1,799","",null,["Weight"]],
+ ["Weight Loss","Semaglutide, 0.25-0.5 mg weekly","Compounded medicine. 1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$199 / $499","",null,["Weight"]],
+ ["Weight Loss","Semaglutide, 1-1.7 mg weekly","Compounded medicine. 1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$249 / $649","",null,["Weight"]],
+ ["Weight Loss","Semaglutide, 2.4 mg weekly","Compounded medicine. 1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$279 / $699","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 2.5-5 mg weekly","Compounded medicine. 1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$279 / $749","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 7.5-10 mg weekly","Compounded medicine. 1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$329 / $849","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 12.5-15 mg weekly","Compounded medicine. 1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$379 / $950","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 15 mg weekly, 6 months","Compounded medicine. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$1,799","",null,["Weight"]],
  ["Men's TRT","Essential TRT Plan","Complete testosterone replacement therapy up to 200 mg a week. Includes injectable testosterone (in MCT oil), unlimited virtual or in-person consultations, and all supplies delivered to your door. Add $50 a month over 200 mg a week. No contracts.","$147","/mo",null,[]],
  ["Men's TRT","Estrogen Control Add-On","Anastrozole as needed for high estradiol, added to a TRT plan.","+$25","/mo",null,[]],
  ["Men's TRT","Fertility Support Add-On","Gonadorelin to help maintain natural testicular function and fertility while on TRT.","+$75","/mo",null,[]],
@@ -759,7 +749,6 @@ const OFFERS=[
  {tag:"Referral",title:"$25 credit for you, $25 off for your friend",text:"$25 credit for you, $25 off for your friend. Your credit is added to your Patient Wallet after a friend you refer books and completes a treatment. It does not stack with the $25 welcome credit.",price:"$25",cta:"Create your link",go:"rewards",focus:"refCard"},
  {tag:"Members",title:"Beauty Bank credit",text:"Glow, Radiance, and Elite bank your monthly payment as treatment credit, to use or save up.",price:"From $99/mo",cta:"Compare memberships",go:"members",bank:1},
  {tag:"Members",title:"Member savings",text:"5%, 10%, or 15% savings on single treatments, neurotoxin, filler and Obagi skincare. Packages and B12 shots stay at their set price.",price:"",cta:"See memberships",go:"members"},
- {tag:"Rewards",title:"Visit rewards",text:"Wallet credit unlocks as you return, starting with $30 toward an IV hydration treatment at 2 visits. The $30 reward excludes the Wellness Optimization IV. Credits are valid for 12 months.",price:"",cta:"See the list",go:"rewards"},
  {tag:"Financing",title:"Pay over time",text:"Cherry, Affirm, and Sunbit are available. A Cherry application uses a soft credit check and does not affect your credit score.",price:"",cta:"Check options",href:CHERRY}
 ];
 // ---------- New Year, New Me ----------
@@ -769,7 +758,7 @@ const OFFERS=[
 // Beauty Bank terms. Like the website, the membership cards show them from January 1, 2027 on.
 const MEMBER_TERMS="Billed monthly until you cancel. Three-month minimum, with a $50 fee if you cancel sooner. After that, call or email us 30 days before you want to stop. A payment due in those 30 days is still charged.";
 // How long unused paid membership credit lasts. Copy the website's sentence word for word.
-// While this is empty, nothing extra shows. It is not about the welcome, referral or visit reward credits.
+// While this is empty, nothing extra shows. It is not about the welcome or referral credits.
 const MEMBER_CREDIT="Unused Beauty Bank credits roll over, but each monthly credit must be used within 365 days of the date it was issued.";
 const creditLimit=MEMBER_CREDIT?" "+MEMBER_CREDIT:"";
 const NEW_YEAR={
@@ -807,22 +796,6 @@ function newYearLive(){
   return now>=NEW_YEAR.starts&&now<NEW_YEAR.ends;
 }
 function memberTermsLive(){return newYearLive()||Date.now()>=NEW_YEAR.starts}
-const LADDER=[
- [2,"$30 towards any IV Hydration treatment","Excludes Wellness Optimization IV"],
- [3,"20% savings on Microneedling with HA",""],
- [6,"$50 towards any VI Peel",""],
- [10,"$100 towards Microneedling with VAMP",""],
- [14,"$100 towards neurotoxin","Valid on 50+ units"],
- [18,"$150 towards PRP Microneedling Face & Neck",""],
- [22,"$150 towards any filler syringe",""],
- [26,"$200 towards PRF Full-Face treatment",""],
- [30,"$200 towards any PDO Thread Lift",""],
- [34,"20% savings on any single treatment","Excludes packages and memberships"],
- [38,"$200 towards a PRP or PRF 3-treatment package",""],
- [42,"$200 towards any filler package","Glow Lift, Sculpt Profile or Total Harmony"],
- [46,"25% savings on an Exopod package","Valid on 6+ session packages"],
- [50,"$200 towards any treatment or service",""]
-];
 const FULLSCRIPT="https://us.fullscript.com/s/eedwards1790882429/shop", GREVIEW="https://share.google/C8BZkCyatR3Gd6z6Y", INSTA="https://www.instagram.com/edencare360";
 const DISC=[
  ["quantum","Quantum RF Body Contouring","Deep radiofrequency heat used to help reduce unwanted fat and tighten skin, performed by a board-certified physician. It can be done with or without mini liposuction, typically up to 500 cc removed under local anesthesia. Whether this is right for you, and how much is removed, is decided at your consultation. Results vary.","Book your consult"],
@@ -868,7 +841,7 @@ const QUIZ=[
  ["Thinning hair",[["PRP or PRF hair restoration","Four-session regenerative series. PRP $2,200, PRF $2,600."]]],
  ["Unwanted hair",[["Diolaze XL Laser Hair Removal","Single sessions from $85, 6-session packages from $350."]]],
  ["Spider or leg veins",[["Sclerotherapy","Spider and small reticular veins. $400 for one session or $1,050 for 3 sessions. No separate consultation needed."],["Vasculaze laser","3-session packages: small area $550, medium area $1,100, large area $1,650."],["VenaSeal","Greater saphenous vein closure. $3,000 for 1 vein or $4,500 for 2 veins, cash-pay. A separate $150 vein consultation comes first. Call or text (541) 203-7533."]]],
- ["Weight loss",[["Semaglutide","Priced by weekly dose. 0.25-0.5 mg is $199 for 1 month or $499 for 3 months. Higher doses are listed in Shop. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment."],["Tirzepatide","Priced by weekly dose. 2.5-5 mg is $279 for 1 month or $749 for 3 months. Higher doses, and 15 mg weekly for 6 months at $1,799, are listed in Shop. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment."]]],
+ ["Weight loss",[["Semaglutide","Compounded medicine, priced by weekly dose. 0.25-0.5 mg is $199 for 1 month or $499 for 3 months. Higher doses are listed in Shop. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment."],["Tirzepatide","Compounded medicine, priced by weekly dose. 2.5-5 mg is $279 for 1 month or $749 for 3 months. Higher doses, and 15 mg weekly for 6 months at $1,799, are listed in Shop. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment."]]],
  ["Low energy, menopause or hormone symptoms",[["Hormone Replacement Program","$119/month, with a $150 consultation fee. Physician-managed."],["IV therapy or B12","IV therapy from $199. B12 shots $40."]]],
  ["Bladder leakage, dryness or laxity",[["EmpowerRF women's wellness","Physician-led care with Dr. Edwards. VTone $275 or FormaV $400. No separate consultation visit. Same-day visit OK after your in-visit check. Using radiofrequency for dryness or laxity is off-label, and results vary."],["IntimaRenew CO2 laser","In-office CO2 laser treatment for vaginal and vulvar tissue. $1,550. A $150 CO2 consultation comes first. This is an off-label use, and results vary."]]]
 ];
@@ -1032,7 +1005,6 @@ function renderDisc(){
   const L={OBAGI,FULLSCRIPT,CHERRY,INSTA,GREVIEW,AR};
   $("discList").innerHTML=`<a class="card preview-cta" href="sim.html" style="margin-bottom:12px"><div style="font-size:28px">✨</div><div style="flex:1"><b style="font-size:15px">See your results first</b><br><span style="font-size:13px;color:var(--muted)">Free, private selfie preview. Your photo never leaves your phone.</span></div><span class="btn sm">Try it</span></a>`+DISC.map(d=>{const empower=d[4]==="EMPOWER";const u=empower?"":(d[4]?(L[d[4]]||d[4]):AR);const act=empower?`<button class="btn sm" type="button" onclick="setShop('EmpowerRF');go('shop')">${d[3]}</button>`:`<a class="btn sm" ${ext(u)}>${d[3]}</a>`;return `<div class="disc">${d[0]?`<img src="img/${d[0]}.jpg" alt="" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover">`:`<div style="height:8px;background:var(--brand)"></div>`}<div class="top"><h3>${d[1]}</h3><p>${d[2]}</p></div><div class="act">${act}</div></div>`}).join("");
 }
-function renderLadder(){$("ladder").innerHTML=LADDER.map(r=>`<div class="rung"><div class="v">${r[0]} visits</div><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:""}</div>`).join("")}
 
 let qSel=new Set();
 function renderQuiz(done){
@@ -1298,8 +1270,8 @@ function ask(t){addMsg(t.replace(/</g,"&lt;"),"me");const q=t.toLowerCase();
   if(/gift/.test(q))return bot("eGift cards are delivered by email and can be used on any treatment.",A(AR_GIFT,"Buy an eGift card"));
   if(/preview|simulat|before|after|selfie|see my results|what would i look/.test(q)||q==="preview my results")return bot("Try our free results preview. Upload a selfie and see an illustration of treatments like wrinkle relaxer, lip filler and smoother skin. Your photo stays on your phone.",A("sim.html","✨ Open preview"));
   if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="current offers")return bot("Here is what is available now:<br>"+(newYearLive()?"• <b>New Year, New Me</b>: our regular prices, with a free treatment built into every package, January 1 to 31, 2027. Packages are paid in full online. See Shop, then Offers.<br>":"")+"• <b>$25</b> welcome credit toward your first treatment when you join<br>• <b>$25 credit for you, $25 off for your friend</b> after a friend you refer completes a treatment<br>• The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.<br>• Beauty Bank memberships bank the monthly payment as credit, with 5% to 15% savings on single treatments, neurotoxin, filler and Obagi skincare. Packages and B12 shots stay at their set price.<br><br>Seasonal prices are no longer listed. A current promotion, when there is one, is in the booking portal.",A(AR_PROMO,"Booking portal")+`<button class="btn sm ghost" onclick="closeSheet();offerGo('rewards','refCard')">Referral link</button>`);
-  if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> welcome credit toward their first treatment. Share your personal link: <b>$25 credit for you, $25 off for your friend</b>. Your credit is added to your Patient Wallet after your friend completes a treatment. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
-  if(/weight loss|semaglutide|tirzepatide|glp-?1|\bglp\b/.test(q))return bot("Semaglutide and tirzepatide are priced by weekly dose. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.<br><br><b>Semaglutide</b><br>• 0.25-0.5 mg weekly: $199 for 1 month, $499 for 3 months<br>• 1-1.7 mg weekly: $249 for 1 month, $649 for 3 months<br>• 2.4 mg weekly: $279 for 1 month, $699 for 3 months<br><br><b>Tirzepatide</b><br>• 2.5-5 mg weekly: $279 for 1 month, $749 for 3 months<br>• 7.5-10 mg weekly: $329 for 1 month, $849 for 3 months<br>• 12.5-15 mg weekly: $379 for 1 month, $950 for 3 months<br>• 15 mg weekly for 6 months: $1,799",A(AR,"Book a consultation")+`<button class="btn sm ghost" onclick="closeSheet();setShop('Weight Loss');go('shop')">See prices</button>`);
+  if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> welcome credit toward their first treatment. Share your personal link: <b>$25 credit for you, $25 off for your friend</b>. Your credit is added to your Patient Wallet after your friend completes a treatment. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
+  if(/weight loss|semaglutide|tirzepatide|glp-?1|\bglp\b/.test(q))return bot("Our semaglutide and tirzepatide are compounded medicines, priced by weekly dose. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.<br><br><b>Semaglutide</b><br>• 0.25-0.5 mg weekly: $199 for 1 month, $499 for 3 months<br>• 1-1.7 mg weekly: $249 for 1 month, $649 for 3 months<br>• 2.4 mg weekly: $279 for 1 month, $699 for 3 months<br><br><b>Tirzepatide</b><br>• 2.5-5 mg weekly: $279 for 1 month, $749 for 3 months<br>• 7.5-10 mg weekly: $329 for 1 month, $849 for 3 months<br>• 12.5-15 mg weekly: $379 for 1 month, $950 for 3 months<br>• 15 mg weekly for 6 months: $1,799",A(AR,"Book a consultation")+`<button class="btn sm ghost" onclick="closeSheet();setShop('Weight Loss');go('shop')">See prices</button>`);
   if(q==="memberships"||/member|beauty bank|monthly plan|subscription/.test(q))return bot("Our Beauty Bank memberships bank your full monthly payment as credit, plus savings on single treatments, neurotoxin, filler and Obagi skincare:<br>• <b>Glow</b> $99/mo, 5% savings<br>• <b>Radiance</b> $149/mo, 10% savings<br>• <b>Elite</b> $199/mo, 15% savings<br>Packages and B12 shots stay at their set price. "+(memberTermsLive()?MEMBER_TERMS:"Billed monthly, 3-month minimum.")+creditLimit+"<br>Also: Exopod Club $299/mo with a 3-month minimum and 5% off additional services and retail, and the Hormone Replacement Program at $119/mo with a $150 consultation fee. Both have a $50 early cancellation fee for new sign-ups.<br><br>To freeze, pause, or change your tier, send a request and the front desk will follow up. Billing is not changed from the app.<br><br>About how much do you spend on treatments a month?",A(AR_MEM,"Join")+`<button class="btn sm ghost" onclick="closeSheet();go('members')">Request a change</button>`,["Under $125","$125 to $175","Over $175","Back to menu"]);
   if(q==="under $125")return bot("<b>Eden Glow</b> ($99/mo) is the best fit: $99 in credit every month for your treatments, 5% savings on single treatments, and a B12 injection when you join."+creditLimit,A(AR_MEM,"Join Glow"));
   if(q==="$125 to $175")return bot("<b>Eden Radiance</b> ($149/mo) is our most popular: $149 in credit every month plus 10% savings on single treatments, neurotoxin, filler and Obagi skincare."+creditLimit,A(AR_MEM,"Join Radiance"));
@@ -1366,7 +1338,7 @@ function setupInstall(){
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;if(b&&!hide&&!standalone)b.hidden=false});
   if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
-renderTiers();renderHome();renderNewYear();renderDisc();renderShop();renderLadder();restorePersonalRef();showInboundVisit();renderCherry();renderBankCalc();renderGuides();setupInstall();
+renderTiers();renderHome();renderNewYear();renderDisc();renderShop();restorePersonalRef();showInboundVisit();renderCherry();renderBankCalc();renderGuides();setupInstall();
 const VIEWS=["home","discover","shop","members","rewards","quiz","join"];
 function fromHash(){const h=location.hash.slice(1);if(VIEWS.includes(h))go(h)}
 window.addEventListener("hashchange",fromHash);fromHash();showWelcome();
