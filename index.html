@@ -321,6 +321,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
     <div class="hscroll" id="homeMembers"></div>
     <div class="perks"><b style="font-size:13px;letter-spacing:.6px">MEMBERSHIP PERKS INCLUDE</b>
       <ul style="margin-top:6px"><li>Monthly treatment credits you can use or save up</li><li>5% to 15% savings on single treatments, neurotoxin, filler and Obagi skincare</li><li>A B12 injection when you join a Beauty Bank plan</li></ul>
+      <p class="note" id="homeCreditLimit" hidden></p>
       <button class="btn block" style="margin-top:10px" onclick="go('members')">Compare all 5 memberships</button>
     </div>
 
@@ -755,7 +756,7 @@ const P=[
 const OFFERS=[
  {tag:"New patients",title:"$25 welcome credit",text:"Toward your first treatment when you join Eden Rewards. It is added to your Patient Wallet and applied at checkout.",price:"$25",cta:"Claim $25",go:"join"},
  {tag:"Referral",title:"$25 credit for you, $25 off for your friend",text:"$25 credit for you, $25 off for your friend. Your credit is added to your Patient Wallet after a friend you refer books and completes a treatment.",price:"$25",cta:"Create your link",go:"rewards",focus:"refCard"},
- {tag:"Members",title:"Beauty Bank credit",text:"Glow, Radiance, and Elite bank your monthly payment as treatment credit, to use or save up.",price:"From $99/mo",cta:"Compare memberships",go:"members"},
+ {tag:"Members",title:"Beauty Bank credit",text:"Glow, Radiance, and Elite bank your monthly payment as treatment credit, to use or save up.",price:"From $99/mo",cta:"Compare memberships",go:"members",bank:1},
  {tag:"Members",title:"Member savings",text:"5%, 10%, or 15% savings on single treatments, neurotoxin, filler and Obagi skincare. Packages and B12 shots stay at their set price.",price:"",cta:"See memberships",go:"members"},
  {tag:"Rewards",title:"Visit rewards",text:"Wallet credit unlocks as you return, starting with $30 toward an IV hydration treatment at 2 visits. The $30 reward excludes the Wellness Optimization IV. Credits are valid for 12 months.",price:"",cta:"See the list",go:"rewards"},
  {tag:"Financing",title:"Pay over time",text:"Cherry, Affirm, and Sunbit are available. A Cherry application uses a soft credit check and does not affect your credit score.",price:"",cta:"Check options",href:CHERRY}
@@ -766,6 +767,10 @@ const OFFERS=[
 // Add ?preview=new-year to the app address to see it early.
 // Beauty Bank terms. Like the website, the membership cards show them from January 1, 2027 on.
 const MEMBER_TERMS="Billed monthly until you cancel. Three-month minimum, with a $50 fee if you cancel sooner. After that, call or email us 30 days before you want to stop. A payment due in those 30 days is still charged.";
+// How long unused paid membership credit lasts. Copy the website's sentence word for word.
+// While this is empty, nothing extra shows. It is not about the welcome, referral or visit reward credits.
+const MEMBER_CREDIT="";
+const creditLimit=MEMBER_CREDIT?" "+MEMBER_CREDIT:"";
 const NEW_YEAR={
  starts:Date.parse("2027-01-01T00:00:00-08:00"),
  ends:Date.parse("2027-02-01T00:00:00-08:00"),
@@ -902,14 +907,14 @@ function offerGo(view,focus){
 }
 function offerCard(o){
   const action=o.go?`<button class="btn sm" type="button" onclick="offerGo('${o.go}','${o.focus||""}')">${o.cta}</button>`:`<a class="btn sm" ${ext(o.href)}>${o.cta}</a>`;
-  return `<div class="card"><span class="tag">${o.tag}</span><div class="item"><div style="flex:1"><h3>${o.title}</h3><p>${o.text}</p></div>${o.price?`<div class="price"><b>${o.price}</b></div>`:""}</div><div style="margin-top:10px;display:flex;justify-content:flex-end">${action}</div></div>`;
+  return `<div class="card"><span class="tag">${o.tag}</span><div class="item"><div style="flex:1"><h3>${o.title}</h3><p>${o.text}${o.bank?creditLimit:""}</p></div>${o.price?`<div class="price"><b>${o.price}</b></div>`:""}</div><div style="margin-top:10px;display:flex;justify-content:flex-end">${action}</div></div>`;
 }
 
 function newYearSection(){
   const rows=list=>list.map(([n,d,buy])=>`<div class="ny-item"><h3>${n}</h3><p>${d}</p>${buy?`<a class="btn sm" ${ext(AR_PROMO)}>${buy}</a>`:""}</div>`).join("");
   return `<div class="card" id="newYearOffers"><h2 style="margin-top:0">New Year, New Me</h2><p class="ny-lede">${NEW_YEAR.lede}</p>
   <h3 class="ny-head">Packages</h3><p class="ny-text">${NEW_YEAR.packageSteps}</p>${rows(NEW_YEAR.packages)}
-  <h3 class="ny-head">Memberships</h3><p class="ny-text">${NEW_YEAR.memberLede}</p>${rows(NEW_YEAR.members)}
+  <h3 class="ny-head">Memberships</h3><p class="ny-text">${NEW_YEAR.memberLede}</p>${rows(NEW_YEAR.members)}${MEMBER_CREDIT?`<p class="ny-text">${MEMBER_CREDIT}</p>`:""}
   <p class="ny-text"><b>Membership terms:</b> ${NEW_YEAR.memberTerms}</p>
   <div class="row" style="margin-top:14px"><a class="btn" ${ext(AR)}>Book your visit</a><button class="btn ghost" type="button" onclick="go('members')">See memberships</button></div>
   <h3 class="ny-head">Offer terms</h3><ul class="ny-terms">${NEW_YEAR.terms.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;
@@ -1000,12 +1005,13 @@ function tierCard(t){
   <div class="amt">$${t.p}<small>/month</small></div><div class="fine">${t.setup?`$${t.setup} consultation fee · `:""}${t.min||(memberTermsLive()?MEMBER_TERMS:"Billed monthly · 3-month minimum")}</div>
   <p class="d">${t.desc}</p>
   ${t.bank?`<div class="bank"><div><b>$${t.bank}</b><span>monthly credit</span></div><div><b>${t.off}%</b><span>member savings</span></div><div><b>B12</b><span>sign-up bonus</span></div></div>`:""}
-  <ul>${t.perks.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <ul>${t.perks.map(x=>`<li>${x}</li>`).join("")}</ul>${t.bank&&MEMBER_CREDIT?`<p class="note">${MEMBER_CREDIT}</p>`:""}
   <a class="btn ${t.pop?"":"ghost"} block" ${ext(AR_MEM)}>Join ${t.n.replace(" Beauty Bank","")}</a></div>`;
 }
 
 function renderTiers(){$("tierList").innerHTML=MEMBERS.map(tierCard).join("")}
 function renderHome(){
+  if(MEMBER_CREDIT){$("homeCreditLimit").textContent=MEMBER_CREDIT;$("homeCreditLimit").hidden=false}
   $("homeMembers").innerHTML=MEMBERS.map(t=>`<div class="tile mtile" onclick="go('members')"><b>${t.n}</b><div class="p">$${t.p}<span style="font-size:12px;font-weight:400">/month</span></div>${t.off?`<div class="m">$${t.bank} credit + ${t.off}% savings</div>`:""}</div>`).join("");
   const best=["Radiesse","Xeomin","Botox","Daxxify","Revanesse Lips"].map(n=>P.find(p=>p[1]===n));
   $("homeBest").innerHTML=best.map(p=>`<div class="tile" onclick="setShop('Injectables');go('shop')"><b>${p[1]}</b><div class="p">${p[3]}<span style="font-size:12px;font-weight:400">${p[4]}</span></div><div class="m">Members ${p[5]<50?"$"+(p[5]*.85).toFixed(2):money(p[5]*.85)}</div></div>`).join("");
@@ -1287,10 +1293,10 @@ function ask(t){addMsg(t.replace(/</g,"&lt;"),"me");const q=t.toLowerCase();
   if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="current offers")return bot("Here is what is available now:<br>"+(newYearLive()?"• <b>New Year, New Me</b>: our regular prices, with a free treatment added, January 1 to 31, 2027. See Shop, then Offers.<br>":"")+"• <b>$25</b> welcome credit toward your first treatment when you join<br>• <b>$25 credit for you, $25 off for your friend</b> after a friend you refer completes a treatment<br>• Beauty Bank memberships bank the monthly payment as credit, with 5% to 15% savings on single treatments, neurotoxin, filler and Obagi skincare. Packages and B12 shots stay at their set price.<br><br>Seasonal prices are no longer listed. A current promotion, when there is one, is in the booking portal.",A(AR_PROMO,"Booking portal")+`<button class="btn sm ghost" onclick="closeSheet();offerGo('rewards','refCard')">Referral link</button>`);
   if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> welcome credit toward their first treatment. Share your personal link: <b>$25 credit for you, $25 off for your friend</b>. Your credit is added to your Patient Wallet after your friend completes a treatment. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
   if(/weight loss|semaglutide|tirzepatide|glp-?1|\bglp\b/.test(q))return bot("Semaglutide and tirzepatide are priced by weekly dose. New patients start with a weight loss intake, $150 consultation fee.<br><br><b>Semaglutide</b><br>• 0.25-0.5 mg weekly: $199 for 1 month, $499 for 3 months<br>• 1-1.7 mg weekly: $249 for 1 month, $649 for 3 months<br>• 2.4 mg weekly: $279 for 1 month, $699 for 3 months<br><br><b>Tirzepatide</b><br>• 2.5-5 mg weekly: $279 for 1 month, $749 for 3 months<br>• 7.5-10 mg weekly: $329 for 1 month, $849 for 3 months<br>• 12.5-15 mg weekly: $379 for 1 month, $950 for 3 months<br>• 15 mg weekly for 6 months: $1,799",A(AR,"Book a consultation")+`<button class="btn sm ghost" onclick="closeSheet();setShop('Weight Loss');go('shop')">See prices</button>`);
-  if(q==="memberships"||/member|beauty bank|monthly plan|subscription/.test(q))return bot("Our Beauty Bank memberships bank your full monthly payment as credit, plus savings on single treatments, neurotoxin, filler and Obagi skincare:<br>• <b>Glow</b> $99/mo, 5% savings<br>• <b>Radiance</b> $149/mo, 10% savings<br>• <b>Elite</b> $199/mo, 15% savings<br>Packages and B12 shots stay at their set price. "+(memberTermsLive()?MEMBER_TERMS:"Billed monthly, 3-month minimum.")+"<br>Also: Exopod Club $299/mo with a 3-month minimum, and the Hormone Replacement Program at $119/mo.<br><br>To freeze, pause, or change your tier, send a request and the front desk will follow up. Billing is not changed from the app.<br><br>About how much do you spend on treatments a month?",A(AR_MEM,"Join")+`<button class="btn sm ghost" onclick="closeSheet();go('members')">Request a change</button>`,["Under $125","$125 to $175","Over $175","Back to menu"]);
-  if(q==="under $125")return bot("<b>Eden Glow</b> ($99/mo) is the best fit: $99 in credit every month for your treatments, 5% savings on single treatments, and a B12 injection when you join.",A(AR_MEM,"Join Glow"));
-  if(q==="$125 to $175")return bot("<b>Eden Radiance</b> ($149/mo) is our most popular: $149 in credit every month plus 10% savings on single treatments, neurotoxin, filler and Obagi skincare.",A(AR_MEM,"Join Radiance"));
-  if(q==="over $175")return bot("<b>Eden Elite</b> ($199/mo) gives you $199 in credit every month and 15% savings on single treatments, neurotoxin, filler and Obagi skincare.",A(AR_MEM,"Join Elite"));
+  if(q==="memberships"||/member|beauty bank|monthly plan|subscription/.test(q))return bot("Our Beauty Bank memberships bank your full monthly payment as credit, plus savings on single treatments, neurotoxin, filler and Obagi skincare:<br>• <b>Glow</b> $99/mo, 5% savings<br>• <b>Radiance</b> $149/mo, 10% savings<br>• <b>Elite</b> $199/mo, 15% savings<br>Packages and B12 shots stay at their set price. "+(memberTermsLive()?MEMBER_TERMS:"Billed monthly, 3-month minimum.")+creditLimit+"<br>Also: Exopod Club $299/mo with a 3-month minimum, and the Hormone Replacement Program at $119/mo.<br><br>To freeze, pause, or change your tier, send a request and the front desk will follow up. Billing is not changed from the app.<br><br>About how much do you spend on treatments a month?",A(AR_MEM,"Join")+`<button class="btn sm ghost" onclick="closeSheet();go('members')">Request a change</button>`,["Under $125","$125 to $175","Over $175","Back to menu"]);
+  if(q==="under $125")return bot("<b>Eden Glow</b> ($99/mo) is the best fit: $99 in credit every month for your treatments, 5% savings on single treatments, and a B12 injection when you join."+creditLimit,A(AR_MEM,"Join Glow"));
+  if(q==="$125 to $175")return bot("<b>Eden Radiance</b> ($149/mo) is our most popular: $149 in credit every month plus 10% savings on single treatments, neurotoxin, filler and Obagi skincare."+creditLimit,A(AR_MEM,"Join Radiance"));
+  if(q==="over $175")return bot("<b>Eden Elite</b> ($199/mo) gives you $199 in credit every month and 15% savings on single treatments, neurotoxin, filler and Obagi skincare."+creditLimit,A(AR_MEM,"Join Elite"));
   if(q==="book"||/book|appointment|schedule|consult/.test(q))return bot("You can book online any time, or call or text us at (541) 203-7533.",A(AR,"Book online")+`<a class="btn sm ghost" href="tel:+15412037533">Call</a>`);
   if(q==="prices")return bot("What are you curious about? You can also type a treatment name.",null,["Botox","Lip filler","Microneedling","CO2 laser","Laser hair removal","HydraGlow","Weight loss","IV therapy","Back to menu"]);
   const hits=searchP(q.replace(/lip filler/,"lips").replace(/price|cost|how much|is|the|for|of/g," "));
