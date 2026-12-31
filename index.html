@@ -714,6 +714,34 @@ const P=[
  ["Package Extras","VI Peel treatment","With a filler package. Regular $300.","$250","",null,[]],
  ["Package Extras","Monthly B12 shots","With a filler package.","$40","",null,[]],
  ["Package Extras","Monthly IV fluids with multivitamins","With a filler package.","$150","",null,[]],
+ ["Primary Care","Comprehensive New Patient Visit (30 min)","","$200","",null,[]],
+ ["Primary Care","Established Patient chronic disease follow up","","$100","",null,[]],
+ ["Primary Care","Annual Physical Exam","","$225","",null,[]],
+ ["Primary Care","Basic Labs (CBC, CMP, Lipids)","","$100","",null,[]],
+ ["Primary Care","Point-of-Care Tests (e.g., Strep, Flu)","","$40","",null,[]],
+ ["Primary Care","In-Person Weight Management / Counseling","","$85","",null,[]],
+ ["Primary Care","EKG (if done in-office)","","$75","",null,[]],
+ ["Primary Care","Nutrition Consultations","","$60","/session",null,[]],
+ ["Primary Care","Fitness Coaching","","$50","/session",null,[]],
+ ["Virtual Follow-Up","New Patient Virtual Follow-Up Visit (30 min)","Virtual visit.","$120","",null,[]],
+ ["Virtual Follow-Up","Established Patient Visit (15 to 20 min)","Virtual visit.","$75","",null,[]],
+ ["Virtual Follow-Up","Extended Virtual Follow-Up Visit (45+ min)","Virtual visit.","$175","",null,[]],
+ ["Virtual Follow-Up","Follow-up for Chronic Condition","Virtual visit.","$75","",null,[]],
+ ["Virtual Follow-Up","Medication Refill Only Visit","Virtual visit.","$45","",null,[]],
+ ["Virtual Follow-Up","Lab Review / Results Discussion","Virtual visit.","$50","",null,[]],
+ ["Virtual Follow-Up","Preventive Care Counseling (no labs)","Virtual visit.","$90","",null,[]],
+ ["Virtual Follow-Up","Weight Management Counseling","Virtual visit.","$65","",null,[]],
+ ["Urgent Visit","Acute pharyngitis (strep throat)","30 minutes.","$95 / $120","<br>virtual / in person",null,[]],
+ ["Urgent Visit","Urinary tract infection","30 minutes.","$100 / $125","<br>virtual / in person",null,[]],
+ ["Urgent Visit","Acute sinusitis / upper respiratory infection","30 minutes.","$95 / $120","<br>virtual / in person",null,[]],
+ ["Urgent Visit","Bronchitis","30 minutes.","$115 / $150","<br>virtual / in person",null,[]],
+ ["Urgent Visit","Minor dermatologic issues (rash, eczema)","30 minutes.","$85 / $115","<br>virtual / in person",null,[]],
+ ["Urgent Visit","Musculoskeletal sprain / strain","30 minutes.","$95 / $125","<br>virtual / in person",null,[]],
+ ["Urgent Visit","GI upset / mild gastrointestinal complaints","30 minutes.","$90 / $120","<br>virtual / in person",null,[]],
+ ["Visit Fees","Missed Appointment / No-Show Fee","","$50","",null,[]],
+ ["Visit Fees","Late Cancellation Fee","Less than 24 hours notice.","$50","",null,[]],
+ ["Visit Fees","Form Completion (e.g., FMLA, DMV)","","$50","",null,[]],
+ ["Visit Fees","Medical Record Copy / Transfer","$25 flat or $0.50/page (as per state law).","$25","",null,[]],
  ["Products","Obagi ELASTIderm Lift Up & Sculpt Moisturizer","","$140","",null,["Sagging skin"]],
  ["Products","Obagi Retinol + PHA Refining Night Cream","","$135","",null,["Texture & pores","Wrinkles & lines"]],
  ["Products","Obagi Professional-C Trio Gift Set","$340 value.","$289","",null,["Dark spots & sun damage"],"$340"],
@@ -859,7 +887,7 @@ function prodCard(p){
   const mem=showsMember(p)?`<small>Members from ${num<50?"$"+(num*.85).toFixed(2):money(num*.85)}${unit}</small>`:"";
   return `<div class="card tap" onclick="if(!event.target.closest('a'))openProd(${P.indexOf(p)})"><div class="badge-row">${visitBadge(p)}</div><div class="item"><div style="flex:1"><h3>${n}</h3>${d?`<p>${d}</p>`:""}</div>
   <div class="price">${was?`<s>${was}</s>`:""}<b>${pr}<span style="font-size:12px;font-weight:400">${unit}</span></b>${mem}</div></div>
-  <div style="margin-top:10px;display:flex;justify-content:flex-end">${cat==="Products"?`<a class="btn sm" ${ext(OBAGI)}>Shop Obagi</a>`:n.startsWith("VenaSeal")?`<a class="btn sm" href="tel:+15412037533">Call or text</a>`:`<a class="btn sm ghost" ${ext(CHERRY)}>Pay over time</a><a class="btn sm" style="margin-left:8px" ${ext(AR)}>Book</a>`}</div></div>`;
+  ${cat==="Visit Fees"?"</div>":`<div style="margin-top:10px;display:flex;justify-content:flex-end">${cat==="Products"?`<a class="btn sm" ${ext(OBAGI)}>Shop Obagi</a>`:callFirst(p)?`<a class="btn sm" href="tel:+15412037533">Call or text</a>`:`<a class="btn sm ghost" ${ext(CHERRY)}>Pay over time</a><a class="btn sm" style="margin-left:8px" ${ext(AR)}>Book</a>`}</div></div>`}`;
 }
 function offerGo(view,focus){
   go(view);
@@ -892,8 +920,8 @@ function renderNewYear(){
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&newYearShown!==newYearLive()){renderNewYear();renderShop();renderTiers()}});
 
 let shopTab="Offers",concern=null;
-const TABS=["Offers","EmpowerRF","IntimaRenew","Morpheus8","Eden Lasers","CO2 Laser","IPL","Hair Removal","HydraGlow","Forma","Plasma IQ","EZGel","PRP & PRF","Injectables","Skin","Body & Wellness","IV Therapy","Shots","Veins","Weight Loss","Men's TRT","Take-Home","PRP Wellness","Packages","Products","Gift Cards"];
-const NO_MEMBER=new Set(["Products","Weight Loss","Packages","Men's TRT","Take-Home","Shots","IV Add-ons","Package Extras"]);
+const TABS=["Offers","EmpowerRF","IntimaRenew","Morpheus8","Eden Lasers","CO2 Laser","IPL","Hair Removal","HydraGlow","Forma","Plasma IQ","EZGel","PRP & PRF","Injectables","Skin","Body & Wellness","IV Therapy","Shots","Veins","Weight Loss","Men's TRT","Take-Home","PRP Wellness","Support Visits","Packages","Products","Gift Cards"];
+const NO_MEMBER=new Set(["Products","Weight Loss","Packages","Men's TRT","Take-Home","Shots","IV Add-ons","Package Extras","Primary Care","Virtual Follow-Up","Urgent Visit","Visit Fees"]);
 // No "same-day" badge on treatments planned at a consultation, or on add-ons.
 const NO_BADGE=/^(Aviva|Quantum RF|IgniteRF|BodyTite)|Add-On|Additional Lesion/;
 // Notes shown at the top of a shop tab, and on each treatment in it.
@@ -924,7 +952,17 @@ const noteCard=(h,p)=>`<div class="card note-card"><b>${h}</b><p style="font-siz
 const rowsOf=c=>P.filter(p=>p[0]===c).map(prodCard).join("");
 function isPackage(p){return p[0]==="Packages"||/package|3-pack|series|\d sessions|combo\b/i.test(p[1])}
 function showsMember(p){return p[5]&&!NO_MEMBER.has(p[0])&&!isPackage(p)}
+// Support visits and fees, same prices as edencare360.com/other-services. Patients call or text to set one up.
+const VISITS=[
+ ["Primary Care","Limited Primary Care Support","Clinic-connected preventive and follow-up care for Oregon patients. Availability, visit type, and scope are confirmed at booking based on patient needs and clinical appropriateness."],
+ ["Virtual Follow-Up","Virtual Follow-Up Visits","Limited virtual follow-up support for established or appropriate Oregon patients when the visit type can be handled safely online. Availability is confirmed at booking based on patient location and visit type."],
+ ["Urgent Visit","Limited Urgent Visit Support","Limited non-emergency support visits for Oregon patients when clinically appropriate."],
+ ["Visit Fees","Administrative fees","Late cancellation and no-show fees are paid before you rebook and may be waived for emergencies."]
+];
+const isVisit=p=>VISITS.some(v=>v[0]===p[0]);
+const callFirst=p=>p[1].startsWith("VenaSeal")||isVisit(p);
 function visitBadge(p){
+  if(isVisit(p))return "";
   if(p[0]==="Products"||p[0]==="Take-Home"||p[0]==="Men's TRT"||p[0]==="Weight Loss")return "";
   if(NO_BADGE.test(p[1])||["Eden Lasers","IntimaRenew","IV Add-ons","Package Extras"].includes(p[0]))return "";
   if(String(p[1]).startsWith("VenaSeal"))return `<span class="tag consult">Vein Consult First</span>`;
@@ -944,6 +982,7 @@ function renderShop(){
   else if(shopTab==="Shots"){h=`<div class="card bundle"><b style="font-size:16px">Shot bundle</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">Any 3 shots for $110. $35 per additional shot. NAD+ counts as 2 shots.</p></div>`+P.filter(p=>p[0]==="Shots").map(prodCard).join("")}
   else if(shopTab==="IV Therapy"){h=rowsOf("IV Therapy")+`<h2>IV add-ons</h2><div class="sec-sub">Added to an IV visit.</div>`+rowsOf("IV Add-ons")}
   else if(shopTab==="Veins"){h=`<div class="card note-card"><b>VenaSeal</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">A separate vein consultation visit comes first. VenaSeal is not booked directly online. Call or text (541) 203-7533 to book a vein consultation. VenaSeal is the only treatment at EdenCare 360 that requires a separate consultation visit first.</p></div><div class="card note-card"><b>Sclerotherapy</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">No separate consultation needed. Dr. Edwards checks your veins and can treat at the same visit.</p></div>`+P.filter(p=>p[0]==="Veins").map(prodCard).join("")}
+  else if(shopTab==="Support Visits"){h=VISITS.map(v=>`<h2>${v[1]}</h2><div class="sec-sub">${v[2]}</div>`+rowsOf(v[0])).join("")}
   else if(shopTab==="Packages"){
     const more=TABS.filter(c=>c!=="Packages"&&P.some(p=>p[0]===c&&isPackage(p)));
     h=noteCard("Packages","Packages do not take a member discount.")+rowsOf("Packages")+`<h2>Extras with filler packages</h2><div class="sec-sub">These prices apply when you buy a filler package.</div>`+rowsOf("Package Extras")
@@ -1205,8 +1244,8 @@ function leaveSignup(){
 
 
 // ---------- search + treatment details ----------
-const SYN={shot:"Shots",shots:"Shots",b12:"Shots",vitamin:"Shots",nad:"Shots",glutathione:"Shots",vein:"Veins",veins:"Veins",venaseal:"Veins",sclerotherapy:"Veins",vasculaze:"Veins",lip:"Lips",lips:"Lips",wrinkle:"Wrinkles & lines",wrinkles:"Wrinkles & lines",lines:"Wrinkles & lines",botox:"Botox",tox:"Wrinkles & lines",scar:"Acne scars",scars:"Acne scars",acne:"Acne & breakouts",spots:"Dark spots & sun damage",sun:"Dark spots & sun damage",pigment:"Dark spots & sun damage",melasma:"Dark spots & sun damage",fat:"Stubborn fat",hair:"Hair thinning",weight:"Weight",glp:"Weight",semaglutide:"Weight",tirzepatide:"Weight",volume:"Volume loss",cheek:"Volume loss",cheeks:"Volume loss",sagging:"Sagging skin",jowl:"Sagging skin",jowls:"Sagging skin",tight:"Sagging skin",eye:"Under-eye",eyes:"Under-eye",pores:"Texture & pores",texture:"Texture & pores",energy:"Energy & recovery",iv:"Energy & recovery",detox:"Relaxation & recovery",exopod:"Relaxation & recovery",sauna:"Relaxation & recovery",laser:"Eden Lasers",resurfacing:"Eden Lasers",thulium:"Eden Lasers",photofacial:"IPL",redness:"Redness & rosacea",rosacea:"Redness & rosacea",diolaze:"Hair Removal",removal:"Hair Removal",waxing:"Hair Removal",hydrafacial:"HydraGlow",facial:"HydraGlow",hydraglow:"HydraGlow",tightening:"Sagging skin",loose:"Sagging skin",liposuction:"Stubborn fat",lipo:"Stubborn fat",trt:"Men's TRT",testosterone:"Men's TRT",peptide:"Take-Home",peptides:"Take-Home",package:"Packages",drip:"IV Therapy",sweat:"Excessive sweating"};
-function searchP(q){q=q.toLowerCase();const words=q.split(/\s+/).filter(w=>w.length>1);
+const SYN={shot:"Shots",shots:"Shots",b12:"Shots",vitamin:"Shots",nad:"Shots",glutathione:"Shots",vein:"Veins",veins:"Veins",venaseal:"Veins",sclerotherapy:"Veins",vasculaze:"Veins",lip:"Lips",lips:"Lips",wrinkle:"Wrinkles & lines",wrinkles:"Wrinkles & lines",lines:"Wrinkles & lines",botox:"Botox",tox:"Wrinkles & lines",scar:"Acne scars",scars:"Acne scars",acne:"Acne & breakouts",spots:"Dark spots & sun damage",sun:"Dark spots & sun damage",pigment:"Dark spots & sun damage",melasma:"Dark spots & sun damage",fat:"Stubborn fat",hair:"Hair thinning",weight:"Weight",glp:"Weight",semaglutide:"Weight",tirzepatide:"Weight",volume:"Volume loss",cheek:"Volume loss",cheeks:"Volume loss",sagging:"Sagging skin",jowl:"Sagging skin",jowls:"Sagging skin",tight:"Sagging skin",eye:"Under-eye",eyes:"Under-eye",pores:"Texture & pores",texture:"Texture & pores",energy:"Energy & recovery",iv:"Energy & recovery",detox:"Relaxation & recovery",exopod:"Relaxation & recovery",sauna:"Relaxation & recovery",laser:"Eden Lasers",resurfacing:"Eden Lasers",thulium:"Eden Lasers",photofacial:"IPL",redness:"Redness & rosacea",rosacea:"Redness & rosacea",diolaze:"Hair Removal",removal:"Hair Removal",waxing:"Hair Removal",hydrafacial:"HydraGlow",facial:"HydraGlow",hydraglow:"HydraGlow",tightening:"Sagging skin",loose:"Sagging skin",liposuction:"Stubborn fat",lipo:"Stubborn fat",trt:"Men's TRT",testosterone:"Men's TRT",peptide:"Take-Home",peptides:"Take-Home",package:"Packages",drip:"IV Therapy",doctor:"Primary Care",checkup:"Primary Care",physical:"Primary Care",telehealth:"Virtual Follow-Up",sick:"Urgent Visit",cold:"Urgent Visit",sweat:"Excessive sweating"};
+function searchP(q){q=q.toLowerCase().replace(/\buti\b/,"urinary");const words=q.split(/\s+/).filter(w=>w.length>1);
   const score=p=>{const hay=(p[1]+" "+p[2]+" "+p[0]).toLowerCase();let sc=0;words.forEach(w=>{if(hay.includes(w))sc+=2;if(p[1].toLowerCase().includes(w))sc+=1;const c=SYN[w]||SYN[w.replace(/s$/,"")];if(c&&(p[6].includes(c)||p[1]===c||p[0]===c))sc+=1});return sc};
   return P.map(p=>[score(p),p]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);}
 function previewFor(n){if(/Intimate|IntimaRenew|Morpheus8V|Vaginal|Body|Hair|Legs|Vial|Shot|CryoShock|Moisturizer/.test(n))return null;if(/Botox|Xeomin|Daxxify|Tox/.test(n))return"tox";if(/Lips/.test(n))return"lips";if(/Radiesse|Versa|Glow Lift|Sculpt|Harmony|Filler/.test(n))return"cheeks";if(/CO2|Eden (Clarity|Smooth|Spectrum)|Microneedling|VI Peel|Collagen|VAMP/.test(n))return"skin";if(/IPL/.test(n))return"ipl";if(/PRF/.test(n))return"eyes";if(/Morpheus/.test(n))return"jaw";return null}
@@ -1215,10 +1254,10 @@ function openProd(i){const p=P[i];const [cat,n,d,pr,unit,num,con,was]=p;
   const pv=previewFor(n);
   sheet(`<div class="badge-row">${visitBadge(p)}</div><span class="tag">${cat}</span><h2>${n}</h2><div style="font-size:22px;font-weight:700;margin:4px 0 8px">${was?`<s style="font-size:14px;color:var(--muted);font-weight:400">${was}</s> `:""}${pr}<span style="font-size:13px;font-weight:400">${unit}</span></div>
   ${d?`<p style="font-size:14.5px;line-height:1.55;color:var(--muted)">${d}</p>`:""}
-  ${[NOTES[cat],ITEM_NOTES[n]].filter(Boolean).map(x=>`<p class="note" style="text-align:left">${x}</p>`).join("")}
+  ${[NOTES[cat],ITEM_NOTES[n],(VISITS.find(v=>v[0]===cat)||[])[2]].filter(Boolean).map(x=>`<p class="note" style="text-align:left">${x}</p>`).join("")}
   ${con.length?`<div style="margin-top:12px"><b style="font-size:13px;letter-spacing:.5px">HELPS WITH</b><div class="chips" style="flex-wrap:wrap;margin-top:6px">${con.map(c=>`<button class="chip" onclick="closeSheet();byConcern('${c}')">${c}</button>`).join("")}</div></div>`:""}
   ${mem}
-  <div style="display:grid;gap:8px;margin-top:12px">${cat==="Products"?`<a class="btn block" ${ext(OBAGI)}>Shop Obagi</a>`:n.startsWith("VenaSeal")?`<a class="btn block" href="tel:+15412037533">Call or text (541) 203-7533</a><a class="btn ghost block" href="sms:+15412037533">Text the office</a>`:`<a class="btn block" ${ext(AR)}>Book now</a><a class="btn ghost block" ${ext(CHERRY)}>💳 Pay over time with Cherry</a>`}${pv?`<a class="btn ghost block" href="sim.html">✨ Preview on your selfie</a>`:""}<button class="btn ghost block" onclick="closeSheet()">Close</button></div>
+  <div style="display:grid;gap:8px;margin-top:12px">${cat==="Products"?`<a class="btn block" ${ext(OBAGI)}>Shop Obagi</a>`:callFirst(p)?`<a class="btn block" href="tel:+15412037533">Call or text (541) 203-7533</a><a class="btn ghost block" href="sms:+15412037533">Text the office</a>`:`<a class="btn block" ${ext(AR)}>Book now</a><a class="btn ghost block" ${ext(CHERRY)}>💳 Pay over time with Cherry</a>`}${pv?`<a class="btn ghost block" href="sim.html">✨ Preview on your selfie</a>`:""}<button class="btn ghost block" onclick="closeSheet()">Close</button></div>
   <p class="note">Final pricing is confirmed at your visit. Results vary.</p>`)}
 
 // ---------- Ask Eden concierge (free, no AI service, nothing stored) ----------
@@ -1252,7 +1291,7 @@ function ask(t){addMsg(t.replace(/</g,"&lt;"),"me");const q=t.toLowerCase();
   if(q==="book"||/book|appointment|schedule|consult/.test(q))return bot("You can book online any time, or call or text us at (541) 203-7533.",A(AR,"Book online")+`<a class="btn sm ghost" href="tel:+15412037533">Call</a>`);
   if(q==="prices")return bot("What are you curious about? You can also type a treatment name.",null,["Botox","Lip filler","Microneedling","CO2 laser","Laser hair removal","HydraGlow","Weight loss","IV therapy","Back to menu"]);
   const hits=searchP(q.replace(/lip filler/,"lips").replace(/price|cost|how much|is|the|for|of/g," "));
-  if(hits.length)return bot(hits.slice(0,4).map(p=>`<b>${p[1]}</b>: ${p[3]}${p[4]}${showsMember(p)?` <span style="font-size:12px;color:var(--ok)">(members from ${p[5]<50?"$"+(p[5]*.85).toFixed(2):money(p[5]*.85)})</span>`:""}`).join("<br>"),A(AR,"Book")+A(CHERRY,"Pay over time",1)+`<button class="btn sm ghost" onclick="closeSheet();$('shopSearch').value='${q.replace(/[^a-z0-9 ]/g,"")}';go('shop');renderShop()">See details</button>`);
+  if(hits.length)return bot(hits.slice(0,4).map(p=>`<b>${p[1]}</b>: ${p[3]}${p[4]}${showsMember(p)?` <span style="font-size:12px;color:var(--ok)">(members from ${p[5]<50?"$"+(p[5]*.85).toFixed(2):money(p[5]*.85)})</span>`:""}`).join("<br>"),(hits.slice(0,4).every(callFirst)?`<a class="btn sm" href="tel:+15412037533">Call or text</a>`:A(AR,"Book")+A(CHERRY,"Pay over time",1))+`<button class="btn sm ghost" onclick="closeSheet();$('shopSearch').value='${q.replace(/[^a-z0-9 ]/g,"")}';go('shop');renderShop()">See details</button>`);
   bot("I'm not sure about that one, but our team can help. Call or text us at <b>(541) 203-7533</b>, or pick a topic below.",`<a class="btn sm" href="tel:+15412037533">Call</a>`+A(AR,"Book",1));
 }
 function renderCherry(){
