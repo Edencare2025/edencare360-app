@@ -330,7 +330,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
     <div class="hscroll" id="homeBest"></div>
 
     <h2>Featured offers</h2>
-    <div class="sec-sub">Welcome credit, a referral reward, and member savings.</div>
+    <div class="sec-sub">Welcome credit, a referral reward, and member savings. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.</div>
     <div class="hscroll" id="homeOffers"></div>
 
     <h2>Browse by concern</h2>
@@ -419,7 +419,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
 <section class="view" id="rewards">
   <div class="pad">
     <h2 style="margin-top:4px">Eden Rewards</h2>
-    <div class="sec-sub">The more you visit, the more you unlock. Rewards are added to your Patient Wallet by our front desk and applied at checkout. Wallet credits are valid for 12 months.</div>
+    <div class="sec-sub">The more you visit, the more you unlock. Rewards are added to your Patient Wallet by our front desk and applied at checkout. Wallet credits are valid for 12 months. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.</div>
     <div class="card" style="background:var(--dark);color:#fff;border:none">
       <div style="font-size:12px;letter-spacing:1px;opacity:.75">WELCOME REWARD</div>
       <div style="font-size:30px;font-weight:700;margin:4px 0">$25 Welcome Credit</div>
@@ -431,7 +431,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
     <div class="ladder" id="ladder"></div>
     <h2>Refer a friend</h2>
     <div class="card" id="refCard">
-      <p style="font-size:14px;line-height:1.5"><b>$25 credit for you, $25 off for your friend.</b> Your credit is added to your Patient Wallet after your friend books and completes a treatment, and applied at checkout.</p>
+      <p style="font-size:14px;line-height:1.5"><b>$25 credit for you, $25 off for your friend.</b> Your credit is added to your Patient Wallet after your friend books and completes a treatment, and applied at checkout. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.</p>
       <div class="row" style="margin-top:10px">
         <button class="btn" type="button" onclick="smsAppInvite()">Text the app</button>
         <button class="btn ghost" type="button" onclick="shareAppInvite()">Share</button>
@@ -472,6 +472,7 @@ details.guide p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8
     </div>
     <div class="card"><b style="font-size:14px">Members get</b>
       <ul class="perks" style="background:none;padding:6px 0 0"><li>$25 welcome credit in your Patient Wallet</li><li>Member messages about offers and new services</li><li>A birthday reward every year</li><li>Visit rewards and $25 credit for you, $25 off for your friend</li></ul>
+      <p class="note" style="text-align:left">The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.</p>
     </div>
     <div id="joinForm"></div>
   </div>
@@ -512,8 +513,8 @@ const MEMBERS=[
  {n:"Eden Glow Beauty Bank",p:99,off:5,bank:99,desc:"Enjoy a $99 credit every month or save up your monthly credit to use on your selection of treatments.",perks:["$99 monthly credit (use or save up)","5% savings on single treatments, neurotoxin, filler and Obagi skincare","Packages and B12 shots stay at their set price, with no member savings","Receive a B12 injection when you join"]},
  {n:"Eden Radiance Beauty Bank",p:149,off:10,bank:149,pop:1,desc:"Receive a $149 credit every month to use right away or save it up for larger treatments.",perks:["$149 monthly credit (use or save up)","10% savings on single treatments, neurotoxin, filler and Obagi skincare","Packages and B12 shots stay at their set price, with no member savings","Receive a B12 injection when you join"]},
  {n:"Eden Elite Beauty Bank",p:199,off:15,bank:199,desc:"Enjoy a $199 monthly credit to use on treatments immediately or save for larger services.",perks:["$199 monthly credit (use or save up)","15% savings on single treatments, neurotoxin, filler and Obagi skincare","Packages and B12 shots stay at their set price, with no member savings","Receive a B12 injection when you join"]},
- {n:"Exopod Club",p:299,min:"3-month minimum",desc:"4 Exopod treatments per month for warmth and relaxation.",perks:["4 sessions per month","Priority booking during peak hours","10% off any additional services or retail products"]},
- {n:"Hormone Replacement Program",p:119,setup:150,min:"Billed monthly",desc:"Comprehensive hormone optimization with personalized medication plans.",perks:["Ongoing medical oversight by Dr. Edwards","Personalized hormone optimization program","Secure follow-up check-ins when clinically appropriate","Medication: about $30 to $150/month depending on your prescription, confirmed before you start"]}
+ {n:"Exopod Club",p:299,min:"3-month minimum, with a $50 early cancellation fee for new sign-ups",desc:"4 Exopod treatments per month for warmth and relaxation.",perks:["4 sessions per month","Priority booking during peak hours","5% off any additional services or retail products"]},
+ {n:"Hormone Replacement Program",p:119,consult:150,min:"Billed monthly, with a $50 early cancellation fee for new sign-ups",desc:"Comprehensive hormone optimization with personalized medication plans.",perks:["Ongoing medical oversight by Dr. Edwards","Personalized hormone optimization program","Secure follow-up check-ins when clinically appropriate","Medication: about $30 to $150/month depending on your prescription, confirmed before you start"]}
 ];
 
 // cat, name, desc, price text, numeric price for member calc (null = no member line), concerns
@@ -681,13 +682,13 @@ const P=[
  ["Veins","Vasculaze Laser, small area","3-session package.","$550","",null,[]],
  ["Veins","Vasculaze Laser, medium area","3-session package.","$1,100","",null,[]],
  ["Veins","Vasculaze Laser, large area","3-session package.","$1,650","",null,[]],
- ["Weight Loss","Semaglutide, 0.25-0.5 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee.","$199 / $499","",null,["Weight"]],
- ["Weight Loss","Semaglutide, 1-1.7 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee.","$249 / $649","",null,["Weight"]],
- ["Weight Loss","Semaglutide, 2.4 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee.","$279 / $699","",null,["Weight"]],
- ["Weight Loss","Tirzepatide, 2.5-5 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee.","$279 / $749","",null,["Weight"]],
- ["Weight Loss","Tirzepatide, 7.5-10 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee.","$329 / $849","",null,["Weight"]],
- ["Weight Loss","Tirzepatide, 12.5-15 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee.","$379 / $950","",null,["Weight"]],
- ["Weight Loss","Tirzepatide, 15 mg weekly, 6 months","New patients start with a weight loss intake, $150 consultation fee.","$1,799","",null,["Weight"]],
+ ["Weight Loss","Semaglutide, 0.25-0.5 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$199 / $499","",null,["Weight"]],
+ ["Weight Loss","Semaglutide, 1-1.7 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$249 / $649","",null,["Weight"]],
+ ["Weight Loss","Semaglutide, 2.4 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$279 / $699","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 2.5-5 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$279 / $749","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 7.5-10 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$329 / $849","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 12.5-15 mg weekly","1 month or 3 months. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$379 / $950","",null,["Weight"]],
+ ["Weight Loss","Tirzepatide, 15 mg weekly, 6 months","New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.","$1,799","",null,["Weight"]],
  ["Men's TRT","Essential TRT Plan","Complete testosterone replacement therapy up to 200 mg a week. Includes injectable testosterone (in MCT oil), unlimited virtual or in-person consultations, and all supplies delivered to your door. Add $50 a month over 200 mg a week. No contracts.","$147","/mo",null,[]],
  ["Men's TRT","Estrogen Control Add-On","Anastrozole as needed for high estradiol, added to a TRT plan.","+$25","/mo",null,[]],
  ["Men's TRT","Fertility Support Add-On","Gonadorelin to help maintain natural testicular function and fertility while on TRT.","+$75","/mo",null,[]],
@@ -699,7 +700,7 @@ const P=[
  ["Take-Home","NAD+ Take-Home Vial (1,000 mg)","Shipped to your home for self-injection after your consultation. The 2,000 mg vial is $358.","$179","/mo",null,["Energy & recovery"]],
  ["Take-Home","NAD+ Take-Home Vial (2,000 mg)","Take-home vial.","$358","",null,["Energy & recovery"]],
  ["Take-Home","Glutathione Take-Home Vial (2,000 mg)","Antioxidant support, shipped to your home for self-injection after your consultation.","$149","/mo",null,[]],
- ["Take-Home","Estradiol patch, 8 patches","Take-home supply.","$115","",null,[]],
+ ["Take-Home","Estradiol patch, 8 patches","Generic 0.05 mg patch, take-home supply. No member discount.","$120","",null,[]],
  ["Take-Home","B12 Take-Home Vial (methyl B12, 10 mL)","About 10 weekly doses.","$79","",null,["Energy & recovery"]],
  ["Take-Home","Lipo MIC/B12 Take-Home Vial (10 mL)","About 10 weekly doses.","$99","",null,["Energy & recovery"]],
  ["Take-Home","Supply Kit","Supplies for take-home vials.","$15","",null,[]],
@@ -754,8 +755,8 @@ const P=[
 // already published in this app. Leave price as "" when there is no number.
 // Do not add end dates, countdown copy, or strikethrough sale prices.
 const OFFERS=[
- {tag:"New patients",title:"$25 welcome credit",text:"Toward your first treatment when you join Eden Rewards. It is added to your Patient Wallet and applied at checkout.",price:"$25",cta:"Claim $25",go:"join"},
- {tag:"Referral",title:"$25 credit for you, $25 off for your friend",text:"$25 credit for you, $25 off for your friend. Your credit is added to your Patient Wallet after a friend you refer books and completes a treatment.",price:"$25",cta:"Create your link",go:"rewards",focus:"refCard"},
+ {tag:"New patients",title:"$25 welcome credit",text:"Toward your first treatment when you join Eden Rewards. It is added to your Patient Wallet and applied at checkout. It does not stack with the $25 referral credit.",price:"$25",cta:"Claim $25",go:"join"},
+ {tag:"Referral",title:"$25 credit for you, $25 off for your friend",text:"$25 credit for you, $25 off for your friend. Your credit is added to your Patient Wallet after a friend you refer books and completes a treatment. It does not stack with the $25 welcome credit.",price:"$25",cta:"Create your link",go:"rewards",focus:"refCard"},
  {tag:"Members",title:"Beauty Bank credit",text:"Glow, Radiance, and Elite bank your monthly payment as treatment credit, to use or save up.",price:"From $99/mo",cta:"Compare memberships",go:"members",bank:1},
  {tag:"Members",title:"Member savings",text:"5%, 10%, or 15% savings on single treatments, neurotoxin, filler and Obagi skincare. Packages and B12 shots stay at their set price.",price:"",cta:"See memberships",go:"members"},
  {tag:"Rewards",title:"Visit rewards",text:"Wallet credit unlocks as you return, starting with $30 toward an IV hydration treatment at 2 visits. The $30 reward excludes the Wellness Optimization IV. Credits are valid for 12 months.",price:"",cta:"See the list",go:"rewards"},
@@ -774,16 +775,16 @@ const creditLimit=MEMBER_CREDIT?" "+MEMBER_CREDIT:"";
 const NEW_YEAR={
  starts:Date.parse("2027-01-01T00:00:00-08:00"),
  ends:Date.parse("2027-02-01T00:00:00-08:00"),
- lede:"Our regular prices, with a free treatment added. January 1 to 31, 2027.",
+ lede:"Our regular prices, with a free treatment built into every package. January 1 to 31, 2027.",
  packages:[
-  ["Eden Clarity laser","Buy a 4-session package and get one SkinPen microneedling session with hyaluronic acid for your face free, a $300 value. Face $2,195. Face and neck $2,895.","Buy Eden Clarity"],
-  ["Laser hair removal, large areas","Buy a 6-session package for arms ($1,000), legs ($1,200) or back ($1,200) and get one SkinPen microneedling session with hyaluronic acid for your face free, a $300 value.","Buy large-area hair removal"],
-  ["Laser hair removal, small areas","Buy a 6-session package for chin, upper lip, neck, underarms or bikini ($350 to $650) and get a seventh session of the same area free.","Buy small-area hair removal"],
-  ["IPL","Buy a 4-session package and get a fifth session of the same area free. Photofacial $1,250, with a $400 session free. Legs $2,995, with a $950 session free.","Buy IPL"],
-  ["EmpowerRF women’s wellness","Buy any EmpowerRF package and get one extra VTone session free, a $275 value. VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Packages start at $1,050.","Buy EmpowerRF"]
+  ["Eden Clarity laser","A 4-session package with one free SkinPen microneedling session with hyaluronic acid for your face built in, a $300 value. Face $2,195. Face and neck $2,895.","Buy Eden Clarity"],
+  ["Laser hair removal, large areas","A 6-session package for arms ($1,000), legs ($1,200) or back ($1,200) with one free SkinPen microneedling session with hyaluronic acid for your face built in, a $300 value.","Buy large-area hair removal"],
+  ["Laser hair removal, small areas","A 6-session package for chin, upper lip, neck, underarms or bikini ($350 to $650) with a free seventh session of the same area built in.","Buy small-area hair removal"],
+  ["IPL","A 4-session package with a free fifth session of the same area built in. Photofacial $1,250, with a $400 session free. Legs $2,995, with a $950 session free.","Buy IPL"],
+  ["EmpowerRF women’s wellness","Any EmpowerRF package with one extra VTone session built in free, a $275 value. VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Packages start at $1,050.","Buy EmpowerRF"]
  ],
  // Each package is its own item on the Promotions page of the booking site, on sale January 1 to 31.
- packageSteps:"Tap a button, find your package on the Promotions page and choose Claim Offer to pay. Your free treatment is already included. Then come back and tap Book your visit to pick a time. A booking deposit of $25 or $50 holds your visit.",
+ packageSteps:"Packages are paid in full online. Tap a button, find your package on the Promotions page and choose Claim Offer to pay. Your free treatment is already built in, so there is nothing separate to claim. Then come back and tap Book your visit to pick a time. A booking deposit holds each visit: $25 for laser hair removal, and $50 for IPL, SkinPen, EmpowerRF and Eden Clarity. Use the free treatment within 12 months of purchase.",
  memberLede:"Your full monthly payment goes into your Beauty Bank as credit toward treatments. New members who join in January also get this gift after their third monthly payment:",
  members:[
   ["Eden Glow, $99 a month","One VTone session."],
@@ -792,12 +793,12 @@ const NEW_YEAR={
  ],
  memberTerms:MEMBER_TERMS+" Every new member also gets a B12 shot when they join, as always.",
  terms:[
-  "One New Year gift per patient. If you qualify for more than one, you choose. Elite’s treatments count as one gift.",
-  "Membership gifts must be used by June 30, 2027, while your membership is active. Package gifts must be used within 12 months of purchase.",
+  "One New Year free treatment per patient, either the one built into your package or your membership gift. If you qualify for more than one, you choose. Elite’s treatments count as one gift.",
+  "Membership gifts must be used by June 30, 2027, while your membership is active. The free treatment built into a package must be used within 12 months of purchase, including the free seventh laser hair removal session.",
   "Microneedling is at least 4 weeks after your last Eden Clarity session.",
-  "Every treatment requires a medical screening. If Dr. Edwards finds your gift isn’t medically right for you, she will offer one HydraGlow facial instead.",
-  "Our usual booking deposit and $50 late cancellation or no-show fee apply.",
-  "Gifts have no cash value, can’t be transferred, and can’t be added to December or 12-month plan perks. Sessions already included in a package stay. Results vary."
+  "Every treatment requires a medical screening. If Dr. Edwards finds your free treatment isn’t medically right for you, she will offer one HydraGlow facial instead.",
+  "Each visit is held with a booking deposit: $25 for laser hair removal, and $50 for IPL, SkinPen, EmpowerRF and Eden Clarity. Our usual $50 late cancellation or no-show fee applies.",
+  "Free treatments have no cash value, can’t be transferred, and can’t be added to December or 12-month plan perks. Sessions already included in a package stay. Results vary."
  ]
 };
 function newYearLive(){
@@ -824,10 +825,10 @@ const LADDER=[
 ];
 const FULLSCRIPT="https://us.fullscript.com/s/eedwards1790882429/shop", GREVIEW="https://share.google/C8BZkCyatR3Gd6z6Y", INSTA="https://www.instagram.com/edencare360";
 const DISC=[
- ["quantum","Quantum RF Body Contouring","Deep radiofrequency heat for fat and skin, performed by a board-certified physician. It can be done with or without mini liposuction, typically up to 500 cc removed under local anesthesia. Whether this is right for you, and how much is removed, is decided at your consultation. Results vary.","Book your consult"],
+ ["quantum","Quantum RF Body Contouring","Deep radiofrequency heat used to help reduce unwanted fat and tighten skin, performed by a board-certified physician. It can be done with or without mini liposuction, typically up to 500 cc removed under local anesthesia. Whether this is right for you, and how much is removed, is decided at your consultation. Results vary.","Book your consult"],
  ["womens","Women's Wellness with EmpowerRF","Physician-led pelvic floor and intimate wellness with Dr. Edwards. No separate consultation visit is required. VTone or FormaV can be done the same day after your in-visit check. A $50 booking deposit is credited toward treatment. VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Using radiofrequency for vaginal dryness, laxity or sexual function is off-label, and results vary.","See EmpowerRF","EMPOWER"],
- ["veins","Vein Treatments and VenaSeal","VenaSeal for greater saphenous vein closure, sclerotherapy for spider and small reticular veins, and Vasculaze laser packages. VenaSeal starts with a separate vein consultation. Call or text (541) 203-7533.","Call or text","tel:+15412037533"],
- ["co2","CO2 Laser Resurfacing","Physician-performed fractional CO2 laser for wrinkles, sun damage, texture and acne scars, with an optional PRP add-on at $250 or PRF add-on at $300.","Book now"],
+ ["veins","Vein Treatments and VenaSeal","VenaSeal for greater saphenous vein closure, sclerotherapy for spider and small reticular veins, and Vasculaze laser packages. VenaSeal starts with a separate vein consultation. The vein consultation is $150. It is credited toward treatment if you buy a package. If you do not buy a package, the $150 is kept and is not refunded. Call or text (541) 203-7533.","Call or text","tel:+15412037533"],
+ ["co2","CO2 Laser Resurfacing","Physician-performed fractional CO2 laser for wrinkles, sun damage, texture and acne scars, with an optional PRP add-on at $250 or PRF add-on at $300. A CO2 consultation comes first, and your treatment is booked after it. The consultation is $150. It is credited toward treatment if you buy a package. If you do not buy a package, the $150 is kept and is not refunded.","Book a CO2 consultation"],
  ["diolaze","Diolaze XL Laser Hair Removal","Fast. Effective. Long-lasting. Diolaze XL is a diode laser with built-in cooling for long-term hair reduction. Most patients need a series of 6 to 8 treatments.","Book now"],
  ["morpheus","Amplify Collagen: Morpheus8 RF Microneedling","Radiofrequency microneedling that remodels skin from within. Tightens skin, softens acne scars and refines texture on the face and body, with every treatment plan directed by Dr. Edwards.","Book now"],
  ["ipl","Brighten. Clear. Refresh. Lumecca IPL","IPL for sun damage, age spots, freckles, redness and rosacea, and broken capillaries.","Book now"],
@@ -859,17 +860,17 @@ const QUIZ=[
  ["Forehead lines, frown lines or crow's feet",[["Neurotoxin (Botox, Xeomin or Daxxify)","Relaxes the muscles that cause dynamic lines. From $13 a unit."]]],
  ["Thin lips or lost volume in cheeks",[["Dermal filler","Revanesse Lips or Versa, or Radiesse for collagen support. From $750."],["The Glow Lift package","Natural full-face refresh. $2,100."]]],
  ["Loose skin on face, jowls or neck",[["Morpheus8 RF microneedling","Remodels and tightens skin from within. Face $950, or $2,400 for a 3-pack."],["Forma","Non-invasive radiofrequency for mild laxity. Face $350, or $1,200 for 6 sessions."],["Quantum RF Body Contouring","Physician-performed, with or without mini lipo. Decided and priced at your consultation."]]],
- ["Acne scars or rough texture",[["CO2 laser resurfacing","Physician-performed fractional CO2. Small area $750, face $1,450."],["Eden Smooth laser","1550 nm laser for texture and scars. Face $895."],["Collagen Renewal Series","3 microneedling sessions with HA. $750."]]],
+ ["Acne scars or rough texture",[["CO2 laser resurfacing","Physician-performed fractional CO2. Small area $750, face $1,450. A $150 CO2 consultation comes first."],["Eden Smooth laser","1550 nm laser for texture and scars. Face $895."],["Collagen Renewal Series","3 microneedling sessions with HA. $750."]]],
  ["Brown spots, redness or sun damage",[["Lumecca IPL photofacial","For sun damage, spots, and redness. Face $400, or $1,250 for 4 sessions."],["Eden Clarity laser","1927 nm thulium laser for brown spots and uneven tone. Face $695."],["VI Peel Precision","Targets pigment and melasma. $300."]]],
  ["Breakouts or large pores",[["VI Peel Purify","Clears congestion and refines pores."],["VI Peel + Microneedling","$550 combination."]]],
  ["Tired under-eyes",[["PRF under-eye","Regenerative treatment for hollows and crepey skin. $500."],["EZGel under eyes","$795, or $2,100 for a 3-pack. Same-day visit OK."]]],
  ["Stubborn fat (belly, arms, chin)",[["CryoShock Thermal Sculpt","Fat freezing plus heat. $265."],["Quantum RF Body Contouring","Physician-performed, with or without mini lipo. Decided and priced at your consultation."]]],
  ["Thinning hair",[["PRP or PRF hair restoration","Four-session regenerative series. PRP $2,200, PRF $2,600."]]],
  ["Unwanted hair",[["Diolaze XL Laser Hair Removal","Single sessions from $85, 6-session packages from $350."]]],
- ["Spider or leg veins",[["Sclerotherapy","Spider and small reticular veins. $400 for one session or $1,050 for 3 sessions. No separate consultation needed."],["Vasculaze laser","3-session packages: small area $550, medium area $1,100, large area $1,650."],["VenaSeal","Greater saphenous vein closure. $3,000 for 1 vein or $4,500 for 2 veins, cash-pay. A separate vein consultation comes first. Call or text (541) 203-7533."]]],
- ["Weight loss",[["Semaglutide","Priced by weekly dose. 0.25-0.5 mg is $199 for 1 month or $499 for 3 months. Higher doses are listed in Shop. New patients start with a weight loss intake, $150 consultation fee."],["Tirzepatide","Priced by weekly dose. 2.5-5 mg is $279 for 1 month or $749 for 3 months. Higher doses, and 15 mg weekly for 6 months at $1,799, are listed in Shop. New patients start with a weight loss intake, $150 consultation fee."]]],
- ["Low energy, menopause or hormone symptoms",[["Hormone Replacement Program","$119/month. Physician-managed."],["IV therapy or B12","IV therapy from $199. B12 shots $40."]]],
- ["Bladder leakage, dryness or laxity",[["EmpowerRF women's wellness","Physician-led care with Dr. Edwards. VTone $275 or FormaV $400. No separate consultation visit. Same-day visit OK after your in-visit check. Using radiofrequency for dryness or laxity is off-label, and results vary."],["IntimaRenew CO2 laser","In-office CO2 laser treatment for vaginal and vulvar tissue. $1,550. This is an off-label use, and results vary."]]]
+ ["Spider or leg veins",[["Sclerotherapy","Spider and small reticular veins. $400 for one session or $1,050 for 3 sessions. No separate consultation needed."],["Vasculaze laser","3-session packages: small area $550, medium area $1,100, large area $1,650."],["VenaSeal","Greater saphenous vein closure. $3,000 for 1 vein or $4,500 for 2 veins, cash-pay. A separate $150 vein consultation comes first. Call or text (541) 203-7533."]]],
+ ["Weight loss",[["Semaglutide","Priced by weekly dose. 0.25-0.5 mg is $199 for 1 month or $499 for 3 months. Higher doses are listed in Shop. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment."],["Tirzepatide","Priced by weekly dose. 2.5-5 mg is $279 for 1 month or $749 for 3 months. Higher doses, and 15 mg weekly for 6 months at $1,799, are listed in Shop. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment."]]],
+ ["Low energy, menopause or hormone symptoms",[["Hormone Replacement Program","$119/month, with a $150 consultation fee. Physician-managed."],["IV therapy or B12","IV therapy from $199. B12 shots $40."]]],
+ ["Bladder leakage, dryness or laxity",[["EmpowerRF women's wellness","Physician-led care with Dr. Edwards. VTone $275 or FormaV $400. No separate consultation visit. Same-day visit OK after your in-visit check. Using radiofrequency for dryness or laxity is off-label, and results vary."],["IntimaRenew CO2 laser","In-office CO2 laser treatment for vaginal and vulvar tissue. $1,550. A $150 CO2 consultation comes first. This is an off-label use, and results vary."]]]
 ];
 
 const $=id=>document.getElementById(id);
@@ -895,7 +896,7 @@ function prodCard(p){
   const mem=showsMember(p)?`<small>Members from ${num<50?"$"+(num*.85).toFixed(2):money(num*.85)}${unit}</small>`:"";
   return `<div class="card tap" onclick="if(!event.target.closest('a'))openProd(${P.indexOf(p)})"><div class="badge-row">${visitBadge(p)}</div><div class="item"><div style="flex:1"><h3>${n}</h3>${d?`<p>${d}</p>`:""}</div>
   <div class="price">${was?`<s>${was}</s>`:""}<b>${pr}<span style="font-size:12px;font-weight:400">${unit}</span></b>${mem}</div></div>
-  ${cat==="Visit Fees"?"</div>":`<div style="margin-top:10px;display:flex;justify-content:flex-end">${cat==="Products"?`<a class="btn sm" ${ext(OBAGI)}>Shop Obagi</a>`:callFirst(p)?`<a class="btn sm" href="tel:+15412037533">Call or text</a>`:`<a class="btn sm ghost" ${ext(CHERRY)}>Pay over time</a><a class="btn sm" style="margin-left:8px" ${ext(AR)}>Book</a>`}</div></div>`}`;
+  ${cat==="Visit Fees"?"</div>":`<div style="margin-top:10px;display:flex;justify-content:flex-end">${cat==="Products"?`<a class="btn sm" ${ext(OBAGI)}>Shop Obagi</a>`:callFirst(p)?`<a class="btn sm" href="tel:+15412037533">Call or text</a>`:`<a class="btn sm ghost" ${ext(CHERRY)}>Pay over time</a><a class="btn sm" style="margin-left:8px" ${ext(AR)}>${co2First(p)?"Book a CO2 consultation":"Book"}</a>`}</div></div>`}`;
 }
 function offerGo(view,focus){
   go(view);
@@ -932,15 +933,19 @@ const TABS=["Offers","EmpowerRF","IntimaRenew","Morpheus8","Eden Lasers","CO2 La
 const NO_MEMBER=new Set(["Products","Weight Loss","Packages","Men's TRT","Take-Home","Shots","IV Add-ons","Package Extras","Primary Care","Virtual Follow-Up","Urgent Visit","Visit Fees"]);
 // No "same-day" badge on treatments planned at a consultation, or on add-ons.
 const NO_BADGE=/^(Aviva|Quantum RF|IgniteRF|BodyTite)|Add-On|Additional Lesion/;
+// CO2 laser, IntimaRenew included, starts with its own consultation visit. The Eden lasers do not.
+const CO2_FEE="A CO2 consultation comes first, and your treatment is booked after it. The consultation is $150. It is credited toward treatment if you buy a package. If you do not buy a package, the $150 is kept and is not refunded.";
+const VEIN_FEE="The vein consultation is $150. It is credited toward treatment if you buy a package. If you do not buy a package, the $150 is kept and is not refunded.";
 // Notes shown at the top of a shop tab, and on each treatment in it.
 const NOTES={
+ "CO2 Laser":CO2_FEE,
  "EmpowerRF":"VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Using radiofrequency treatments for vaginal dryness, laxity or sexual function is off-label, and results vary from person to person.",
- "IntimaRenew":"This is an off-label use of the CO2 laser, and results vary from person to person.",
+ "IntimaRenew":CO2_FEE+" This is an off-label use of the CO2 laser, and results vary from person to person.",
  "PRP Wellness":"Using PRP for intimate wellness is an off-label use, and results vary from person to person.",
  "Hair Removal":"Most patients need a series of 6 to 8 treatments, typically spaced 4 to 6 weeks apart, for best results. Less effective for blonde, red, gray or very fine hair.",
  "Men's TRT":"Add-ons are prescribed only when your labs and provider review show they're right for you. No TRT cream is offered."
 };
-const ITEM_NOTES={"Exopod":"Not suitable if you are pregnant or breastfeeding, or have a pacemaker, metal implants or skin fillers. Not recommended if you have epilepsy, a neurological condition, light sensitivity, cancer or an uncontrolled thyroid condition."};
+const ITEM_NOTES={"VenaSeal, 1 vein":VEIN_FEE,"VenaSeal, 2 veins":VEIN_FEE,"Exopod":"Not suitable if you are pregnant or breastfeeding, or have a pacemaker, metal implants or skin fillers. Not recommended if you have epilepsy, a neurological condition, light sensitivity, cancer or an uncontrolled thyroid condition."};
 const TAB_INTRO={
  "EmpowerRF":["Booking","No separate consultation visit is required. Dr. Edwards confirms candidacy at your visit. VTone or FormaV can be done the same day. A $50 booking deposit is credited toward treatment. Packages do not take a member discount."],
  "IntimaRenew":["IntimaRenew™: Feminine Wellness CO2 Laser","An in-office CO2 laser treatment for vaginal and vulvar tissue."],
@@ -968,11 +973,13 @@ const VISITS=[
  ["Visit Fees","Administrative fees","Late cancellation and no-show fees are paid before you rebook and may be waived for emergencies."]
 ];
 const isVisit=p=>VISITS.some(v=>v[0]===p[0]);
+const co2First=p=>p[0]==="CO2 Laser"||p[0]==="IntimaRenew";
 const callFirst=p=>p[1].startsWith("VenaSeal")||isVisit(p);
 function visitBadge(p){
   if(isVisit(p))return "";
   if(p[0]==="Products"||p[0]==="Take-Home"||p[0]==="Men's TRT"||p[0]==="Weight Loss")return "";
-  if(NO_BADGE.test(p[1])||["Eden Lasers","IntimaRenew","IV Add-ons","Package Extras"].includes(p[0]))return "";
+  if(co2First(p))return `<span class="tag consult">CO2 Consult First</span>`;
+  if(NO_BADGE.test(p[1])||["Eden Lasers","IV Add-ons","Package Extras"].includes(p[0]))return "";
   if(String(p[1]).startsWith("VenaSeal"))return `<span class="tag consult">Vein Consult First</span>`;
   return `<span class="tag">Same-Day Visit OK</span>`;
 }
@@ -985,11 +992,11 @@ function renderShop(){
   const q=($("shopSearch")&&$("shopSearch").value||"").trim().toLowerCase();
   if(q){const hits=searchP(q);h=hits.length?hits.map(prodCard).join(""):`<p class="sec-sub">No match for "${q.replace(/</g,"")}". Try another word, or <a href="#" onclick="openChat();return false">ask our concierge</a>.</p>`;$("shopList").innerHTML=h;return}
   if(concern){h=P.filter(p=>p[6].includes(concern)).map(prodCard).join("")||`<p class="sec-sub">Ask us about options for this concern.</p>`}
-  else if(shopTab==="Offers"){h=(newYearLive()?newYearSection():"")+`<div class="sec-sub">Welcome credit, a referral reward, and member savings. Treatment prices are listed with each service. A promotion, when there is one, is shown in the booking portal with its current price.</div>`+OFFERS.map(offerCard).join("")+`<a class="btn ghost block" ${ext(AR_PROMO)}>Open the booking portal</a>`}
+  else if(shopTab==="Offers"){h=(newYearLive()?newYearSection():"")+`<div class="sec-sub">Welcome credit, a referral reward, and member savings. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other. Treatment prices are listed with each service. A promotion, when there is one, is shown in the booking portal with its current price.</div>`+OFFERS.map(offerCard).join("")+`<a class="btn ghost block" ${ext(AR_PROMO)}>Open the booking portal</a>`}
   else if(shopTab==="Gift Cards"){h=`<div class="card" style="text-align:center;background:linear-gradient(150deg,var(--dark),var(--brand));color:#fff;border:none;padding:28px 18px"><div style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:6px">EdenCare 360 eGift Card</div><p style="font-size:14px;opacity:.9;margin-bottom:16px">A simple way to give the perfect present. Delivered by email and redeemable on any treatment.</p><a class="btn light" ${ext(AR_GIFT)}>Buy an eGift card</a></div>`}
   else if(shopTab==="Shots"){h=`<div class="card bundle"><b style="font-size:16px">Shot bundle</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">Any 3 shots for $110. $35 per additional shot. NAD+ counts as 2 shots.</p></div>`+P.filter(p=>p[0]==="Shots").map(prodCard).join("")}
   else if(shopTab==="IV Therapy"){h=rowsOf("IV Therapy")+`<h2>IV add-ons</h2><div class="sec-sub">Added to an IV visit.</div>`+rowsOf("IV Add-ons")}
-  else if(shopTab==="Veins"){h=`<div class="card note-card"><b>VenaSeal</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">A separate vein consultation visit comes first. VenaSeal is not booked directly online. Call or text (541) 203-7533 to book a vein consultation. VenaSeal is the only treatment at EdenCare 360 that requires a separate consultation visit first.</p></div><div class="card note-card"><b>Sclerotherapy</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">No separate consultation needed. Dr. Edwards checks your veins and can treat at the same visit.</p></div>`+P.filter(p=>p[0]==="Veins").map(prodCard).join("")}
+  else if(shopTab==="Veins"){h=`<div class="card note-card"><b>VenaSeal</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">A separate vein consultation visit comes first. VenaSeal is not booked directly online. Call or text (541) 203-7533 to book a vein consultation. ${VEIN_FEE}</p></div><div class="card note-card"><b>Sclerotherapy</b><p style="font-size:13.5px;line-height:1.5;margin-top:6px">No separate consultation needed. Dr. Edwards checks your veins and can treat at the same visit.</p></div>`+P.filter(p=>p[0]==="Veins").map(prodCard).join("")}
   else if(shopTab==="Support Visits"){h=VISITS.map(v=>`<h2>${v[1]}</h2><div class="sec-sub">${v[2]}</div>`+rowsOf(v[0])).join("")}
   else if(shopTab==="Packages"){
     const more=TABS.filter(c=>c!=="Packages"&&P.some(p=>p[0]===c&&isPackage(p)));
@@ -1002,7 +1009,7 @@ function byConcern(c){concern=c;go("shop");renderShop()}
 
 function tierCard(t){
   return `<div class="tier ${t.pop?"pop":""}">${t.pop?'<div class="badge">MOST POPULAR</div>':""}<h3>${t.n}</h3>
-  <div class="amt">$${t.p}<small>/month</small></div><div class="fine">${t.setup?`$${t.setup} consultation fee · `:""}${t.min||(memberTermsLive()?MEMBER_TERMS:"Billed monthly · 3-month minimum")}</div>
+  <div class="amt">$${t.p}<small>/month</small></div><div class="fine">${t.consult?`$${t.consult} consultation fee · `:""}${t.min||(memberTermsLive()?MEMBER_TERMS:"Billed monthly · 3-month minimum")}</div>
   <p class="d">${t.desc}</p>
   ${t.bank?`<div class="bank"><div><b>$${t.bank}</b><span>monthly credit</span></div><div><b>${t.off}%</b><span>member savings</span></div><div><b>B12</b><span>sign-up bonus</span></div></div>`:""}
   <ul>${t.perks.map(x=>`<li>${x}</li>`).join("")}</ul>${t.bank&&MEMBER_CREDIT?`<p class="note">${MEMBER_CREDIT}</p>`:""}
@@ -1266,7 +1273,7 @@ function openProd(i){const p=P[i];const [cat,n,d,pr,unit,num,con,was]=p;
   ${[NOTES[cat],ITEM_NOTES[n],(VISITS.find(v=>v[0]===cat)||[])[2]].filter(Boolean).map(x=>`<p class="note" style="text-align:left">${x}</p>`).join("")}
   ${con.length?`<div style="margin-top:12px"><b style="font-size:13px;letter-spacing:.5px">HELPS WITH</b><div class="chips" style="flex-wrap:wrap;margin-top:6px">${con.map(c=>`<button class="chip" onclick="closeSheet();byConcern('${c}')">${c}</button>`).join("")}</div></div>`:""}
   ${mem}
-  <div style="display:grid;gap:8px;margin-top:12px">${cat==="Products"?`<a class="btn block" ${ext(OBAGI)}>Shop Obagi</a>`:callFirst(p)?`<a class="btn block" href="tel:+15412037533">Call or text (541) 203-7533</a><a class="btn ghost block" href="sms:+15412037533">Text the office</a>`:`<a class="btn block" ${ext(AR)}>Book now</a><a class="btn ghost block" ${ext(CHERRY)}>💳 Pay over time with Cherry</a>`}${pv?`<a class="btn ghost block" href="sim.html">✨ Preview on your selfie</a>`:""}<button class="btn ghost block" onclick="closeSheet()">Close</button></div>
+  <div style="display:grid;gap:8px;margin-top:12px">${cat==="Products"?`<a class="btn block" ${ext(OBAGI)}>Shop Obagi</a>`:callFirst(p)?`<a class="btn block" href="tel:+15412037533">Call or text (541) 203-7533</a><a class="btn ghost block" href="sms:+15412037533">Text the office</a>`:`<a class="btn block" ${ext(AR)}>${co2First(p)?"Book a CO2 consultation":"Book now"}</a><a class="btn ghost block" ${ext(CHERRY)}>💳 Pay over time with Cherry</a>`}${pv?`<a class="btn ghost block" href="sim.html">✨ Preview on your selfie</a>`:""}<button class="btn ghost block" onclick="closeSheet()">Close</button></div>
   <p class="note">Final pricing is confirmed at your visit. Results vary.</p>`)}
 
 // ---------- Ask Eden concierge (free, no AI service, nothing stored) ----------
@@ -1290,17 +1297,17 @@ function ask(t){addMsg(t.replace(/</g,"&lt;"),"me");const q=t.toLowerCase();
   if(/financ|cherry|affirm|sunbit|pay later|payment plan|monthly payment|afford|credit/.test(q)||q==="financing")return bot("You can pay over time three ways:<br>• <b>Cherry</b>: apply online in minutes, soft credit check<br>• <b>Affirm</b> and <b>Sunbit</b>: choose at checkout",A(CHERRY,"Apply with Cherry")+A(AR_PROMO,"Shop",1));
   if(/gift/.test(q))return bot("eGift cards are delivered by email and can be used on any treatment.",A(AR_GIFT,"Buy an eGift card"));
   if(/preview|simulat|before|after|selfie|see my results|what would i look/.test(q)||q==="preview my results")return bot("Try our free results preview. Upload a selfie and see an illustration of treatments like wrinkle relaxer, lip filler and smoother skin. Your photo stays on your phone.",A("sim.html","✨ Open preview"));
-  if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="current offers")return bot("Here is what is available now:<br>"+(newYearLive()?"• <b>New Year, New Me</b>: our regular prices, with a free treatment added, January 1 to 31, 2027. See Shop, then Offers.<br>":"")+"• <b>$25</b> welcome credit toward your first treatment when you join<br>• <b>$25 credit for you, $25 off for your friend</b> after a friend you refer completes a treatment<br>• Beauty Bank memberships bank the monthly payment as credit, with 5% to 15% savings on single treatments, neurotoxin, filler and Obagi skincare. Packages and B12 shots stay at their set price.<br><br>Seasonal prices are no longer listed. A current promotion, when there is one, is in the booking portal.",A(AR_PROMO,"Booking portal")+`<button class="btn sm ghost" onclick="closeSheet();offerGo('rewards','refCard')">Referral link</button>`);
-  if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> welcome credit toward their first treatment. Share your personal link: <b>$25 credit for you, $25 off for your friend</b>. Your credit is added to your Patient Wallet after your friend completes a treatment. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
-  if(/weight loss|semaglutide|tirzepatide|glp-?1|\bglp\b/.test(q))return bot("Semaglutide and tirzepatide are priced by weekly dose. New patients start with a weight loss intake, $150 consultation fee.<br><br><b>Semaglutide</b><br>• 0.25-0.5 mg weekly: $199 for 1 month, $499 for 3 months<br>• 1-1.7 mg weekly: $249 for 1 month, $649 for 3 months<br>• 2.4 mg weekly: $279 for 1 month, $699 for 3 months<br><br><b>Tirzepatide</b><br>• 2.5-5 mg weekly: $279 for 1 month, $749 for 3 months<br>• 7.5-10 mg weekly: $329 for 1 month, $849 for 3 months<br>• 12.5-15 mg weekly: $379 for 1 month, $950 for 3 months<br>• 15 mg weekly for 6 months: $1,799",A(AR,"Book a consultation")+`<button class="btn sm ghost" onclick="closeSheet();setShop('Weight Loss');go('shop')">See prices</button>`);
-  if(q==="memberships"||/member|beauty bank|monthly plan|subscription/.test(q))return bot("Our Beauty Bank memberships bank your full monthly payment as credit, plus savings on single treatments, neurotoxin, filler and Obagi skincare:<br>• <b>Glow</b> $99/mo, 5% savings<br>• <b>Radiance</b> $149/mo, 10% savings<br>• <b>Elite</b> $199/mo, 15% savings<br>Packages and B12 shots stay at their set price. "+(memberTermsLive()?MEMBER_TERMS:"Billed monthly, 3-month minimum.")+creditLimit+"<br>Also: Exopod Club $299/mo with a 3-month minimum, and the Hormone Replacement Program at $119/mo.<br><br>To freeze, pause, or change your tier, send a request and the front desk will follow up. Billing is not changed from the app.<br><br>About how much do you spend on treatments a month?",A(AR_MEM,"Join")+`<button class="btn sm ghost" onclick="closeSheet();go('members')">Request a change</button>`,["Under $125","$125 to $175","Over $175","Back to menu"]);
+  if(/black friday|special|deal|sale|promo|discount|offer/.test(q)||q==="current offers")return bot("Here is what is available now:<br>"+(newYearLive()?"• <b>New Year, New Me</b>: our regular prices, with a free treatment built into every package, January 1 to 31, 2027. Packages are paid in full online. See Shop, then Offers.<br>":"")+"• <b>$25</b> welcome credit toward your first treatment when you join<br>• <b>$25 credit for you, $25 off for your friend</b> after a friend you refer completes a treatment<br>• The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other.<br>• Beauty Bank memberships bank the monthly payment as credit, with 5% to 15% savings on single treatments, neurotoxin, filler and Obagi skincare. Packages and B12 shots stay at their set price.<br><br>Seasonal prices are no longer listed. A current promotion, when there is one, is in the booking portal.",A(AR_PROMO,"Booking portal")+`<button class="btn sm ghost" onclick="closeSheet();offerGo('rewards','refCard')">Referral link</button>`);
+  if(/refer|reward|point|loyal/.test(q))return bot("New patients receive <b>$25</b> welcome credit toward their first treatment. Share your personal link: <b>$25 credit for you, $25 off for your friend</b>. Your credit is added to your Patient Wallet after your friend completes a treatment. The $25 welcome credit and the $25 referral credit do not stack. A patient gets one or the other. Visit rewards unlock as you come back.",`<button class="btn sm" onclick="closeSheet();offerGo('rewards','refCard')">Create your link</button>`);
+  if(/weight loss|semaglutide|tirzepatide|glp-?1|\bglp\b/.test(q))return bot("Semaglutide and tirzepatide are priced by weekly dose. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment.<br><br><b>Semaglutide</b><br>• 0.25-0.5 mg weekly: $199 for 1 month, $499 for 3 months<br>• 1-1.7 mg weekly: $249 for 1 month, $649 for 3 months<br>• 2.4 mg weekly: $279 for 1 month, $699 for 3 months<br><br><b>Tirzepatide</b><br>• 2.5-5 mg weekly: $279 for 1 month, $749 for 3 months<br>• 7.5-10 mg weekly: $329 for 1 month, $849 for 3 months<br>• 12.5-15 mg weekly: $379 for 1 month, $950 for 3 months<br>• 15 mg weekly for 6 months: $1,799",A(AR,"Book a consultation")+`<button class="btn sm ghost" onclick="closeSheet();setShop('Weight Loss');go('shop')">See prices</button>`);
+  if(q==="memberships"||/member|beauty bank|monthly plan|subscription/.test(q))return bot("Our Beauty Bank memberships bank your full monthly payment as credit, plus savings on single treatments, neurotoxin, filler and Obagi skincare:<br>• <b>Glow</b> $99/mo, 5% savings<br>• <b>Radiance</b> $149/mo, 10% savings<br>• <b>Elite</b> $199/mo, 15% savings<br>Packages and B12 shots stay at their set price. "+(memberTermsLive()?MEMBER_TERMS:"Billed monthly, 3-month minimum.")+creditLimit+"<br>Also: Exopod Club $299/mo with a 3-month minimum and 5% off additional services and retail, and the Hormone Replacement Program at $119/mo with a $150 consultation fee. Both have a $50 early cancellation fee for new sign-ups.<br><br>To freeze, pause, or change your tier, send a request and the front desk will follow up. Billing is not changed from the app.<br><br>About how much do you spend on treatments a month?",A(AR_MEM,"Join")+`<button class="btn sm ghost" onclick="closeSheet();go('members')">Request a change</button>`,["Under $125","$125 to $175","Over $175","Back to menu"]);
   if(q==="under $125")return bot("<b>Eden Glow</b> ($99/mo) is the best fit: $99 in credit every month for your treatments, 5% savings on single treatments, and a B12 injection when you join."+creditLimit,A(AR_MEM,"Join Glow"));
   if(q==="$125 to $175")return bot("<b>Eden Radiance</b> ($149/mo) is our most popular: $149 in credit every month plus 10% savings on single treatments, neurotoxin, filler and Obagi skincare."+creditLimit,A(AR_MEM,"Join Radiance"));
   if(q==="over $175")return bot("<b>Eden Elite</b> ($199/mo) gives you $199 in credit every month and 15% savings on single treatments, neurotoxin, filler and Obagi skincare."+creditLimit,A(AR_MEM,"Join Elite"));
   if(q==="book"||/book|appointment|schedule|consult/.test(q))return bot("You can book online any time, or call or text us at (541) 203-7533.",A(AR,"Book online")+`<a class="btn sm ghost" href="tel:+15412037533">Call</a>`);
   if(q==="prices")return bot("What are you curious about? You can also type a treatment name.",null,["Botox","Lip filler","Microneedling","CO2 laser","Laser hair removal","HydraGlow","Weight loss","IV therapy","Back to menu"]);
   const hits=searchP(q.replace(/lip filler/,"lips").replace(/price|cost|how much|is|the|for|of/g," "));
-  if(hits.length)return bot(hits.slice(0,4).map(p=>`<b>${p[1]}</b>: ${p[3]}${p[4]}${showsMember(p)?` <span style="font-size:12px;color:var(--ok)">(members from ${p[5]<50?"$"+(p[5]*.85).toFixed(2):money(p[5]*.85)})</span>`:""}`).join("<br>"),(hits.slice(0,4).every(callFirst)?`<a class="btn sm" href="tel:+15412037533">Call or text</a>`:A(AR,"Book")+A(CHERRY,"Pay over time",1))+`<button class="btn sm ghost" onclick="closeSheet();$('shopSearch').value='${q.replace(/[^a-z0-9 ]/g,"")}';go('shop');renderShop()">See details</button>`);
+  if(hits.length)return bot(hits.slice(0,4).map(p=>`<b>${p[1]}</b>: ${p[3]}${p[4]}${showsMember(p)?` <span style="font-size:12px;color:var(--ok)">(members from ${p[5]<50?"$"+(p[5]*.85).toFixed(2):money(p[5]*.85)})</span>`:""}`).join("<br>")+(hits.slice(0,4).some(co2First)?"<br><br>"+CO2_FEE:"")+(hits.slice(0,4).some(p=>p[1].startsWith("VenaSeal"))?"<br><br>"+VEIN_FEE:""),(hits.slice(0,4).every(callFirst)?`<a class="btn sm" href="tel:+15412037533">Call or text</a>`:A(AR,hits.slice(0,4).every(co2First)?"Book a CO2 consultation":"Book")+A(CHERRY,"Pay over time",1))+`<button class="btn sm ghost" onclick="closeSheet();$('shopSearch').value='${q.replace(/[^a-z0-9 ]/g,"")}';go('shop');renderShop()">See details</button>`);
   bot("I'm not sure about that one, but our team can help. Call or text us at <b>(541) 203-7533</b>, or pick a topic below.",`<a class="btn sm" href="tel:+15412037533">Call</a>`+A(AR,"Book",1));
 }
 function renderCherry(){
@@ -1318,8 +1325,8 @@ function renderBankCalc(){
     ["Eden Glow","$99/mo, 5% savings",99,0.05,"Banks $99 as credit. Savings apply to single treatments, neurotoxin, filler and Obagi skincare, not packages or B12 shots."],
     ["Eden Radiance","$149/mo, 10% savings",149,0.10,"Banks $149 as credit. Savings apply to single treatments, neurotoxin, filler and Obagi skincare, not packages or B12 shots."],
     ["Eden Elite","$199/mo, 15% savings",199,0.15,"Banks $199 as credit. Savings apply to single treatments, neurotoxin, filler and Obagi skincare, not packages or B12 shots."],
-    ["Exopod Club","$299/mo",299,0,"Includes 4 Exopod sessions a month. At $99 a session, that is $396 in sessions. 10% off any additional services or retail products."],
-    ["Hormone Program","$119/mo",119,0,"Personalized hormone optimization with Dr. Edwards. Medication is about $30 to $150/month, confirmed before you start."]
+    ["Exopod Club","$299/mo",299,0,"Includes 4 Exopod sessions a month. At $99 a session, that is $396 in sessions. 5% off any additional services or retail products."],
+    ["Hormone Program","$119/mo",119,0,"$150 consultation fee. Personalized hormone optimization with Dr. Edwards. Medication is about $30 to $150/month, confirmed before you start."]
   ];
   out.innerHTML=rows.map(r=>{
     const save=spend*r[3];
@@ -1329,9 +1336,10 @@ function renderBankCalc(){
 }
 const GUIDES=[
  ["Injectables","Come with a clean face if you can. Tell Dr. Edwards about medicines and recent treatments. Follow the aftercare she gives you, and call or text (541) 203-7533 if something feels wrong."],
- ["Morpheus8, laser, and Plasma IQ","Plan for a little redness afterward. Follow the skin-care steps Dr. Edwards gives you, and keep the treated area out of strong sun until she says otherwise."],
+ ["Morpheus8, lasers, and Plasma IQ","Plan for a little redness afterward. Follow the skin-care steps Dr. Edwards gives you, and keep the treated area out of strong sun until she says otherwise."],
+ ["CO2 laser and IntimaRenew","A CO2 consultation comes first, and your treatment is booked after it. The consultation is $150. It is credited toward treatment if you buy a package. If you do not buy a package, the $150 is kept and is not refunded."],
  ["EmpowerRF","No separate consultation visit is required. Dr. Edwards confirms candidacy at your visit, and VTone or FormaV can be done the same day. A $50 booking deposit is credited toward treatment."],
- ["Veins and sclerotherapy","Sclerotherapy can be checked and treated at the same visit. VenaSeal needs a separate vein consultation first. Call or text (541) 203-7533 to schedule that visit."],
+ ["Veins and sclerotherapy","Sclerotherapy can be checked and treated at the same visit. VenaSeal needs a separate vein consultation first. The vein consultation is $150. It is credited toward treatment if you buy a package. If you do not buy a package, the $150 is kept and is not refunded. Call or text (541) 203-7533 to schedule that visit."],
  ["Vitamin shots","Shots are a short visit. Tell the team about allergies or medicines before your injection, and follow any note they give you afterward."]
 ];
 function renderGuides(){
