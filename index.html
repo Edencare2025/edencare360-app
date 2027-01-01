@@ -799,7 +799,7 @@ function memberTermsLive(){return newYearLive()||Date.now()>=NEW_YEAR.starts}
 const FULLSCRIPT="https://us.fullscript.com/s/eedwards1790882429/shop", GREVIEW="https://share.google/C8BZkCyatR3Gd6z6Y", INSTA="https://www.instagram.com/edencare360";
 const DISC=[
  ["quantum","Quantum RF Body Contouring","Deep radiofrequency heat used to help reduce unwanted fat and tighten skin, performed by a board-certified physician. It can be done with or without mini liposuction, typically up to 500 cc removed under local anesthesia. Whether this is right for you, and how much is removed, is decided at your consultation. Results vary.","Book your consult"],
- ["womens","Women's Wellness with EmpowerRF","Physician-led pelvic floor and intimate wellness with Dr. Edwards. No separate consultation visit is required. VTone or FormaV can be done the same day after your in-visit check. A $50 booking deposit is credited toward treatment. VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Using radiofrequency for vaginal dryness, laxity or sexual function is off-label, and results vary.","See EmpowerRF","EMPOWER"],
+ ["womens","Women's Wellness with EmpowerRF","Physician-led pelvic floor and intimate wellness with Dr. Edwards. No separate consultation visit is required. VTone or FormaV can be done the same day after your in-visit check. A $50 booking deposit is credited toward treatment. VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Results vary.","See EmpowerRF","EMPOWER"],
  ["veins","Vein Treatments and VenaSeal","VenaSeal for greater saphenous vein closure, sclerotherapy for spider and small reticular veins, and Vasculaze laser packages. VenaSeal starts with a separate vein consultation. The vein consultation is $150. It is credited toward treatment if you buy a package. If you do not buy a package, the $150 is kept and is not refunded. Call or text (541) 203-7533.","Call or text","tel:+15412037533"],
  ["co2","CO2 Laser Resurfacing","Physician-performed fractional CO2 laser for wrinkles, sun damage, texture and acne scars, with an optional PRP add-on at $250 or PRF add-on at $300. A CO2 consultation comes first, and your treatment is booked after it. The consultation is $150. It is credited toward treatment if you buy a package. If you do not buy a package, the $150 is kept and is not refunded.","Book a CO2 consultation"],
  ["diolaze","Diolaze XL Laser Hair Removal","Fast. Effective. Long-lasting. Diolaze XL is a diode laser with built-in cooling for long-term hair reduction. Most patients need a series of 6 to 8 treatments.","Book now"],
@@ -843,7 +843,7 @@ const QUIZ=[
  ["Spider or leg veins",[["Sclerotherapy","Spider and small reticular veins. $400 for one session or $1,050 for 3 sessions. No separate consultation needed."],["Vasculaze laser","3-session packages: small area $550, medium area $1,100, large area $1,650."],["VenaSeal","Greater saphenous vein closure. $3,000 for 1 vein or $4,500 for 2 veins, cash-pay. A separate $150 vein consultation comes first. Call or text (541) 203-7533."]]],
  ["Weight loss",[["Semaglutide","Compounded medicine, priced by weekly dose. 0.25-0.5 mg is $199 for 1 month or $499 for 3 months. Higher doses are listed in Shop. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment."],["Tirzepatide","Compounded medicine, priced by weekly dose. 2.5-5 mg is $279 for 1 month or $749 for 3 months. Higher doses, and 15 mg weekly for 6 months at $1,799, are listed in Shop. New patients start with a weight loss intake, $150 consultation fee, not credited toward treatment."]]],
  ["Low energy, menopause or hormone symptoms",[["Hormone Replacement Program","$119/month, with a $150 consultation fee. Physician-managed."],["IV therapy or B12","IV therapy from $199. B12 shots $40."]]],
- ["Bladder leakage, dryness or laxity",[["EmpowerRF women's wellness","Physician-led care with Dr. Edwards. VTone $275 or FormaV $400. No separate consultation visit. Same-day visit OK after your in-visit check. Using radiofrequency for dryness or laxity is off-label, and results vary."],["IntimaRenew CO2 laser","In-office CO2 laser treatment for vaginal and vulvar tissue. $1,550. A $150 CO2 consultation comes first. This is an off-label use, and results vary."]]]
+ ["Bladder leakage, dryness or laxity",[["EmpowerRF women's wellness","Physician-led care with Dr. Edwards. VTone $275 or FormaV $400. No separate consultation visit. Same-day visit OK after your in-visit check. Results vary."],["IntimaRenew CO2 laser","In-office CO2 laser treatment for vaginal and vulvar tissue. $1,550. A $150 CO2 consultation comes first. Results vary."]]]
 ];
 
 const $=id=>document.getElementById(id);
@@ -912,9 +912,9 @@ const VEIN_FEE="The vein consultation is $150. It is credited toward treatment i
 // Notes shown at the top of a shop tab, and on each treatment in it.
 const NOTES={
  "CO2 Laser":CO2_FEE,
- "EmpowerRF":"VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Using radiofrequency treatments for vaginal dryness, laxity or sexual function is off-label, and results vary from person to person.",
- "IntimaRenew":CO2_FEE+" This is an off-label use of the CO2 laser, and results vary from person to person.",
- "PRP Wellness":"Using PRP for intimate wellness is an off-label use, and results vary from person to person.",
+ "EmpowerRF":"VTone is FDA-cleared for stress, urge and mixed urinary incontinence in women. Results vary from person to person.",
+ "IntimaRenew":CO2_FEE+" Results vary from person to person.",
+ "PRP Wellness":"Results vary from person to person.",
  "Hair Removal":"Most patients need a series of 6 to 8 treatments, typically spaced 4 to 6 weeks apart, for best results. Less effective for blonde, red, gray or very fine hair.",
  "Men's TRT":"Add-ons are prescribed only when your labs and provider review show they're right for you. No TRT cream is offered."
 };
